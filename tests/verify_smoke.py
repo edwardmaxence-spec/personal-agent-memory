@@ -67,9 +67,9 @@ def canned_reply(messages, steps):
         tag = "task_view"
     elif first.startswith("Solve the task using"):
         assert PREFERENCE not in last and RULE not in last and NOTE not in last
-        body, tag = {"kind": "answer", "conclusion": "B", "explanation": "fixture"}, "solve"
-    elif first.startswith("Express the supplied draft"):
-        body = {"locked": "B", "text": "- [[LOCKED]]" if PREFERENCE == last else "[[LOCKED]]"}
+        body, tag = {"reasoning": "fixture", "kind": "answer", "conclusion": "B", "explanation": "fixture"}, "solve"
+    elif first.startswith("Rewrite the supplied draft"):
+        body = "- [[LOCKED]]" if PREFERENCE == last else "[[LOCKED]]"
         tag = "present"
     elif first.startswith(("You are an AI agent helping users", "You are a collaborative AI agent helping users")):
         body, tag = ("- B" if PREFERENCE == last else "B"), "original_answer"

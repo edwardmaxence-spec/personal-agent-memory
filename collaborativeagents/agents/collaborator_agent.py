@@ -103,6 +103,10 @@ class CollaboratorAgent():
     def generate_collaborator_response(self, conversation):
         if "twostage" in self.mechanisms:
             return two_stage_response(self, conversation)
+        return self.baseline_response(conversation)
+
+    def baseline_response(self, conversation):
+        """Original single-call reply; also the twostage fallback."""
         conversation = copy.deepcopy(conversation)
         for _ in range(self.num_retries):
             if self.with_proper_scaffolding:
