@@ -1,9 +1,9 @@
 from json_repair import repair_json
 from litellm import completion as llm_completion, batch_completion as llm_batch_completion, token_counter
 from collaborativeagents.mechanisms import selected
-from collaborativeagents.correction_evidence import correction_pairs
+from collaborativeagents import public_evidence
 from collaborativeagents.contrast import infer_contrast
-from collaborativeagents.boundary import render_rules, update_boundaries
+from collaborativeagents.boundary import render_rules, update_boundaries, update_from_statements
 from collaborativeagents.twostage import two_stage_response
 import copy
 import re
@@ -23,11 +23,15 @@ class CollaboratorAgent():
         num_retries=10,
         max_context_tokens=16384,
         mechanisms=(),
+        evidence_source="public",
     ):
         self.num_retries = num_retries
         self.model_name = model_name
 
         self.mechanisms = selected(mechanisms)
+        if evidence_source not in public_evidence.SOURCES:
+            raise ValueError(f"Unknown evidence source: {evidence_source}")
+        self.evidence_source = evidence_source
         if "boundary" in self.mechanisms:
             agent_notes = render_rules(agent_notes or "")
         self.agent_notes = agent_notes
@@ -130,27 +134,48 @@ class CollaboratorAgent():
         return None
 
     def update_session_notes(self, old_notes, result):
+        """Session-end memory update. ① and ② read one evidence record; baseline is unchanged."""
+        if not {"contrast", "boundary"} & self.mechanisms:
+            return self.update_agent_notes(old_notes, result["conversation"])
+        evidence = public_evidence.extract(self, result, self.evidence_source)
+        pairs, statements = evidence["pairs"], evidence["statements"]
         if "boundary" in self.mechanisms:
-            pairs = correction_pairs(result["conversation"], result["full_conversation_log"])
             if "contrast" in self.mechanisms:
-                # Each proposal is grounded in exactly one observed correction.
+                # Full version: ① proposes from exactly one observed pair, ② verifies it.
                 state = old_notes
                 audits = []
                 for pair_index, pair in enumerate(pairs):
                     proposal = infer_contrast(self.completion, render_rules(state), [pair])
-                    suggestions = proposal["findings"]
+                    suggestions = [{"pair_index": f["pair_index"], "scope": f["scope"], "rule": f["rule"]}
+                                   for f in proposal["findings"]]
                     if suggestions:
                         checked = update_boundaries(state, [pair], self.completion, suggested_rules=suggestions)
                         state = checked["agent_notes"]
                         audits.extend({**item, "pair": pair_index} for item in checked["boundary_audit"])
                     else:
                         audits.append({"pair": pair_index, "status": "no_contrast_finding"})
-                return {"agent_notes": state, "boundary_audit": audits}
-            return update_boundaries(old_notes, pairs, self.completion)
-        if "contrast" in self.mechanisms:
-            pairs = correction_pairs(result["conversation"], result["full_conversation_log"])
-            return infer_contrast(self.completion, old_notes, pairs)
-        return self.update_agent_notes(old_notes, result["conversation"])
+                # Decision (a): ① judges each statement's scope; a cross-task finding becomes a
+                # candidate rule that ② verifies against all historical evidence before storing.
+                statement_reviews = []
+                for statement_index, statement in enumerate(statements):
+                    review = infer_contrast(self.completion, render_rules(state), [], [statement])
+                    statement_reviews.append(review)
+                    suggestions = [{"scope": f["scope"], "rule": f["rule"], "evidence": f["evidence"]}
+                                   for f in review["findings"]]
+                    if suggestions:
+                        checked = update_from_statements(state, [statement], self.completion, suggestions)
+                        state = checked["agent_notes"]
+                        audits.extend({**item, "statement": statement_index} for item in checked["boundary_audit"])
+                    else:
+                        audits.append({"statement": statement_index, "status": "not_cross_task",
+                                       "rejected": review["rejected_findings"]})
+                return {"agent_notes": state, "boundary_audit": audits, "evidence": evidence,
+                        "statement_reviews": statement_reviews}
+            # ② alone has no scope judgement (that is ①'s role), so statements are not used here.
+            checked = update_boundaries(old_notes, pairs, self.completion)
+            return {**checked, "evidence": evidence, "unused_statements": len(statements)}
+        inferred = infer_contrast(self.completion, old_notes, pairs, statements)
+        return {**inferred, "evidence": evidence}
 
     def update_agent_notes(self, agent_notes, conversation):
         conversation_str = get_conversation_string(conversation)

@@ -1,5 +1,5 @@
 import argparse
-from collaborativeagents.mechanisms import add_mechanism_argument, selected
+from collaborativeagents.mechanisms import add_mechanism_argument, add_evidence_argument, selected
 import json
 import os
 from tqdm import tqdm
@@ -50,6 +50,7 @@ def run_user_profiles(
     judge_api_key=None,
     output_file=None,
     mechanisms=(),
+    evidence_source="public",
     ):
     mechanisms = selected(mechanisms)
     if mechanisms:
@@ -57,7 +58,8 @@ def run_user_profiles(
             raise ValueError("Mechanism flags require agent_with_memory")
         # Give each configuration its own resume file.
         stem, extension = os.path.splitext(output_file)
-        output_file = stem + "_" + "_".join(sorted(mechanisms)) + extension
+        suffix = "_".join(sorted(mechanisms)) + ("" if evidence_source == "public" else "_" + evidence_source)
+        output_file = stem + "_" + suffix + extension
     dataset,user_task_description = load_dataset(dataset_name, eval_size)
 
     generated_user_sessions = []
@@ -81,6 +83,7 @@ def run_user_profiles(
         if agent_with_reflection:
             if mechanisms:
                 user_profile_elem["mechanisms"] = sorted(mechanisms)
+                user_profile_elem["evidence_source"] = evidence_source
             print(f"Starting generation conversation sessions for User {user_profile_i}")
             conversationGenerator = ConversationGenerator(
                 user_task_description=user_task_description,
@@ -96,6 +99,7 @@ def run_user_profiles(
                 collaborator_api_base=collaborator_api_base,
                 collaborator_api_key=collaborator_api_key,
                 mechanisms=mechanisms,
+                evidence_source=evidence_source,
             )
             generated_conversations = conversationGenerator.generate_conversations_with_reflective_agent(dataset)
             print(f"Finished generation conversation sessions for User {user_profile_i}")
@@ -197,6 +201,7 @@ if __name__ == "__main__":
     parser.add_argument("--judge_api_base", type=str)
     parser.add_argument("--judge_api_key", type=str)
     add_mechanism_argument(parser)
+    add_evidence_argument(parser)
     args = parser.parse_args()
     if args.mechanism and args.experiment_type != "agent_with_memory":
         parser.error("--mechanism requires --experiment_type agent_with_memory")
@@ -223,6 +228,7 @@ if __name__ == "__main__":
             user_profiles=user_profiles,
             agent_with_reflection=True,
             mechanisms=args.mechanism,
+            evidence_source=args.evidence_source,
             with_proper_scaffolding=True,
             eval_size=args.eval_size,
             max_turns=args.max_turns,

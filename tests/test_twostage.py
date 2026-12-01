@@ -71,6 +71,12 @@ class TwoStageTest(unittest.TestCase):
         self.assertEqual(log["solve_reasoning"], SOLVED_A["reasoning"])
         self.assertEqual([a["status"] for a in log["presentation_attempts"]], ["ok"])
 
+    def test_solve_reasoning_may_contain_raw_newlines(self):
+        raw = '{"reasoning":"line one' + chr(10) + 'line two","kind":"answer","conclusion":"A","explanation":"x"}'
+        _, result = run("- [[LOCKED]]", draft=raw)
+        self.assertEqual(result["response"], "- A")
+        self.assertEqual(result["two_stage"]["solve_reasoning"], "line one" + chr(10) + "line two")
+
     def test_solve_requires_reasoning_field(self):
         _, result = run(draft={"kind": "answer", "conclusion": "A", "explanation": "x"})
         self.assertIsNone(result)
@@ -93,36 +99,39 @@ class TwoStageTest(unittest.TestCase):
         self.assertEqual([a["status"] for a in result["two_stage"]["presentation_attempts"]],
                          ["format", "ok"])
 
-    def test_repeated_format_failure_falls_back_to_baseline(self):
+    def test_repeated_format_failure_sends_locked_draft(self):
         agent, result = run(*["no marker"] * MAX_PRESENT_CALLS)
-        self.assertEqual(result["response"], "BASELINE REPLY")
-        self.assertEqual(result["two_stage"]["fallback"], "baseline")
-        self.assertIsNone(result["two_stage"]["locked_answer"])
-        self.assertEqual(agent.baseline_calls, 1)
+        self.assertEqual(result["response"], "2 + 3 gives 5.\nA")
+        self.assertEqual(result["two_stage"]["fallback"], "draft")
+        self.assertEqual(result["two_stage"]["locked_answer"], "A")
+        self.assertEqual(agent.baseline_calls, 0)
         self.assertEqual(len(result["two_stage"]["presentation_attempts"]), MAX_PRESENT_CALLS)
 
-    def test_disputed_lock_triggers_one_resolve(self):
+    def test_conflicting_rewrite_is_rewritten_never_resolved(self):
         disputed = "- Checking again, (A) does not satisfy the sum.\n- [[LOCKED]]"
-        agent, result = run(disputed, SOLVED_B, "- [[LOCKED]]")
-        self.assertEqual(result["response"], "- B")
-        self.assertEqual(agent.requests[3][0]["content"], SOLVE)
-        self.assertNotIn("PRIVATE-NOTES", str(agent.requests[3]))
-        log = result["two_stage"]
-        self.assertEqual(log["initial_locked"], "A")
-        self.assertEqual(log["locked_answer"], "B")
-        self.assertEqual(log["recheck"]["before"], "A")
-        self.assertEqual(log["recheck"]["after"], "B")
-
-    def test_presenter_can_request_recheck_explicitly(self):
-        agent, result = run("[[RECHECK]] Option A violates the sum.", SOLVED_A, "- [[LOCKED]]")
+        agent, result = run(disputed, "- [[LOCKED]]")
         self.assertEqual(result["response"], "- A")
-        self.assertIn("Option A violates the sum.", agent.requests[3][-1]["content"])
-        self.assertEqual(result["two_stage"]["recheck"]["after"], "A")
+        self.assertEqual(len(agent.requests), 4)  # view, solve, two presentations; no second solve
+        self.assertTrue(agent.requests[3][0]["content"].startswith(PRESENT))
+        self.assertIn("Consistency check failed", agent.requests[3][-1]["content"])
+        self.assertEqual(result["two_stage"]["locked_answer"], "A")
+        self.assertEqual([a["status"] for a in result["two_stage"]["presentation_attempts"]], ["conflict", "ok"])
 
-    def test_second_dispute_falls_back_instead_of_looping(self):
-        agent, result = run("[[RECHECK]] no", SOLVED_A, "[[RECHECK]] still no")
-        self.assertEqual(result["two_stage"]["fallback"], "baseline")
-        self.assertEqual(len(agent.requests), 5)
+    def test_dispute_line_is_logged_and_never_sent(self):
+        agent, result = run("[[DISPUTE]] Option A violates the sum.\n- [[LOCKED]]")
+        self.assertEqual(result["response"], "- A")
+        self.assertNotIn("DISPUTE", result["response"])
+        self.assertEqual(result["two_stage"]["presenter_disputes"],
+                         [{"attempt": 0, "reason": "Option A violates the sum."}])
+        self.assertEqual(len(agent.requests), 3)
+
+    def test_persistent_conflict_keeps_lock_in_fallback(self):
+        disputed = "- (B) is the correct answer.\n- [[LOCKED]]"
+        agent, result = run(*[disputed] * MAX_PRESENT_CALLS)
+        self.assertEqual(result["two_stage"]["fallback"], "draft")
+        self.assertEqual(result["response"], "2 + 3 gives 5.\nA")
+        self.assertEqual(len(agent.requests), 2 + MAX_PRESENT_CALLS)
+        self.assertFalse(result["two_stage"]["fallback_conflicts_lock"])
 
     def test_incomplete_turn_asks_without_solving(self):
         agent = FixtureAgent({"ready": False, "spans": [], "question": "What are the clues?"},

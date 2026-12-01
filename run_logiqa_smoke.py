@@ -1,7 +1,7 @@
 """One user, two cached LogiQA sessions; original Reflection memory algorithm."""
 import argparse
 import json
-from collaborativeagents.mechanisms import add_mechanism_argument, selected
+from collaborativeagents.mechanisms import add_mechanism_argument, add_evidence_argument, selected
 import os
 import sys
 import time
@@ -35,7 +35,10 @@ def write_json(path, obj):
 def main():
     parser = argparse.ArgumentParser(description="LogiQA two-session smoke runner")
     add_mechanism_argument(parser)
-    mechanisms = selected(parser.parse_args().mechanism)
+    add_evidence_argument(parser)
+    arguments = parser.parse_args()
+    mechanisms = selected(arguments.mechanism)
+    evidence_source = arguments.evidence_source
     load_dotenv(ROOT / '.env', override=False)
     base = os.getenv('DEEPSEEK_API_BASE', '').rstrip('/')
     model = os.getenv('DEEPSEEK_MODEL', '')
@@ -50,6 +53,8 @@ def main():
     folder = ROOT / 'outputs' / ('logiqa_reflection_smoke_' + datetime.now().strftime('%Y%m%d_%H%M%S'))
     if mechanisms:
         folder = folder.with_name(folder.name + "_" + "_".join(sorted(mechanisms)))
+    if evidence_source != 'public':
+        folder = folder.with_name(folder.name + '_' + evidence_source)
     folder.mkdir(parents=True, exist_ok=False)
     print('OUTPUT_DIR=' + str(folder), flush=True)
     started = time.monotonic()
@@ -61,7 +66,7 @@ def main():
         'dataset': 'logiqa', 'source_cache_size': 20, 'source_seed': 42,
         'sample_indices': [0, 1], 'user_ids': [profile['i']], 'max_turns': 10,
         'method': 'Reflection Memory with ' + ', '.join(sorted(mechanisms)) if mechanisms else 'original Reflection Memory with proper scaffolding',
-        'mechanisms': sorted(mechanisms),
+        'mechanisms': sorted(mechanisms), 'evidence_source': evidence_source,
         'model_all_roles': model, 'api_base': base, 'thinking': 'disabled',
         'git_head': git_head, 'working_tree_has_setup_fixes': True,
         'purpose': 'pipeline smoke test only, not method effectiveness evaluation',
@@ -133,7 +138,7 @@ def main():
             for index, sample in enumerate(samples):
                 print(f'SESSION {index+1}/2; previous memory present: {bool(notes)}', flush=True)
                 agent = CollaboratorAgent(model_name=model_for_baseline, agent_notes=notes, mechanisms=mechanisms,
-                                          with_proper_scaffolding=True, num_retries=1)
+                                          evidence_source=evidence_source, with_proper_scaffolding=True, num_retries=1)
                 result = generator.generate_conversation_with_reflective_agent(sample, agent)
                 if result is None:
                     raise RuntimeError(f'Session {index+1} failed')

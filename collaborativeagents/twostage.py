@@ -3,8 +3,9 @@
 v2 changes (see 版本说明-v2.md):
 - SOLVE writes unrestricted reasoning before committing to a conclusion.
 - PRESENT returns plain reply text with a [[LOCKED]] placeholder instead of JSON.
-- A presentation that disputes the locked conclusion triggers one re-solve.
-- Repeated presentation failure falls back to the baseline single-call reply.
+- The locked conclusion never changes after solving (paper: rewrite without altering the answer).
+  A presentation that contradicts it is rejected and rewritten; the presenter's doubt is logged.
+- Repeated presentation failure sends the locked conclusion with the solve explanation.
 """
 from copy import deepcopy
 import json
@@ -37,11 +38,6 @@ instead of guessing. Return one JSON object with the keys in exactly this order:
 or {"reasoning":"...","kind":"clarify","conclusion":"the specific question","explanation":""}.
 For questions asking for one letter A through D, put only that letter in conclusion."""
 
-RECHECK = """A reviewer doubts the conclusion above. Their note: {reason}
-Re-derive the answer from the excerpts alone, testing every option against every
-condition independently. Keep the conclusion if it survives; change it if it does not.
-Return the same JSON format, reasoning first."""
-
 PRESENT = """Rewrite the supplied draft as your reply to the user, in the user's preferred
 style and language. Use relevant presentation preferences from the conversation and the
 notes. Preserve the facts, inference and conclusion of the draft. Do not solve the task
@@ -51,16 +47,20 @@ exactly once, on its own line. That line may contain only an optional bullet, an
 label such as Answer:, Result: or Question:, the placeholder, and terminal punctuation; the
 system inserts the locked text there. Put greetings and explanations on other lines and
 never state an alternative conclusion.
-If you are confident the draft's conclusion is wrong, do not write a reply. Output instead
-a first line [[RECHECK]] followed by one sentence naming the violated condition.
-Otherwise output only the reply text itself: no JSON, no code fences, no comments about
-the rewrite."""
+The conclusion is final and will not change. If you believe it is wrong, you may put one
+first line [[DISPUTE]] followed by one sentence naming the violated condition; that line is
+logged for analysis and removed before sending. The rest must still be a reply that presents
+the locked conclusion consistently. Output only the reply text itself: no JSON, no code
+fences, no comments about the rewrite."""
 
 FORMAT_FEEDBACK = ("[Format check failed: {reason}. Rewrite the reply following the "
                    "system instructions. Output only the reply text.]")
+CONFLICT_FEEDBACK = ("[Consistency check failed: {reason}. The conclusion in [[LOCKED]] is final. "
+                     "Rewrite the reply so that nothing in it states or implies a different "
+                     "conclusion. Output only the reply text.]")
 
 MARKER = "[[LOCKED]]"
-RECHECK_MARKER = "[[RECHECK]]"
+DISPUTE_MARKER = "[[DISPUTE]]"
 MAX_PRESENT_CALLS = 3
 SLOT_LINE = re.compile(
     r"\s*(?:(?:[-*•]|\d{1,2}[.)])\s+)?"
@@ -87,7 +87,9 @@ def _request(agent, system, messages, validate):
     for _ in range(agent.num_retries):
         response = agent.completion(request)
         try:
-            data = json.loads(response)
+            # strict=False: models often put literal newlines inside long JSON
+            # strings (observed in the call-7 replay, 1 of 10 new-prompt solves).
+            data = json.loads(response, strict=False)
             if isinstance(data, dict) and validate(data):
                 return data
         except (ValueError, TypeError):
@@ -152,12 +154,21 @@ def _plain(response):
     return text
 
 
+def split_dispute(text):
+    """Separate an optional leading [[DISPUTE]] line (logged, never sent) from the reply."""
+    if text is None:
+        return None, None
+    stripped = text.lstrip()
+    if not stripped.startswith(DISPUTE_MARKER):
+        return None, text
+    first, _, rest = stripped.partition("\n")
+    return first[len(DISPUTE_MARKER):].strip() or "presenter disputed without reason", rest.strip()
+
+
 def check_rewrite(text, locked):
     """Return (status, reason). status is ok, format, or conflict."""
     if text is None or not text.strip():
         return "format", "empty reply"
-    if text.lstrip().startswith(RECHECK_MARKER):
-        return "conflict", text.lstrip()[len(RECHECK_MARKER):].strip() or "presenter requested recheck"
     if text.count(MARKER) != 1:
         return "format", f"the placeholder {MARKER} must appear exactly once, found {text.count(MARKER)}"
     slot = next(line for line in text.splitlines() if MARKER in line)
@@ -170,11 +181,8 @@ def check_rewrite(text, locked):
     return "ok", ""
 
 
-def _solve(agent, excerpts, previous=None, reason=None):
+def _solve(agent, excerpts):
     messages = [{"role": "user", "content": json.dumps(excerpts, ensure_ascii=False)}]
-    if previous is not None:
-        messages += [{"role": "assistant", "content": json.dumps(previous, ensure_ascii=False)},
-                     {"role": "user", "content": RECHECK.format(reason=reason)}]
     return _request(agent, SOLVE, messages, _valid_draft)
 
 
@@ -202,56 +210,44 @@ def two_stage_response(agent, conversation):
     else:
         draft = {"reasoning": "", "kind": "clarify", "conclusion": view["question"], "explanation": ""}
 
-    initial_locked = locked = draft["conclusion"].strip()
+    locked = draft["conclusion"].strip()
     history = deepcopy(turns)
     if agent.with_proper_scaffolding:
         history = agent.add_scaffolding_to_conversation(history)
         if history is None:
             return None
 
-    attempts, recheck, response = [], None, None
-    feedback = []
+    # The lock is final: every attempt presents the same conclusion. A conflicting or
+    # malformed rewrite is rejected and retried with the specific reason as feedback.
+    presentation_data = {"kind": draft["kind"], "locked": locked,
+                         "explanation": draft["explanation"], "notes": agent.agent_notes}
+    system = PRESENT + "\n" + json.dumps(presentation_data, ensure_ascii=False)
+    attempts, disputes, response, feedback = [], [], None, []
     while len(attempts) < MAX_PRESENT_CALLS:
-        presentation_data = {"kind": draft["kind"], "locked": locked,
-                             "explanation": draft["explanation"], "notes": agent.agent_notes}
-        system = PRESENT + "\n" + json.dumps(presentation_data, ensure_ascii=False)
         request = agent.truncate_messages([{"role": "system", "content": system}] + history + feedback)
         if len(request) < 2:
             break
         raw = agent.completion(request)
-        text = _plain(raw)
+        dispute, text = split_dispute(_plain(raw))
+        if dispute:
+            disputes.append({"attempt": len(attempts), "reason": dispute})
         status, reason = check_rewrite(text, locked)
-        attempts.append({"status": status, "reason": reason, "locked": locked})
+        attempts.append({"status": status, "reason": reason})
         if status == "ok":
             response = text.replace(MARKER, locked)
             break
-        if status == "conflict" and recheck is None and draft["kind"] == "answer":
-            revised = _solve(agent, excerpts, previous=draft, reason=reason)
-            recheck = {"reason": reason, "before": locked,
-                       "after": revised["conclusion"].strip() if revised else None}
-            if revised is not None and revised["kind"] == "answer":
-                draft = revised
-                locked = revised["conclusion"].strip()
-            feedback = []
-            continue
-        if status == "format":
-            feedback = [{"role": "assistant", "content": raw if isinstance(raw, str) else ""},
-                        {"role": "user", "content": FORMAT_FEEDBACK.format(reason=reason)}]
-        else:
-            # A second dispute after the one permitted re-solve: stop rewriting.
-            break
+        template = FORMAT_FEEDBACK if status == "format" else CONFLICT_FEEDBACK
+        feedback = [{"role": "assistant", "content": raw if isinstance(raw, str) else ""},
+                    {"role": "user", "content": template.format(reason=reason)}]
 
     fallback = None
     if response is None:
-        baseline = agent.baseline_response(conversation)
-        if baseline is None:
-            return None
-        response = str(baseline["response"])
-        fallback = "baseline"
+        # Stay inside the mechanism: send the solve stage's own output with the locked line.
+        response = "\n".join(filter(None, [draft["explanation"].strip(), locked]))
+        fallback = "draft"
     return {"response": response, "two_stage": {
-        "kind": draft["kind"], "task_spans": evidence, "initial_locked": initial_locked,
-        "locked_answer": None if fallback else locked, "solve_reasoning": draft["reasoning"],
-        "draft_explanation": draft["explanation"], "presentation_attempts": attempts,
-        "recheck": recheck, "fallback": fallback,
+        "kind": draft["kind"], "task_spans": evidence, "locked_answer": locked,
+        "solve_reasoning": draft["reasoning"], "draft_explanation": draft["explanation"],
+        "presentation_attempts": attempts, "presenter_disputes": disputes, "fallback": fallback,
         "fallback_conflicts_lock": bool(fallback and conflict(response, locked)),
     }}

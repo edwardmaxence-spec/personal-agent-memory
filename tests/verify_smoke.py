@@ -44,6 +44,18 @@ def canned_reply(messages, steps):
         body, tag = NOTE, "original_update"
     elif first.startswith("You are a preprocessing agent"):
         body, tag = {"reasoning": "fixture", "relevant_notes": ""}, "retrieve"
+    elif first.startswith("Annotate the user's feedback"):
+        turns = json.loads(last)
+        items = []
+        for t in turns:
+            if t["role"] != "user":
+                continue
+            fix = t["content"] == PREFERENCE
+            items.append({"turn": t["turn"], "communication_correction": fix,
+                          "correction_quote": t["content"] if fix else "", "task_dispute": False,
+                          "reaction": "none" if t["turn"] == 1 else "proceeds", "approval_quote": "",
+                          "preference_statements": [{"quote": t["content"]}] if fix else []})
+        body, tag = {"annotations": items}, "annotate"
     elif first.startswith("Examine the labeled windows"):
         body = {"findings": [{"pair_index": 0, "scope": "Comparing options", "rule": RULE,
                               "persistence": "cross_task", "evidence": PREFERENCE}]}
@@ -56,7 +68,9 @@ def canned_reply(messages, steps):
     elif first.startswith("Independently test"):
         historical = json.loads(last)["historical_positives"]
         body = {"supported": True, "excludes_negative": True, "allows_positive": True,
-                "historical": [{"id": x["id"], "compatible": True} for x in historical]}
+                "historical": [{"id": x["id"], "compatible": True} for x in historical],
+                "historical_negative": [{"id": x["id"], "still_excluded": True}
+                                        for x in json.loads(last)["historical_negatives"]]}
         tag = "boundary_verify"
     elif first.startswith("Prepare a task-only view"):
         turns = [json.loads(m["content"]) for m in messages[1:]]
@@ -79,7 +93,7 @@ def canned_reply(messages, steps):
     return body if isinstance(body, str) else json.dumps(body)
 
 
-def verify(smoke, flags):
+def verify(smoke, flags, source="public"):
     steps = []
     request_log = []
 
@@ -91,7 +105,7 @@ def verify(smoke, flags):
         return SimpleNamespace(choices=[choice], usage=None, model="deepseek-flash")
 
     fake_openai = SimpleNamespace(chat=SimpleNamespace(completions=SimpleNamespace(create=create)))
-    args = [str(smoke.__file__)] + [arg for f in flags for arg in ("--mechanism", f)]
+    args = [str(smoke.__file__)] + [arg for f in flags for arg in ("--mechanism", f)] + ["--evidence-source", source]
     problems = [{"problem": p, "solution": "B"} for p in (QUESTION, NEXT_QUESTION)]
     profile = {"i": 0, "persona": "a synthetic learner", "preferences": [PREFERENCE, "concise", "polite"]}
     with tempfile.TemporaryDirectory() as name, contextlib.ExitStack() as stack:
@@ -111,6 +125,7 @@ def verify(smoke, flags):
         summary = json.loads((folder / "summary.json").read_text(encoding="utf-8"))
         config = json.loads((folder / "config.json").read_text(encoding="utf-8"))
         assert set(config.get("mechanisms", [])) == set(flags)
+        assert config.get("evidence_source") == source
         result = json.loads((folder / "results.json").read_text(encoding="utf-8"))
     assert summary["status"] == "complete" and summary["completed_sessions"] == 2
     assert summary["api_calls"] == len(steps) and summary["average_user_effort"] == .5
@@ -119,6 +134,8 @@ def verify(smoke, flags):
     for mechanism, tag in dict(contrast="contrast", boundary="boundary_verify", twostage="solve").items():
         assert (tag in steps) == (mechanism in flags), (tag, flags, steps)
     assert ("original_update" in steps) == (not set(flags).intersection({"contrast","boundary"}))
+    learns = bool(set(flags).intersection({"contrast", "boundary"}))
+    assert ("annotate" in steps) == (learns and source == "public"), (flags, source, steps)
     for session in result["sessions"]:
         assert session["evaluation"]["accuracy"]["accuracy"] == 1
     if "contrast" in flags or "boundary" in flags:
@@ -129,7 +146,7 @@ def verify(smoke, flags):
     requests = [r for t, r in zip(steps, request_log) if t != "judge"]
     judges = [r for t, r in zip(steps, request_log) if t == "judge"]
     canonical = json.dumps([result, requests, sorted(judges, key=lambda r: str(r["messages"]))], sort_keys=True)
-    return {"mechanisms": list(flags), "fake_calls": len(steps), "sessions": 2,
+    return {"mechanisms": list(flags), "evidence_source": source, "fake_calls": len(steps), "sessions": 2,
             "trace_sha256": sha256(canonical.encode()).hexdigest()}
 
 
@@ -150,10 +167,12 @@ def main():
         AVAILABLE = ()
     for size in range(len(AVAILABLE) + 1):
         for flags in combinations(AVAILABLE, size):
-            report = verify(smoke, flags)
-            if not flags and args.expected_off_hash:
-                assert report["trace_sha256"] == args.expected_off_hash, report
-            print(json.dumps(report), flush=True)
+            sources = ("public", "oracle") if set(flags) & {"contrast", "boundary"} else ("public",)
+            for source in sources:
+                report = verify(smoke, flags, source)
+                if not flags and args.expected_off_hash:
+                    assert report["trace_sha256"] == args.expected_off_hash, report
+                print(json.dumps(report), flush=True)
 
 
 if __name__ == "__main__":

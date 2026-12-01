@@ -27,9 +27,11 @@ class ConversationGenerator:
         collaborator_api_base=None,
         collaborator_api_key=None,
         mechanisms=(),
+        evidence_source="public",
     ):
         self.user_task_description = user_task_description
         self.mechanisms = mechanisms
+        self.evidence_source = evidence_source
         self.user_persona = user_persona
         self.user_preferences = user_preferences
         self.max_turns = max_turns
@@ -182,6 +184,7 @@ class ConversationGenerator:
                         model_name=self.collaborator_model_name,
                         agent_notes=agent_notes,
                         mechanisms=self.mechanisms,
+                        evidence_source=self.evidence_source,
                         with_proper_scaffolding=self.with_proper_scaffolding,
                         api_base=self.collaborator_api_base,
                         api_key=self.collaborator_api_key,
