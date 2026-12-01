@@ -1,5 +1,7 @@
 """One user, two cached LogiQA sessions; original Reflection memory algorithm."""
+import argparse
 import json
+from collaborativeagents.mechanisms import add_mechanism_argument, selected
 import os
 import sys
 import time
@@ -31,6 +33,9 @@ def write_json(path, obj):
 
 
 def main():
+    parser = argparse.ArgumentParser(description="LogiQA two-session smoke runner")
+    add_mechanism_argument(parser)
+    mechanisms = selected(parser.parse_args().mechanism)
     load_dotenv(ROOT / '.env', override=False)
     base = os.getenv('DEEPSEEK_API_BASE', '').rstrip('/')
     model = os.getenv('DEEPSEEK_MODEL', '')
@@ -43,6 +48,8 @@ def main():
     samples = data[:2]
     profile = run.load_user_profiles()[0]
     folder = ROOT / 'outputs' / ('logiqa_reflection_smoke_' + datetime.now().strftime('%Y%m%d_%H%M%S'))
+    if mechanisms:
+        folder = folder.with_name(folder.name + "_" + "_".join(sorted(mechanisms)))
     folder.mkdir(parents=True, exist_ok=False)
     print('OUTPUT_DIR=' + str(folder), flush=True)
     started = time.monotonic()
@@ -53,7 +60,8 @@ def main():
     write_json(folder / 'config.json', {
         'dataset': 'logiqa', 'source_cache_size': 20, 'source_seed': 42,
         'sample_indices': [0, 1], 'user_ids': [profile['i']], 'max_turns': 10,
-        'method': 'original Reflection Memory with proper scaffolding',
+        'method': 'Reflection Memory with ' + ', '.join(sorted(mechanisms)) if mechanisms else 'original Reflection Memory with proper scaffolding',
+        'mechanisms': sorted(mechanisms),
         'model_all_roles': model, 'api_base': base, 'thinking': 'disabled',
         'git_head': git_head, 'working_tree_has_setup_fixes': True,
         'purpose': 'pipeline smoke test only, not method effectiveness evaluation',
@@ -124,13 +132,13 @@ def main():
              patch.object(evaluator_module, 'completion', adapter('judge')):
             for index, sample in enumerate(samples):
                 print(f'SESSION {index+1}/2; previous memory present: {bool(notes)}', flush=True)
-                agent = CollaboratorAgent(model_name=model_for_baseline, agent_notes=notes,
+                agent = CollaboratorAgent(model_name=model_for_baseline, agent_notes=notes, mechanisms=mechanisms,
                                           with_proper_scaffolding=True, num_retries=1)
                 result = generator.generate_conversation_with_reflective_agent(sample, agent)
                 if result is None:
                     raise RuntimeError(f'Session {index+1} failed')
                 result['notes_before'] = notes
-                updated = agent.update_agent_notes(notes, result['conversation'])
+                updated = agent.update_session_notes(notes, result)
                 if not updated or not isinstance(updated.get('agent_notes'), str):
                     raise RuntimeError('Memory update failed; preserved conversation in checkpoint')
                 notes = updated['agent_notes']

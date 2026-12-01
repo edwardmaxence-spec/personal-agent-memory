@@ -1,5 +1,10 @@
 from json_repair import repair_json
 from litellm import completion as llm_completion, batch_completion as llm_batch_completion, token_counter
+from collaborativeagents.mechanisms import selected
+from collaborativeagents.correction_evidence import correction_pairs
+from collaborativeagents.contrast import infer_contrast
+from collaborativeagents.boundary import render_rules, update_boundaries
+from collaborativeagents.twostage import two_stage_response
 import copy
 import re
 
@@ -16,11 +21,15 @@ class CollaboratorAgent():
         api_base=None,
         api_key=None,
         num_retries=10,
-        max_context_tokens=16384
+        max_context_tokens=16384,
+        mechanisms=(),
     ):
         self.num_retries = num_retries
         self.model_name = model_name
 
+        self.mechanisms = selected(mechanisms)
+        if "boundary" in self.mechanisms:
+            agent_notes = render_rules(agent_notes or "")
         self.agent_notes = agent_notes
         self.with_proper_scaffolding = with_proper_scaffolding
         self.max_new_tokens = max_new_tokens = 2048
@@ -92,6 +101,8 @@ class CollaboratorAgent():
                 return messages
 
     def generate_collaborator_response(self, conversation):
+        if "twostage" in self.mechanisms:
+            return two_stage_response(self, conversation)
         conversation = copy.deepcopy(conversation)
         for _ in range(self.num_retries):
             if self.with_proper_scaffolding:
@@ -113,6 +124,29 @@ class CollaboratorAgent():
         
         print(f"Failed to generate collaborator response after {self.num_retries} retries")
         return None
+
+    def update_session_notes(self, old_notes, result):
+        if "boundary" in self.mechanisms:
+            pairs = correction_pairs(result["conversation"], result["full_conversation_log"])
+            if "contrast" in self.mechanisms:
+                # Each proposal is grounded in exactly one observed correction.
+                state = old_notes
+                audits = []
+                for pair_index, pair in enumerate(pairs):
+                    proposal = infer_contrast(self.completion, render_rules(state), [pair])
+                    suggestions = proposal["findings"]
+                    if suggestions:
+                        checked = update_boundaries(state, [pair], self.completion, suggested_rules=suggestions)
+                        state = checked["agent_notes"]
+                        audits.extend({**item, "pair": pair_index} for item in checked["boundary_audit"])
+                    else:
+                        audits.append({"pair": pair_index, "status": "no_contrast_finding"})
+                return {"agent_notes": state, "boundary_audit": audits}
+            return update_boundaries(old_notes, pairs, self.completion)
+        if "contrast" in self.mechanisms:
+            pairs = correction_pairs(result["conversation"], result["full_conversation_log"])
+            return infer_contrast(self.completion, old_notes, pairs)
+        return self.update_agent_notes(old_notes, result["conversation"])
 
     def update_agent_notes(self, agent_notes, conversation):
         conversation_str = get_conversation_string(conversation)

@@ -25,9 +25,11 @@ class ConversationGenerator:
         user_api_key=None,
         collaborator_model_name=None,
         collaborator_api_base=None,
-        collaborator_api_key=None
+        collaborator_api_key=None,
+        mechanisms=(),
     ):
         self.user_task_description = user_task_description
+        self.mechanisms = mechanisms
         self.user_persona = user_persona
         self.user_preferences = user_preferences
         self.max_turns = max_turns
@@ -179,13 +181,14 @@ class ConversationGenerator:
                     collaborator_agent = CollaboratorAgent(
                         model_name=self.collaborator_model_name,
                         agent_notes=agent_notes,
+                        mechanisms=self.mechanisms,
                         with_proper_scaffolding=self.with_proper_scaffolding,
                         api_base=self.collaborator_api_base,
                         api_key=self.collaborator_api_key,
                     )
                     curr_result = self.generate_conversation_with_reflective_agent(sample, collaborator_agent)
 
-                    agent_notes = collaborator_agent.update_agent_notes(agent_notes, curr_result["conversation"])
+                    agent_notes = collaborator_agent.update_session_notes(agent_notes, curr_result)
                     curr_result["agent_notes"] = agent_notes
                     generated_conversations.append(curr_result)
 
