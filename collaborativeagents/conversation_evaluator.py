@@ -3,8 +3,6 @@ from litellm import completion
 from json_repair import repair_json
 from concurrent.futures import ThreadPoolExecutor, as_completed
 from tqdm import tqdm
-from human_eval.execution import check_correctness
-from bigcodebench.eval import untrusted_check
 
 from collaborativeagents.prompts import accuracy_prompt_qa, answer_extraction_prompt_humaneval, answer_extraction_prompt_bigcodebench
 from collaborativeagents.utils import get_conversation_string
@@ -64,6 +62,12 @@ class ConversationEvaluator:
         }
 
         return sample_and_conversation
+
+    def evaluate_conversation(self, sample_and_conversation):
+        """Dispatch the five QA datasets to the existing QA scoring routine."""
+        if self.dataset_name not in {"math-hard", "math-500", "logiqa", "mmlu", "medqa"}:
+            raise ValueError(f"Unsupported QA dataset: {self.dataset_name}")
+        return self.evaluate_conversation_acc(sample_and_conversation)
 
     def evaluate_conversations(self, conversations):
         evaluated_conversations = []
