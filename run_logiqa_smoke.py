@@ -128,7 +128,7 @@ def main():
     generator = ConversationGenerator(user_task_description=description,
         user_persona=profile['persona'],
         user_preferences='\n'.join(f'{i+1}. {p}' for i, p in enumerate(profile['preferences'])),
-        max_turns=10, with_proper_scaffolding=True, num_retries=1, batch_size=1,
+        max_turns=10, with_proper_scaffolding=True, num_retries=3, batch_size=1,
         user_model_name=model_for_baseline, collaborator_model_name=model_for_baseline)
     summary = {'status': 'running', 'requested_sessions': 2}
     notes = ''

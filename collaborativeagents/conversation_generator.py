@@ -38,6 +38,9 @@ class ConversationGenerator:
         self.with_proper_scaffolding = with_proper_scaffolding
         self.num_retries = num_retries
         self.batch_size = batch_size
+        # Session-attempt record of the latest reflective session (observation only; it never
+        # changes what is generated or returned). Wrong answers are not errors and never retried.
+        self.attempt_log = []
 
         self.user_model_name = user_model_name
         self.user_api_base = user_api_base
@@ -130,7 +133,11 @@ class ConversationGenerator:
     def generate_conversation_with_reflective_agent(self, sample, collaborator_agent):
         problem,solution = sample['problem'],sample['solution']
 
+        self.attempt_log = []
         for retry in range(self.num_retries):
+            if hasattr(collaborator_agent, "last_failure"):
+                collaborator_agent.last_failure = None
+            conversation = []
             try:
                 user_agent = UserAgent(
                     user_task_description=self.user_task_description,
@@ -160,12 +167,20 @@ class ConversationGenerator:
                     conversation.append({"role": "assistant", "content": str(collaborator_response["response"])})
                     full_conversation_log.append(collaborator_response)
 
+                self.attempt_log.append({"attempt": retry + 1, "status": "ok"})
                 return {
                     "sample": sample,
                     "conversation": conversation,
                     "full_conversation_log": full_conversation_log
                 }
             except Exception as e:
+                failure = getattr(collaborator_agent, "last_failure", None)
+                self.attempt_log.append({
+                    "attempt": retry + 1, "status": "error", "error_type": type(e).__name__,
+                    "error": str(e)[:500], "turns_before_error": len(conversation),
+                    "mechanism_failure": None if failure is None else
+                        {"stage": failure.get("stage"), "attempts": failure.get("attempts")},
+                })
                 print(f"An error occurred: {e}")
                 print(traceback.format_exc())
                 print(f"Retrying {retry+1} times")
