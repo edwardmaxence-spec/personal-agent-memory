@@ -3,7 +3,7 @@ import unittest
 
 from collaborativeagents.structured import StructuredOutputError, MAX_ATTEMPTS
 from collaborativeagents.twostage import (two_stage_response, conflict, check_rewrite, parse_solve,
-                                          TASK_VIEW, SOLVE, PRESENT, MAX_PRESENT_CALLS)
+                                          TASK_VIEW, SOLVE, PRESENT, MAX_PRESENT_CALLS, SOLVE_MAX_TOKENS)
 
 FENCE = "\x60\x60\x60"
 
@@ -16,15 +16,19 @@ class FixtureAgent:
     def __init__(self, *responses):
         self.responses = iter(responses)
         self.requests = []
+        self.output_budgets = []
+        self.context_budgets = []
         self.selected = 0
         self.baseline_calls = 0
 
-    def completion(self, messages):
+    def completion(self, messages, *, max_tokens=None):
+        self.output_budgets.append(max_tokens)
         self.requests.append(messages)
         item = next(self.responses)
         return item if isinstance(item, str) else json.dumps(item)
 
-    def truncate_messages(self, messages):
+    def truncate_messages(self, messages, *, max_new_tokens=None):
+        self.context_budgets.append(max_new_tokens)
         return messages
 
     def add_scaffolding_to_conversation(self, messages):
@@ -71,6 +75,30 @@ class TwoStageTest(unittest.TestCase):
         self.assertIsNone(log["fallback"])
         self.assertEqual(log["solve_reasoning"], SOLVED_A["reasoning"])
         self.assertEqual([a["status"] for a in log["presentation_attempts"]], ["ok"])
+
+    def test_larger_budget_only_for_solve_and_retries(self):
+        bare = {"kind": "answer", "conclusion": "A", "explanation": "x"}
+        agent = FixtureAgent(view(), bare, SOLVED_A, "- [[LOCKED]]")
+        result = two_stage_response(agent, [{"role": "user", "content": REQUEST}])
+        self.assertEqual(agent.output_budgets, [None, SOLVE_MAX_TOKENS, SOLVE_MAX_TOKENS, None])
+        self.assertEqual(agent.context_budgets.count(SOLVE_MAX_TOKENS), 2)
+        self.assertEqual(result["two_stage"]["solve_max_tokens"], SOLVE_MAX_TOKENS)
+        self.assertEqual(result["two_stage"]["locked_answer"], "A")
+
+    def test_confirmation_retains_full_history_but_does_not_cache_answer(self):
+        # Simulate the task-view model selecting earlier conditions after acknowledgement.
+        # This checks wiring/isolation, not the live model's semantic accuracy.
+        turns = [{"role": "user", "content": "Use bullets. " + TASK},
+                 {"role": "assistant", "content": "The answer is A."},
+                 {"role": "user", "content": "Thanks, option A it is."}]
+        agent = FixtureAgent(view(), SOLVED_A, "- [[LOCKED]]")
+        result = two_stage_response(agent, turns)
+        sent = json.loads(agent.requests[0][1]["content"])
+        self.assertEqual([x["content"] for x in sent], [x["content"] for x in turns])
+        self.assertIn("WHOLE visible conversation", agent.requests[0][0]["content"])
+        self.assertEqual(json.loads(agent.requests[1][1]["content"]), [TASK])
+        self.assertEqual(agent.requests[1][0]["content"], SOLVE)  # still solves this turn
+        self.assertEqual(result["two_stage"]["kind"], "answer")
 
     def test_solve_reasoning_may_contain_raw_newlines(self):
         raw = '{"reasoning":"line one' + chr(10) + 'line two","kind":"answer","conclusion":"A","explanation":"x"}'
@@ -188,7 +216,7 @@ class TwoStageTest(unittest.TestCase):
 
     def test_truncated_turns_cannot_supply_evidence(self):
         class ShortWindow(FixtureAgent):
-            def truncate_messages(self, messages):
+            def truncate_messages(self, messages, *, max_new_tokens=None):
                 if messages[0]["content"] == TASK_VIEW and len(json.loads(messages[1]["content"])) > 1:
                     return messages[:1]
                 return messages

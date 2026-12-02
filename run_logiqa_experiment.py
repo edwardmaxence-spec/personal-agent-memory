@@ -52,6 +52,7 @@ from collaborativeagents.agents import CollaboratorAgent
 from collaborativeagents.conversation_generator import ConversationGenerator
 from collaborativeagents.conversation_evaluator import ConversationEvaluator
 import experiment_summary
+from collaborativeagents.twostage import SOLVE_MAX_TOKENS
 
 GROUPS = {'baseline': (), 'full': ('boundary', 'contrast', 'twostage')}
 SESSION_ATTEMPTS = 3
@@ -158,6 +159,9 @@ def main(argv=None):
         'structured_output': 'JSON object enforced for simulated user and judge; simulator final input '
                              'repeats output contract; collaborator remains free text',
         'note_metrics': 'see experiment_summary.py for every denominator',
+        # Method-internal budget difference, recorded explicitly for interpretation.
+        'internal_solve_max_tokens': SOLVE_MAX_TOKENS if 'twostage' in mechanisms else None,
+        'default_collaborator_max_tokens': 2048,
     }
     if (folder / 'config.json').exists():
         if not args.resume:

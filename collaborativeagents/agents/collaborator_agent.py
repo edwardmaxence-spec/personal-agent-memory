@@ -59,8 +59,9 @@ class CollaboratorAgent():
             else:
                 self.system_prompt = agent_system_prompt.format(max_new_tokens=max_new_tokens)
 
-    def truncate_messages(self, messages):
-        available = self.max_context_tokens - self.max_new_tokens - 500  # 500 token safety buffer
+    def truncate_messages(self, messages, *, max_new_tokens=None):
+        output_budget = self.max_new_tokens if max_new_tokens is None else max_new_tokens
+        available = self.max_context_tokens - output_budget - 500  # 500 token safety buffer
         while len(messages) > 1 and token_counter(model=self.model_name, messages=messages) > available:
             messages = messages[:1] + messages[2:]
         return messages
@@ -75,8 +76,10 @@ class CollaboratorAgent():
             final_response = re.sub(r'<\|[^|]+\|>', '', final_response)
             return final_response.strip()
 
-    def completion(self, messages):
-        response = llm_completion(model=self.model_name, messages=messages, num_retries=self.num_retries, **self.kwargs).choices[0].message.content
+    def completion(self, messages, *, max_tokens=None):
+        # Per-call override for internal solving only; never mutate shared/default settings.
+        kwargs = self.kwargs if max_tokens is None else {**self.kwargs, "max_tokens": max_tokens}
+        response = llm_completion(model=self.model_name, messages=messages, num_retries=self.num_retries, **kwargs).choices[0].message.content
 
         # Extract final response from gpt-oss harmony format
         if "oss" in self.model_name.lower() or "gpt-oss" in self.model_name.lower():

@@ -26,6 +26,16 @@ answer, retain the underlying task. Omit social exchanges and constraints on ton
 length, number of displayed steps, and formatting. Separate a task and a formatting
 request in the same sentence by copying just the task clause. Use earlier
 assistant text only if needed to resolve what the user refers to. Do not solve.
+Track the active task across the WHOLE visible conversation, not just the latest user
+message. Conditions and choices may arrive in separate earlier messages: combine their
+verbatim spans and retain them until the user actually replaces or corrects the task.
+A thank-you, confirmation (e.g. "Option C it is"), request to continue, or format-only
+correction does NOT erase the active task or make previously supplied information missing.
+If the earlier task is complete, keep ready=true with its original conditions and choices;
+do not ask the user to repeat them. Do not copy a previous answer as a substitute for the
+original task, and do not treat acceptance as evidence that an answer is correct.
+Still use ready=false when an essential condition or set of choices really is absent.
+This extracts task context only: do not cache or lock any answer across turns.
 Return JSON {"spans":[{"turn":0,"text":"exact excerpt"}],"ready":true} or,
 if the information is insufficient, set ready to false and include a nonempty
 "question" asking for the missing fact. Turn indices are zero-based."""
@@ -34,7 +44,8 @@ SOLVE = """Solve the task using the public excerpts, listed in conversational or
 First write your full working as plain text (not JSON), BEFORE committing to a conclusion:
 restate each condition of the problem, then derive the result. For a multiple-choice
 question, test every option against every condition and state explicitly why each failing
-option fails. Length and format of the working are unrestricted; only you read it. Respect
+option fails. The working has no user-facing style restrictions; only you read it. The API output
+limit is finite: complete the reasoning and reserve room for the final JSON line. Respect
 constraints on the problem itself. If the working reveals an error, correct it before
 concluding. If insufficient information remains, ask a clarifying question instead of guessing.
 After the working, end with exactly one final line containing only a JSON object:
@@ -67,6 +78,9 @@ CONFLICT_FEEDBACK = ("[Consistency check failed: {reason}. The conclusion in [[L
 FENCE = "\x60"
 MARKER = "[[LOCKED]]"
 DISPUTE_MARKER = "[[DISPUTE]]"
+# Internal reasoning needs more headroom than a user-facing reply. This remains a
+# finite limit, not a guarantee of unbounded reasoning. Other calls keep 2048 tokens.
+SOLVE_MAX_TOKENS = 8192
 MAX_PRESENT_CALLS = 3
 SLOT_LINE = re.compile(
     r"\s*(?:(?:[-*•]|\d{1,2}[.)])\s+)?"
@@ -217,7 +231,11 @@ def check_rewrite(text, locked):
 
 def _solve(agent, excerpts):
     messages = [{"role": "user", "content": json.dumps(excerpts, ensure_ascii=False)}]
-    return _ask(agent, "solve", SOLVE, messages, parse_solve)
+    # Reserve the SAME output budget when truncating input and making the API call.
+    # Keep both overrides local: baseline, memory and presentation defaults are unchanged.
+    return ask(lambda request: agent.completion(request, max_tokens=SOLVE_MAX_TOKENS),
+               lambda request: agent.truncate_messages(request, max_new_tokens=SOLVE_MAX_TOKENS),
+               "solve", SOLVE, messages, parse_solve)
 
 
 def two_stage_response(agent, conversation):
@@ -284,6 +302,7 @@ def two_stage_response(agent, conversation):
         "kind": draft["kind"], "task_spans": evidence, "locked_answer": locked,
         "task_view_attempts": view_attempts, "solve_attempts": solve_attempts,
         "solve_reasoning": draft["reasoning"], "draft_explanation": draft["explanation"],
+        "solve_max_tokens": SOLVE_MAX_TOKENS if view["ready"] else None,
         "presentation_attempts": attempts, "presenter_disputes": disputes, "fallback": fallback,
         "fallback_conflicts_lock": bool(fallback and conflict(response, locked)),
     }}
