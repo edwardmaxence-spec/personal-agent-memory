@@ -4,6 +4,7 @@ import unittest
 from unittest.mock import Mock
 
 from collaborativeagents import public_evidence as pe
+from collaborativeagents.structured import StructuredOutputError, MAX_ATTEMPTS
 from collaborativeagents.contrast import infer_contrast
 
 GREETING = "How can I help you?"
@@ -94,8 +95,20 @@ class PublicEvidenceTests(unittest.TestCase):
         bad_quote["annotations"][1]["correction_quote"] = "use bullets"  # paraphrase
         missing = {"annotations": GOOD["annotations"][:3]}
         for reply in (bad_quote, missing):
-            with self.subTest(reply=reply), self.assertRaises(ValueError):
-                self.extract(reply)
+            with self.subTest(reply=reply):
+                agent = Agent(*[reply] * MAX_ATTEMPTS)
+                with self.assertRaises(StructuredOutputError):
+                    pe.extract(agent, {"conversation": CONV, "full_conversation_log": []}, "public")
+                self.assertEqual(len(agent.requests), MAX_ATTEMPTS)
+
+    def test_annotation_retry_shows_reason_and_recovers(self):
+        bad_quote = json.loads(json.dumps(GOOD))
+        bad_quote["annotations"][1]["correction_quote"] = "use bullets"
+        agent = Agent(bad_quote, GOOD)
+        evidence = pe.extract(agent, {"conversation": CONV, "full_conversation_log": []}, "public")
+        self.assertEqual(len(evidence["pairs"]), 1)
+        self.assertEqual([a["status"] for a in evidence["annotation_attempts"]], ["invalid", "ok"])
+        self.assertIn("verbatim", agent.requests[1][0]["content"])
 
     def test_oracle_source_keeps_original_extractor_and_makes_no_call(self):
         agent = Agent()
@@ -136,8 +149,10 @@ class StatementScopeTests(unittest.TestCase):
 
     def test_finding_must_name_exactly_one_evidence_item(self):
         both = {"pair_index": 0, "statement_index": 0, "persistence": "cross_task"}
-        with self.assertRaises(ValueError):
-            infer_contrast(Mock(return_value=json.dumps({"findings": [both]})), "old", [], [self.statement])
+        complete = Mock(return_value=json.dumps({"findings": [both]}))
+        with self.assertRaises(StructuredOutputError):
+            infer_contrast(complete, "old", [], [self.statement])
+        self.assertEqual(complete.call_count, MAX_ATTEMPTS)
 
     def test_no_evidence_means_no_call(self):
         complete = Mock(side_effect=AssertionError("must not run"))
@@ -174,13 +189,15 @@ class FullVersionStatementTests(unittest.TestCase):
     def test_cross_task_statement_is_verified_then_stored(self):
         scope = {"findings": [{"statement_index": 0, "persistence": "cross_task", "scope": "all replies",
                                "rule": "Use bullet points.", "evidence": "From now on"}]}
-        propose = {"proposals": [{"target": None, "rule": "Use bullet points in all replies.", "quote": "From now on"}]}
-        verify = {"supported": True, "historical": [], "historical_negative": []}
+        propose = {"proposals": [{"target": None, "basis": 0, "scope": "all replies",
+                                  "rule": "Use bullet points.", "quote": "From now on"}]}
+        verify = {"supported": True, "scope_within_basis": True, "historical": [], "historical_negative": []}
         agent = self.agent(self.annotations(), scope, propose, verify)
         out = agent.update_session_notes("", self.result())
         self.assertEqual(len(agent.calls), 4)
         rules = json.loads(out["agent_notes"])["rules"]
         self.assertEqual(rules[0]["statements"][0]["quote"], "From now on")
+        self.assertEqual(rules[0]["scope_basis"][0]["scope"], "all replies")  # ①'s scope kept
         self.assertEqual(out["boundary_audit"][-1]["status"], "verified")
 
     def test_local_statement_never_reaches_boundary(self):

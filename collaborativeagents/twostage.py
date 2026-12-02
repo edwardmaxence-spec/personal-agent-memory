@@ -1,7 +1,10 @@
 """Separate solving from preference-guided presentation for one public turn.
 
 v2 changes (see 版本说明-v2.md):
-- SOLVE writes unrestricted reasoning before committing to a conclusion.
+- SOLVE writes unrestricted plain-text reasoning, then ends with one JSON line holding the
+  conclusion (2026-12-02: long reasoning inside a JSON string was the main format failure).
+- Task view and solve get up to 3 attempts with the specific format problem as feedback;
+  if all fail the session fails visibly (StructuredOutputError), never another method.
 - PRESENT returns plain reply text with a [[LOCKED]] placeholder instead of JSON.
 - The locked conclusion never changes after solving (paper: rewrite without altering the answer).
   A presentation that contradicts it is rejected and rewritten; the presenter's doubt is logged.
@@ -10,6 +13,8 @@ v2 changes (see 版本说明-v2.md):
 from copy import deepcopy
 import json
 import re
+
+from .structured import StructuredOutputError, ask, parse_json_object
 
 
 TASK_VIEW = """Prepare a task-only view of the public conversation. Decide whether
@@ -26,17 +31,17 @@ if the information is insufficient, set ready to false and include a nonempty
 "question" asking for the missing fact. Turn indices are zero-based."""
 
 SOLVE = """Solve the task using the public excerpts, listed in conversational order.
-Work it out step by step BEFORE committing to a conclusion: restate each condition
-of the problem, then derive the result. For a multiple-choice question, test every
-option against every condition and state explicitly why each failing option fails.
-Length and format are unrestricted here; only you read "reasoning". Respect
-constraints on the problem itself. If the reasoning reveals an error, correct it
-before concluding. If insufficient information remains, ask a clarifying question
-instead of guessing. Return one JSON object with the keys in exactly this order:
-{"reasoning":"your full working","kind":"answer","conclusion":"the exact final answer",
-"explanation":"a short justification consistent with the reasoning"}
-or {"reasoning":"...","kind":"clarify","conclusion":"the specific question","explanation":""}.
-For questions asking for one letter A through D, put only that letter in conclusion."""
+First write your full working as plain text (not JSON), BEFORE committing to a conclusion:
+restate each condition of the problem, then derive the result. For a multiple-choice
+question, test every option against every condition and state explicitly why each failing
+option fails. Length and format of the working are unrestricted; only you read it. Respect
+constraints on the problem itself. If the working reveals an error, correct it before
+concluding. If insufficient information remains, ask a clarifying question instead of guessing.
+After the working, end with exactly one final line containing only a JSON object:
+{"kind":"answer","conclusion":"the exact final answer","explanation":"a short justification consistent with the working"}
+or {"kind":"clarify","conclusion":"the specific question","explanation":""}.
+Write nothing after that line. For questions asking for one letter A through D, put only
+that letter in conclusion."""
 
 PRESENT = """Rewrite the supplied draft as your reply to the user, in the user's preferred
 style and language. Use relevant presentation preferences from the conversation and the
@@ -59,6 +64,7 @@ CONFLICT_FEEDBACK = ("[Consistency check failed: {reason}. The conclusion in [[L
                      "Rewrite the reply so that nothing in it states or implies a different "
                      "conclusion. Output only the reply text.]")
 
+FENCE = "\x60"
 MARKER = "[[LOCKED]]"
 DISPUTE_MARKER = "[[DISPUTE]]"
 MAX_PRESENT_CALLS = 3
@@ -79,44 +85,72 @@ _AFFIRM = [
 ]
 
 
-def _request(agent, system, messages, validate):
-    """Only carry a valid structured result into the next phase."""
-    request = agent.truncate_messages([{"role": "system", "content": system}] + messages)
-    if len(request) < 2:
-        return None
-    for _ in range(agent.num_retries):
-        response = agent.completion(request)
+def _ask(agent, stage, system, messages, parse):
+    return ask(agent.completion, agent.truncate_messages, stage, system, messages, parse)
+
+
+def _parse_view(raw, turns, first_visible):
+    """Task view: every span must be a verbatim excerpt of a visible turn."""
+    view, reason = parse_json_object(raw)
+    if reason:
+        return None, reason
+    spans = view.get("spans")
+    if type(view.get("ready")) is not bool or not isinstance(spans, list):
+        return None, 'need a boolean "ready" and a "spans" array'
+    if view["ready"] and not spans:
+        return None, '"ready" is true but no spans were copied'
+    if not view["ready"] and not _nonempty(view.get("question")):
+        return None, '"ready" is false but "question" is empty'
+    for span in spans:
+        if not (isinstance(span, dict) and type(span.get("turn")) is int and _nonempty(span.get("text"))):
+            return None, 'each span needs an integer "turn" and a nonempty "text"'
+        if not first_visible <= span["turn"] < len(turns):
+            return None, f"span turn {span['turn']} is outside the visible conversation"
+        if span["text"] not in turns[span["turn"]]["content"]:
+            return None, f"span text is not a verbatim excerpt of turn {span['turn']}"
+    return view, None
+
+
+def _final_json(text):
+    """Split 'working ... {final JSON}' into (working, object); None if no trailing object."""
+    decoder = json.JSONDecoder(strict=False)
+    position = text.rfind("{")
+    while position != -1:
         try:
-            # strict=False: models often put literal newlines inside long JSON
-            # strings (observed in the call-7 replay, 1 of 10 new-prompt solves).
-            data = json.loads(response, strict=False)
-            if isinstance(data, dict) and validate(data):
-                return data
-        except (ValueError, TypeError):
-            continue
+            data, end = decoder.raw_decode(text, position)
+        except ValueError:
+            data = None
+        if isinstance(data, dict) and not text[end:].strip().strip(FENCE).strip():
+            working = text[:position].rstrip()
+            if working.endswith(FENCE * 3 + "json"):
+                working = working[:-4]
+            return working.rstrip().rstrip(FENCE).rstrip(), data
+        position = text.rfind("{", 0, position)
     return None
 
 
-def _valid_spans(view, turns, first_visible):
-    spans = view.get("spans")
-    if type(view.get("ready")) is not bool or not isinstance(spans, list):
-        return False
-    if view["ready"] and not spans:
-        return False
-    if not view["ready"] and not _nonempty(view.get("question")):
-        return False
-    return all(isinstance(s, dict) and type(s.get("turn")) is int
-               and first_visible <= s["turn"] < len(turns) and _nonempty(s.get("text"))
-               and s["text"] in turns[s["turn"]]["content"] for s in spans)
+def parse_solve(raw):
+    """Solve: plain-text working followed by one final JSON line. Returns (draft, reason)."""
+    if not isinstance(raw, str) or not raw.strip():
+        return None, "empty reply"
+    split = _final_json(raw.strip())
+    if split is None:
+        return None, "the reply must end with one JSON object on its own final line"
+    working, data = split
+    if not working and isinstance(data.get("reasoning"), str):
+        working = data["reasoning"]  # tolerated legacy layout: reasoning inside the JSON
+    if data.get("kind") not in ("answer", "clarify"):
+        return None, '"kind" must be "answer" or "clarify"'
+    if not _nonempty(data.get("conclusion")) or not isinstance(data.get("explanation"), str):
+        return None, 'need a nonempty "conclusion" and a string "explanation"'
+    if data["kind"] == "answer" and not working.strip():
+        return None, "write the full working as plain text before the final JSON line"
+    return {"reasoning": working, "kind": data["kind"], "conclusion": data["conclusion"],
+            "explanation": data["explanation"]}, None
 
 
 def _nonempty(value):
     return isinstance(value, str) and bool(value.strip())
-
-
-def _valid_draft(data):
-    return (isinstance(data.get("reasoning"), str) and data.get("kind") in ("answer", "clarify")
-            and _nonempty(data.get("conclusion")) and isinstance(data.get("explanation"), str))
 
 
 def conflict(text, locked):
@@ -183,11 +217,14 @@ def check_rewrite(text, locked):
 
 def _solve(agent, excerpts):
     messages = [{"role": "user", "content": json.dumps(excerpts, ensure_ascii=False)}]
-    return _request(agent, SOLVE, messages, _valid_draft)
+    return _ask(agent, "solve", SOLVE, messages, parse_solve)
 
 
 def two_stage_response(agent, conversation):
-    """Lock the answer within this turn. Each new user turn starts task analysis afresh."""
+    """Lock the answer within this turn. Each new user turn starts task analysis afresh.
+
+    Raises StructuredOutputError when the task view or solve step yields no usable output.
+    """
     turns = [{"role": m["role"], "content": m["content"]} for m in conversation]
     # Keep one user message for API role compatibility. Drop whole old turns if
     # needed: the baseline truncator otherwise drops the entire JSON transcript.
@@ -197,16 +234,14 @@ def two_stage_response(agent, conversation):
         if len(agent.truncate_messages([{"role": "system", "content": TASK_VIEW}] + transcript)) > 1:
             break
     else:
-        return None
-    view = _request(agent, TASK_VIEW, transcript, lambda d: _valid_spans(d, turns, first))
-    if view is None:
-        return None
+        raise StructuredOutputError("task_view", [{"status": "input_too_long"}])
+    view, view_attempts = _ask(agent, "task_view", TASK_VIEW, transcript,
+                               lambda raw: _parse_view(raw, turns, first))
+    solve_attempts = []
     evidence = sorted(view["spans"], key=lambda s: (s["turn"], turns[s["turn"]]["content"].find(s["text"])))
     excerpts = [s["text"] for s in evidence]
     if view["ready"]:
-        draft = _solve(agent, excerpts)
-        if draft is None:
-            return None
+        draft, solve_attempts = _solve(agent, excerpts)
     else:
         draft = {"reasoning": "", "kind": "clarify", "conclusion": view["question"], "explanation": ""}
 
@@ -247,6 +282,7 @@ def two_stage_response(agent, conversation):
         fallback = "draft"
     return {"response": response, "two_stage": {
         "kind": draft["kind"], "task_spans": evidence, "locked_answer": locked,
+        "task_view_attempts": view_attempts, "solve_attempts": solve_attempts,
         "solve_reasoning": draft["reasoning"], "draft_explanation": draft["explanation"],
         "presentation_attempts": attempts, "presenter_disputes": disputes, "fallback": fallback,
         "fallback_conflicts_lock": bool(fallback and conflict(response, locked)),

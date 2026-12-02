@@ -3,6 +3,7 @@ import unittest
 from unittest.mock import Mock
 
 from collaborativeagents.contrast import correction_pairs, infer_contrast
+from collaborativeagents.structured import StructuredOutputError
 
 
 def fixture(enforcement=False, new_draft="B", feedback="TERMINATE"):
@@ -59,7 +60,7 @@ class ContrastMemoryTests(unittest.TestCase):
         complete = Mock(return_value='{"findings": []}')
         self.assertEqual(infer_contrast(complete, "prior", pairs)["agent_notes"], "prior")
         complete.return_value = '{"findings":[{"pair_index":2,"scope":"math","rule":"fast"}]}'
-        with self.assertRaises(ValueError):
+        with self.assertRaises(StructuredOutputError):
             infer_contrast(complete, "prior", pairs)
 
     def test_persistence_requires_supported_cross_task_communication(self):

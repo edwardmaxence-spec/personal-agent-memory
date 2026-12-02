@@ -1,7 +1,8 @@
 import json
 import unittest
 
-from collaborativeagents.twostage import (two_stage_response, conflict, check_rewrite,
+from collaborativeagents.structured import StructuredOutputError, MAX_ATTEMPTS
+from collaborativeagents.twostage import (two_stage_response, conflict, check_rewrite, parse_solve,
                                           TASK_VIEW, SOLVE, PRESENT, MAX_PRESENT_CALLS)
 
 FENCE = "\x60\x60\x60"
@@ -77,9 +78,44 @@ class TwoStageTest(unittest.TestCase):
         self.assertEqual(result["response"], "- A")
         self.assertEqual(result["two_stage"]["solve_reasoning"], "line one" + chr(10) + "line two")
 
-    def test_solve_requires_reasoning_field(self):
-        _, result = run(draft={"kind": "answer", "conclusion": "A", "explanation": "x"})
-        self.assertIsNone(result)
+    def test_plain_text_working_then_final_json_line(self):
+        raw = ("Condition 1: 2 + 3 = 5.\nOption (B) is 6, so it fails.\n"
+               '{"kind":"answer","conclusion":"A","explanation":"2 + 3 gives 5."}')
+        _, result = run("- [[LOCKED]]", draft=raw)
+        self.assertEqual(result["two_stage"]["locked_answer"], "A")
+        self.assertTrue(result["two_stage"]["solve_reasoning"].startswith("Condition 1"))
+        self.assertEqual(result["two_stage"]["solve_attempts"], [{"status": "ok"}])
+
+    def test_answer_without_working_is_rejected_then_retried_with_reason(self):
+        bare = {"kind": "answer", "conclusion": "A", "explanation": "x"}
+        agent = FixtureAgent(view(), bare, "Working: 2+3=5.\n" + json.dumps(bare), "- [[LOCKED]]")
+        result = two_stage_response(agent, [{"role": "user", "content": REQUEST}])
+        self.assertEqual(result["response"], "- A")
+        self.assertEqual([a["status"] for a in result["two_stage"]["solve_attempts"]], ["invalid", "ok"])
+        retry_system = agent.requests[2][0]["content"]
+        self.assertTrue(retry_system.startswith(SOLVE))
+        self.assertIn("write the full working", retry_system)
+        self.assertNotIn("PRIVATE-NOTES", str(agent.requests[2]))
+
+    def test_solve_failing_every_attempt_raises(self):
+        bare = {"kind": "answer", "conclusion": "A", "explanation": "x"}
+        agent = FixtureAgent(view(), *[bare] * MAX_ATTEMPTS)
+        with self.assertRaises(StructuredOutputError) as caught:
+            two_stage_response(agent, [{"role": "user", "content": REQUEST}])
+        self.assertEqual(caught.exception.stage, "solve")
+        self.assertEqual(len(caught.exception.attempts), MAX_ATTEMPTS)
+        self.assertEqual(len(agent.requests), 1 + MAX_ATTEMPTS)
+
+    def test_real_failed_reply_is_invalid_and_real_good_reply_parses(self):
+        # Shapes of calls 12 (failed) and 7 (good) in ..._205916_boundary_contrast_twostage.
+        broken = ('We need solve ordering puzzle.\nOption D fails.\n\nOnly option A is possible.",'
+                  '"kind":"answer","conclusion":"A","explanation":"Only (A) works."}')
+        self.assertIsNone(parse_solve(broken)[0])
+        legacy = json.dumps({"reasoning": "Restating conditions...", "kind": "answer",
+                             "conclusion": "A", "explanation": "Only A works."})
+        draft, reason = parse_solve(legacy)
+        self.assertIsNone(reason)
+        self.assertEqual((draft["conclusion"], draft["reasoning"]), ("A", "Restating conditions..."))
 
     def test_plain_text_fences_and_legacy_json_are_accepted(self):
         for raw in [FENCE + "\n- [[LOCKED]]\n" + FENCE, {"locked": "A", "text": "- [[LOCKED]]"},
@@ -142,9 +178,13 @@ class TwoStageTest(unittest.TestCase):
         self.assertEqual(result["two_stage"]["kind"], "clarify")
 
     def test_rejects_task_details_not_in_visible_dialogue(self):
-        agent = FixtureAgent({"ready": True, "spans": [{"turn": 0, "text": "Secret solution = B"}]})
-        self.assertIsNone(two_stage_response(agent, [{"role": "user", "content": TASK}]))
-        self.assertEqual(len(agent.requests), 1)
+        bad = {"ready": True, "spans": [{"turn": 0, "text": "Secret solution = B"}]}
+        agent = FixtureAgent(*[bad] * MAX_ATTEMPTS)
+        with self.assertRaises(StructuredOutputError) as caught:
+            two_stage_response(agent, [{"role": "user", "content": TASK}])
+        self.assertEqual(caught.exception.stage, "task_view")
+        self.assertIn("verbatim", caught.exception.attempts[0]["reason"])
+        self.assertEqual(len(agent.requests), MAX_ATTEMPTS)
 
     def test_truncated_turns_cannot_supply_evidence(self):
         class ShortWindow(FixtureAgent):
@@ -155,8 +195,10 @@ class TwoStageTest(unittest.TestCase):
 
         turns = [{"role": "assistant", "content": "dropped historic clue"},
                  {"role": "user", "content": TASK}]
-        agent = ShortWindow({"ready": True, "spans": [{"turn": 0, "text": "historic clue"}]})
-        self.assertIsNone(two_stage_response(agent, turns))
+        bad = {"ready": True, "spans": [{"turn": 0, "text": "historic clue"}]}
+        agent = ShortWindow(*[bad] * MAX_ATTEMPTS)
+        with self.assertRaises(StructuredOutputError):
+            two_stage_response(agent, turns)
         self.assertEqual([m["turn"] for m in json.loads(agent.requests[0][1]["content"])], [1])
 
 

@@ -5,6 +5,7 @@ from collaborativeagents import public_evidence
 from collaborativeagents.contrast import infer_contrast
 from collaborativeagents.boundary import render_rules, update_boundaries, update_from_statements
 from collaborativeagents.twostage import two_stage_response
+from collaborativeagents.structured import StructuredOutputError
 import copy
 import re
 
@@ -29,6 +30,7 @@ class CollaboratorAgent():
         self.model_name = model_name
 
         self.mechanisms = selected(mechanisms)
+        self.last_failure = None
         if evidence_source not in public_evidence.SOURCES:
             raise ValueError(f"Unknown evidence source: {evidence_source}")
         self.evidence_source = evidence_source
@@ -106,7 +108,17 @@ class CollaboratorAgent():
 
     def generate_collaborator_response(self, conversation):
         if "twostage" in self.mechanisms:
-            return two_stage_response(self, conversation)
+            try:
+                result = two_stage_response(self, conversation)
+            except StructuredOutputError as error:
+                # Decision 2026-12-02: the turn fails visibly; no other method replaces it.
+                self.last_failure = {"stage": error.stage, "attempts": error.attempts,
+                                     "conversation": copy.deepcopy(conversation)}
+                return None
+            if result is None:
+                self.last_failure = {"stage": "note_selection", "attempts": [],
+                                     "conversation": copy.deepcopy(conversation)}
+            return result
         return self.baseline_response(conversation)
 
     def baseline_response(self, conversation):
@@ -141,36 +153,36 @@ class CollaboratorAgent():
         pairs, statements = evidence["pairs"], evidence["statements"]
         if "boundary" in self.mechanisms:
             if "contrast" in self.mechanisms:
-                # Full version: ① proposes from exactly one observed pair, ② verifies it.
+                # Full version: ① judges what one observed pair teaches and its scope; ② may store
+                # only rules within that scope (binding basis), after checking all evidence.
                 state = old_notes
                 audits = []
+                pair_reviews = []
                 for pair_index, pair in enumerate(pairs):
-                    proposal = infer_contrast(self.completion, render_rules(state), [pair])
-                    suggestions = [{"pair_index": f["pair_index"], "scope": f["scope"], "rule": f["rule"]}
-                                   for f in proposal["findings"]]
-                    if suggestions:
-                        checked = update_boundaries(state, [pair], self.completion, suggested_rules=suggestions)
+                    review = infer_contrast(self.completion, render_rules(state), [pair])
+                    pair_reviews.append(review)
+                    if review["findings"]:
+                        checked = update_boundaries(state, [pair], self.completion, scope_basis=review["findings"])
                         state = checked["agent_notes"]
                         audits.extend({**item, "pair": pair_index} for item in checked["boundary_audit"])
                     else:
-                        audits.append({"pair": pair_index, "status": "no_contrast_finding"})
+                        audits.append({"pair": pair_index, "status": "not_cross_task",
+                                       "rejected": review["rejected_findings"]})
                 # Decision (a): ① judges each statement's scope; a cross-task finding becomes a
                 # candidate rule that ② verifies against all historical evidence before storing.
                 statement_reviews = []
                 for statement_index, statement in enumerate(statements):
                     review = infer_contrast(self.completion, render_rules(state), [], [statement])
                     statement_reviews.append(review)
-                    suggestions = [{"scope": f["scope"], "rule": f["rule"], "evidence": f["evidence"]}
-                                   for f in review["findings"]]
-                    if suggestions:
-                        checked = update_from_statements(state, [statement], self.completion, suggestions)
+                    if review["findings"]:
+                        checked = update_from_statements(state, [statement], self.completion, review["findings"])
                         state = checked["agent_notes"]
                         audits.extend({**item, "statement": statement_index} for item in checked["boundary_audit"])
                     else:
                         audits.append({"statement": statement_index, "status": "not_cross_task",
                                        "rejected": review["rejected_findings"]})
                 return {"agent_notes": state, "boundary_audit": audits, "evidence": evidence,
-                        "statement_reviews": statement_reviews}
+                        "pair_reviews": pair_reviews, "statement_reviews": statement_reviews}
             # ② alone has no scope judgement (that is ①'s role), so statements are not used here.
             checked = update_boundaries(old_notes, pairs, self.completion)
             return {**checked, "evidence": evidence, "unused_statements": len(statements)}

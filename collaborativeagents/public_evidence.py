@@ -15,6 +15,7 @@ The oracle source (collaborativeagents.correction_evidence) is kept for upper-bo
 import json
 
 from .correction_evidence import correction_pairs as oracle_correction_pairs
+from .structured import ask, parse_json_object
 
 
 SOURCES = ("public", "oracle")
@@ -45,57 +46,52 @@ Copy all quotes character for character. Return JSON
 with exactly one entry per user turn."""
 
 
-def _valid_annotations(data, conversation):
-    items = data.get("annotations") if isinstance(data, dict) else None
+def _parse_annotations(raw, conversation):
+    """Returns (by_turn, reason). Every quote must be verbatim from the turn it annotates."""
+    data, reason = parse_json_object(raw)
+    if reason:
+        return None, reason
+    items = data.get("annotations")
     if not isinstance(items, list):
-        return None
+        return None, 'need an "annotations" array'
     user_turns = [i for i, t in enumerate(conversation) if t["role"] == "user"]
     by_turn = {}
     for item in items:
         if not isinstance(item, dict) or type(item.get("turn")) is not int:
-            return None
+            return None, 'each annotation needs an integer "turn"'
         turn = item["turn"]
         if turn not in user_turns or turn in by_turn:
-            return None
+            return None, f"turn {turn} is not a user turn or is annotated twice"
         text = conversation[turn]["content"]
         if not isinstance(item.get("communication_correction"), bool) or not isinstance(item.get("task_dispute"), bool):
-            return None
+            return None, f"turn {turn}: communication_correction and task_dispute must be booleans"
         if item.get("reaction") not in REACTIONS:
-            return None
-        quotes = [item.get("correction_quote", ""), item.get("approval_quote", "")]
+            return None, f"turn {turn}: reaction must be one of {', '.join(REACTIONS)}"
         statements = item.get("preference_statements", [])
         if not isinstance(statements, list) or not all(isinstance(s, dict) for s in statements):
-            return None
-        quotes += [s.get("quote") for s in statements]
+            return None, f"turn {turn}: preference_statements must be a list of objects"
+        quotes = [item.get("correction_quote", ""), item.get("approval_quote", "")] + [s.get("quote") for s in statements]
         if not all(isinstance(q, str) and q in text for q in quotes):
-            return None
+            return None, f"turn {turn}: every quote must be copied verbatim from that user turn"
         if item["communication_correction"] and not item["correction_quote"].strip():
-            return None
+            return None, f"turn {turn}: a communication correction needs its correction_quote"
         if item["reaction"] == "explicit_approval" and not item["approval_quote"].strip():
-            return None
+            return None, f"turn {turn}: explicit_approval needs its approval_quote"
         if any(not s["quote"].strip() for s in statements):
-            return None
+            return None, f"turn {turn}: preference statement quotes must be nonempty"
         by_turn[turn] = item
-    if sorted(by_turn) != user_turns:
-        return None
-    return by_turn
+    missing = sorted(set(user_turns) - set(by_turn))
+    if missing:
+        return None, f"user turns {missing} were not annotated"
+    return by_turn, None
 
 
 def annotate(agent, conversation):
-    """One model call; every quote is code-checked against the public turn it cites."""
+    """One annotation step (up to 3 attempts); returns (by_turn, attempts)."""
     turns = [{"turn": i, "role": t["role"], "content": t["content"]} for i, t in enumerate(conversation)]
-    request = agent.truncate_messages([{"role": "system", "content": ANNOTATE},
-                                       {"role": "user", "content": json.dumps(turns, ensure_ascii=False)}])
-    if len(request) < 2:
-        raise ValueError("Conversation too long for feedback annotation")
-    for _ in range(agent.num_retries):
-        try:
-            by_turn = _valid_annotations(json.loads(agent.completion(request), strict=False), conversation)
-        except (TypeError, ValueError):
-            by_turn = None
-        if by_turn is not None:
-            return by_turn
-    raise ValueError("Feedback annotation failed validation")
+    messages = [{"role": "user", "content": json.dumps(turns, ensure_ascii=False)}]
+    return ask(agent.completion, agent.truncate_messages, "feedback_annotation", ANNOTATE, messages,
+               lambda raw: _parse_annotations(raw, conversation))
 
 
 def public_correction_pairs(conversation, by_turn):
@@ -149,8 +145,8 @@ def extract(agent, result, source):
     if source == "oracle":
         pairs = oracle_correction_pairs(conversation, result["full_conversation_log"])
         return {"source": "oracle", "pairs": pairs, "statements": [], "annotations": None}
-    by_turn = annotate(agent, conversation)
+    by_turn, attempts = annotate(agent, conversation)
     pairs = public_correction_pairs(conversation, by_turn)
     return {"source": "public", "pairs": pairs,
             "statements": preference_statements(conversation, by_turn, pairs),
-            "annotations": [by_turn[t] for t in sorted(by_turn)]}
+            "annotations": [by_turn[t] for t in sorted(by_turn)], "annotation_attempts": attempts}

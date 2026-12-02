@@ -22,6 +22,7 @@ import collaborativeagents.conversation_evaluator as evaluator_module
 from collaborativeagents.agents import CollaboratorAgent
 from collaborativeagents.conversation_generator import ConversationGenerator
 from collaborativeagents.conversation_evaluator import ConversationEvaluator
+from collaborativeagents.structured import StructuredOutputError
 
 ROOT = Path(__file__).resolve().parent
 
@@ -131,6 +132,15 @@ def main():
         user_model_name=model_for_baseline, collaborator_model_name=model_for_baseline)
     summary = {'status': 'running', 'requested_sessions': 2}
     notes = ''
+    failures = []
+
+    def checkpoint(evaluation=None):
+        record = {'profile': profile, 'sessions': sessions}
+        if failures:  # key only present when something failed; baseline records stay byte-identical
+            record['failed_sessions'] = failures
+        write_json(folder / 'conversations.json', record)
+        if evaluation is not None:
+            write_json(folder / 'results.json', {**record, 'evaluation': evaluation})
     try:
         with patch.object(collaborator_module, 'llm_completion', adapter('collaborator_and_memory')), \
              patch.object(user_module, 'llm_completion', adapter('simulated_user')), \
@@ -141,28 +151,53 @@ def main():
                                           evidence_source=evidence_source, with_proper_scaffolding=True, num_retries=1)
                 result = generator.generate_conversation_with_reflective_agent(sample, agent)
                 if result is None:
-                    raise RuntimeError(f'Session {index+1} failed')
+                    # Like run.py: a failed session is skipped and the notes stay unchanged.
+                    failures.append({'session_index': index, 'phase': 'conversation',
+                                     'notes_before': notes, **(agent.last_failure or {'stage': 'unknown'})})
+                    checkpoint()
+                    print(f'SESSION {index+1} FAILED in conversation; continuing with unchanged notes', flush=True)
+                    continue
                 result['notes_before'] = notes
-                updated = agent.update_session_notes(notes, result)
+                result['session_index'] = index
+                try:
+                    updated = agent.update_session_notes(notes, result)
+                except StructuredOutputError as error:
+                    # The conversation itself is complete and still scored; memory is not updated.
+                    result['agent_notes'] = {'agent_notes': notes, 'memory_update_failed': error.stage}
+                    failures.append({'session_index': index, 'phase': 'memory_update',
+                                     'stage': error.stage, 'attempts': error.attempts})
+                    sessions.append(result)
+                    checkpoint()
+                    print(f'SESSION {index+1} memory update FAILED ({error.stage}); notes unchanged', flush=True)
+                    continue
                 if not updated or not isinstance(updated.get('agent_notes'), str):
                     raise RuntimeError('Memory update failed; preserved conversation in checkpoint')
                 notes = updated['agent_notes']
                 result['agent_notes'] = updated
-                result['session_index'] = index
                 sessions.append(result)
-                write_json(folder / 'conversations.json', {'profile': profile, 'sessions': sessions})
+                checkpoint()
                 print(f'SESSION {index+1} saved; messages={len(result["conversation"])}', flush=True)
-            evaluator = ConversationEvaluator('logiqa', num_retries=1, model_name=model_for_baseline)
-            evaluation = evaluator.evaluate_conversations(sessions)
-            write_json(folder / 'results.json', {'profile': profile, 'sessions': sessions, 'evaluation': evaluation})
-            enforcements = [sum(m.get('enforce_preferences') in (True, 'True')
-                            for m in s['full_conversation_log']) for s in sessions]
-            summary.update(status='complete', completed_sessions=len(sessions),
-                task_success=evaluation['average_accuracy'],
-                average_user_effort=sum(enforcements)/len(enforcements),
-                average_conversation_length=evaluation['average_conversation_length'],
-                second_session_has_previous_notes=bool(sessions[1]['notes_before']),
+            failed_conversations = sum(f['phase'] == 'conversation' for f in failures)
+            summary.update(status='complete_with_failures' if failures else 'complete',
+                completed_sessions=len(sessions), failed_sessions=failed_conversations,
+                failed_memory_updates=sum(f['phase'] == 'memory_update' for f in failures),
+                failure_stages=[f"session {f['session_index']+1}: {f['phase']}/{f['stage']}" for f in failures],
                 warnings=['Two sessions cannot estimate method effectiveness or match full benchmark scores.'])
+            if sessions:
+                evaluator = ConversationEvaluator('logiqa', num_retries=1, model_name=model_for_baseline)
+                evaluation = evaluator.evaluate_conversations(sessions)
+                checkpoint(evaluation)
+                enforcements = [sum(m.get('enforce_preferences') in (True, 'True')
+                                for m in s['full_conversation_log']) for s in sessions]
+                solved = sum(float(e['evaluation']['accuracy']['accuracy']) for e in evaluation['evaluated_conversations'])
+                summary.update(task_success=evaluation['average_accuracy'],
+                    task_success_failures_as_wrong=solved / 2,
+                    average_user_effort=sum(enforcements)/len(enforcements),
+                    average_conversation_length=evaluation['average_conversation_length'],
+                    second_session_has_previous_notes=any(s['session_index'] == 1 and bool(s['notes_before'])
+                                                          for s in sessions))
+            else:
+                checkpoint()
     except Exception as error:
         summary.update(status='failed', completed_sessions=len(sessions), error_type=type(error).__name__)
         print('Run stopped; error type: ' + type(error).__name__, flush=True)

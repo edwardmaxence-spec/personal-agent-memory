@@ -61,13 +61,16 @@ def canned_reply(messages, steps):
                               "persistence": "cross_task", "evidence": PREFERENCE}]}
         tag = "contrast"
     elif first.startswith("Use the observed correction"):
-        pair = json.loads(last)["pair"]
+        data = json.loads(last)
+        pair = data["pair"]
         body = {"proposals": [{"target": None, "rule": RULE, "negative_excerpt": pair["negative"],
-                               "positive_excerpt": pair["positive"]}]}
+                               "positive_excerpt": pair["positive"], "scope": "Comparing options",
+                               "basis": 0 if data["scope_basis"] is not None else None}]}
         tag = "boundary_propose"
     elif first.startswith("Independently test"):
         historical = json.loads(last)["historical_positives"]
         body = {"supported": True, "excludes_negative": True, "allows_positive": True,
+                "scope_within_basis": True if json.loads(last)["scope_basis"] is not None else None,
                 "historical": [{"id": x["id"], "compatible": True} for x in historical],
                 "historical_negative": [{"id": x["id"], "still_excluded": True}
                                         for x in json.loads(last)["historical_negatives"]]}
