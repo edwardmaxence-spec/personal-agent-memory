@@ -1,10 +1,11 @@
 from json_repair import repair_json
 from litellm import completion as llm_completion, batch_completion as llm_batch_completion, token_counter
 from collaborativeagents.mechanisms import selected
-from collaborativeagents.correction_evidence import correction_pairs
+from collaborativeagents import public_evidence
 from collaborativeagents.contrast import infer_contrast
-from collaborativeagents.boundary import render_rules, update_boundaries
+from collaborativeagents.boundary import render_rules, update_boundaries, update_from_statements
 from collaborativeagents.twostage import two_stage_response
+from collaborativeagents.structured import StructuredOutputError
 import copy
 import re
 
@@ -23,11 +24,16 @@ class CollaboratorAgent():
         num_retries=10,
         max_context_tokens=16384,
         mechanisms=(),
+        evidence_source="public",
     ):
         self.num_retries = num_retries
         self.model_name = model_name
 
         self.mechanisms = selected(mechanisms)
+        self.last_failure = None
+        if evidence_source not in public_evidence.SOURCES:
+            raise ValueError(f"Unknown evidence source: {evidence_source}")
+        self.evidence_source = evidence_source
         if "boundary" in self.mechanisms:
             agent_notes = render_rules(agent_notes or "")
         self.agent_notes = agent_notes
@@ -53,8 +59,9 @@ class CollaboratorAgent():
             else:
                 self.system_prompt = agent_system_prompt.format(max_new_tokens=max_new_tokens)
 
-    def truncate_messages(self, messages):
-        available = self.max_context_tokens - self.max_new_tokens - 500  # 500 token safety buffer
+    def truncate_messages(self, messages, *, max_new_tokens=None):
+        output_budget = self.max_new_tokens if max_new_tokens is None else max_new_tokens
+        available = self.max_context_tokens - output_budget - 500  # 500 token safety buffer
         while len(messages) > 1 and token_counter(model=self.model_name, messages=messages) > available:
             messages = messages[:1] + messages[2:]
         return messages
@@ -69,8 +76,10 @@ class CollaboratorAgent():
             final_response = re.sub(r'<\|[^|]+\|>', '', final_response)
             return final_response.strip()
 
-    def completion(self, messages):
-        response = llm_completion(model=self.model_name, messages=messages, num_retries=self.num_retries, **self.kwargs).choices[0].message.content
+    def completion(self, messages, *, max_tokens=None):
+        # Per-call override for internal solving only; never mutate shared/default settings.
+        kwargs = self.kwargs if max_tokens is None else {**self.kwargs, "max_tokens": max_tokens}
+        response = llm_completion(model=self.model_name, messages=messages, num_retries=self.num_retries, **kwargs).choices[0].message.content
 
         # Extract final response from gpt-oss harmony format
         if "oss" in self.model_name.lower() or "gpt-oss" in self.model_name.lower():
@@ -102,7 +111,21 @@ class CollaboratorAgent():
 
     def generate_collaborator_response(self, conversation):
         if "twostage" in self.mechanisms:
-            return two_stage_response(self, conversation)
+            try:
+                result = two_stage_response(self, conversation)
+            except StructuredOutputError as error:
+                # Decision 2026-12-02: the turn fails visibly; no other method replaces it.
+                self.last_failure = {"stage": error.stage, "attempts": error.attempts,
+                                     "conversation": copy.deepcopy(conversation)}
+                return None
+            if result is None:
+                self.last_failure = {"stage": "note_selection", "attempts": [],
+                                     "conversation": copy.deepcopy(conversation)}
+            return result
+        return self.baseline_response(conversation)
+
+    def baseline_response(self, conversation):
+        """Original single-call reply; also the twostage fallback."""
         conversation = copy.deepcopy(conversation)
         for _ in range(self.num_retries):
             if self.with_proper_scaffolding:
@@ -126,27 +149,48 @@ class CollaboratorAgent():
         return None
 
     def update_session_notes(self, old_notes, result):
+        """Session-end memory update. ① and ② read one evidence record; baseline is unchanged."""
+        if not {"contrast", "boundary"} & self.mechanisms:
+            return self.update_agent_notes(old_notes, result["conversation"])
+        evidence = public_evidence.extract(self, result, self.evidence_source)
+        pairs, statements = evidence["pairs"], evidence["statements"]
         if "boundary" in self.mechanisms:
-            pairs = correction_pairs(result["conversation"], result["full_conversation_log"])
             if "contrast" in self.mechanisms:
-                # Each proposal is grounded in exactly one observed correction.
+                # Full version: ① judges what one observed pair teaches and its scope; ② may store
+                # only rules within that scope (binding basis), after checking all evidence.
                 state = old_notes
                 audits = []
+                pair_reviews = []
                 for pair_index, pair in enumerate(pairs):
-                    proposal = infer_contrast(self.completion, render_rules(state), [pair])
-                    suggestions = proposal["findings"]
-                    if suggestions:
-                        checked = update_boundaries(state, [pair], self.completion, suggested_rules=suggestions)
+                    review = infer_contrast(self.completion, render_rules(state), [pair])
+                    pair_reviews.append(review)
+                    if review["findings"]:
+                        checked = update_boundaries(state, [pair], self.completion, scope_basis=review["findings"])
                         state = checked["agent_notes"]
                         audits.extend({**item, "pair": pair_index} for item in checked["boundary_audit"])
                     else:
-                        audits.append({"pair": pair_index, "status": "no_contrast_finding"})
-                return {"agent_notes": state, "boundary_audit": audits}
-            return update_boundaries(old_notes, pairs, self.completion)
-        if "contrast" in self.mechanisms:
-            pairs = correction_pairs(result["conversation"], result["full_conversation_log"])
-            return infer_contrast(self.completion, old_notes, pairs)
-        return self.update_agent_notes(old_notes, result["conversation"])
+                        audits.append({"pair": pair_index, "status": "not_cross_task",
+                                       "rejected": review["rejected_findings"]})
+                # Decision (a): ① judges each statement's scope; a cross-task finding becomes a
+                # candidate rule that ② verifies against all historical evidence before storing.
+                statement_reviews = []
+                for statement_index, statement in enumerate(statements):
+                    review = infer_contrast(self.completion, render_rules(state), [], [statement])
+                    statement_reviews.append(review)
+                    if review["findings"]:
+                        checked = update_from_statements(state, [statement], self.completion, review["findings"])
+                        state = checked["agent_notes"]
+                        audits.extend({**item, "statement": statement_index} for item in checked["boundary_audit"])
+                    else:
+                        audits.append({"statement": statement_index, "status": "not_cross_task",
+                                       "rejected": review["rejected_findings"]})
+                return {"agent_notes": state, "boundary_audit": audits, "evidence": evidence,
+                        "pair_reviews": pair_reviews, "statement_reviews": statement_reviews}
+            # ② alone has no scope judgement (that is ①'s role), so statements are not used here.
+            checked = update_boundaries(old_notes, pairs, self.completion)
+            return {**checked, "evidence": evidence, "unused_statements": len(statements)}
+        inferred = infer_contrast(self.completion, old_notes, pairs, statements)
+        return {**inferred, "evidence": evidence}
 
     def update_agent_notes(self, agent_notes, conversation):
         conversation_str = get_conversation_string(conversation)

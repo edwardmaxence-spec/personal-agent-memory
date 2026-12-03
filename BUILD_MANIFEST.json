@@ -1,0 +1,53 @@
+{
+  "version": "mathhard_parallel_v2_2048",
+  "created": "2026-12-03",
+  "based_on": "deployed mathhard_parallel_v1; source v4 2ddd29d",
+  "solve_max_tokens": 2048,
+  "verification": "NOT EXECUTED: DS runs all scripts/checks/API; hashes record file contents only.",
+  "files": [
+    {
+      "path": "run_mathhard_parallel.py",
+      "sha256": "c947f2354cf830a911fdfa948d52808c3831b22c5cbab69d69e4c9fe0ba4bf1f"
+    },
+    {
+      "path": "parallel_runtime.py",
+      "sha256": "97b3ea5576c8edf898ee4b29d7ce9c7186d6bec11e9501ad807c0d72722c0e54"
+    },
+    {
+      "path": "parallel_summary.py",
+      "sha256": "a577f685cc91a05f34b74d4d1133dc19bf0521b52d119f7ddb9780d6270a6d03"
+    },
+    {
+      "path": "tests/verify_mathhard_parallel.py",
+      "sha256": "c4cca1469c52b0af0145a20e4879d40a8319279b5ad871a5d0f320147553757e"
+    },
+    {
+      "path": "collaborativeagents/twostage.py",
+      "sha256": "483f8641a0d0c07497e132d7b4362eb354103a090a8f50718a077c7fb88cc7a2"
+    },
+    {
+      "path": "tests/test_solve_budget.py",
+      "sha256": "6c3d0b5892a512a0ff6d9d6fc783b7a813dc1b9b75ffe2a682be28cbc741cb94"
+    },
+    {
+      "path": "SOURCE_MANIFEST.json",
+      "sha256": "55f3f4e0188bbde54205a6bedaefb83d7d9b808f6d08c4da914d69afbe0d9606"
+    },
+    {
+      "path": "部署到D盘.ps1",
+      "sha256": "0c0f883e068b895f0de6652f4f96539ab4f16871fbb0ee3f0e628c0540ed19df"
+    },
+    {
+      "path": "MATHHard并发版本说明.md",
+      "sha256": "55d627108c63b2efbf8a5e7964ed64e47d8c4c3c19a6d3d59686629de7119d0a"
+    },
+    {
+      "path": "DS执行指令.md",
+      "sha256": "4cb9a9862d91d82c040e15c5faf0d92e0271b47b0d057af88cb17dff6e381435"
+    },
+    {
+      "path": "预算恢复记录.md",
+      "sha256": "98d6ae86a47c1648dfe1ec6b31604f3b0d23c29c8e2ed55daeb0abf971f0f65c"
+    }
+  ]
+}

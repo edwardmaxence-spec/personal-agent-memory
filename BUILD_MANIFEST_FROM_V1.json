@@ -1,0 +1,36 @@
+{
+  "version": "mathhard_parallel_v1",
+  "source_commit": "2ddd29dc71cad77a80de795b59361d82fdf16db8",
+  "created": "2026-12-03",
+  "verification": "NOT EXECUTED: user requires DS to run all scripts, checks and experiments",
+  "new_files": [
+    {
+      "path": "run_mathhard_parallel.py",
+      "sha256": "f4ec79a9f484ddbe7057a933459a376c4aaee63152cde4fdbf735235917aef45"
+    },
+    {
+      "path": "parallel_runtime.py",
+      "sha256": "97b3ea5576c8edf898ee4b29d7ce9c7186d6bec11e9501ad807c0d72722c0e54"
+    },
+    {
+      "path": "parallel_summary.py",
+      "sha256": "0b29c0fc7833e41b81693c662be1daf8aee13aa7c984e545b17b76684b850fec"
+    },
+    {
+      "path": "tests/verify_mathhard_parallel.py",
+      "sha256": "51641b86edcfb9c7a4973e4314b90b13ef870aca13676cfe7afa0e8aaac247a5"
+    },
+    {
+      "path": "部署到D盘.ps1",
+      "sha256": "f034e1a61c56dd629da4eb8282b685a492129d76f804d3304c05a4b09ab2067f"
+    },
+    {
+      "path": "MATHHard并发版本说明.md",
+      "sha256": "bb81beb389e583270be0395c2810d68e041546cfdb6b0b16f54935f8b1f76308"
+    },
+    {
+      "path": "DS执行指令.md",
+      "sha256": "a414ebeb9fb989e14f5006be35a1b42efc4431906ac6de16b5e6e8d227814ee9"
+    }
+  ]
+}
