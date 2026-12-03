@@ -78,9 +78,9 @@ CONFLICT_FEEDBACK = ("[Consistency check failed: {reason}. The conclusion in [[L
 FENCE = "\x60"
 MARKER = "[[LOCKED]]"
 DISPUTE_MARKER = "[[DISPUTE]]"
-# Internal reasoning needs more headroom than a user-facing reply. This remains a
-# finite limit, not a guarantee of unbounded reasoning. Other calls keep 2048 tokens.
-SOLVE_MAX_TOKENS = 8192
+# Anti's 2026-12-03 decision: use the same per-call 2048 ceiling as baseline replies.
+# No automatic output-budget expansion; truncation remains a visible failure.
+SOLVE_MAX_TOKENS = 2048
 MAX_PRESENT_CALLS = 3
 SLOT_LINE = re.compile(
     r"\s*(?:(?:[-*•]|\d{1,2}[.)])\s+)?"

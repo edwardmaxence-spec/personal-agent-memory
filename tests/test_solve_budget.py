@@ -25,7 +25,8 @@ class SolveBudgetTest(unittest.TestCase):
             self.assertEqual(agent.completion(messages, max_tokens=SOLVE_MAX_TOKENS), 'ok')
             agent.completion(messages)
         requests = endpoint.call_args_list
-        self.assertEqual([x.kwargs['max_tokens'] for x in requests], [8192, 2048])
+        self.assertEqual(SOLVE_MAX_TOKENS, 2048)
+        self.assertEqual([x.kwargs['max_tokens'] for x in requests], [2048, 2048])
         self.assertEqual(agent.kwargs['max_tokens'], 2048)
         self.assertEqual(agent.max_new_tokens, 2048)
         for request in requests:
@@ -41,7 +42,7 @@ class SolveBudgetTest(unittest.TestCase):
         with patch.object(module, 'token_counter', side_effect=count):
             self.assertEqual(agent.truncate_messages(messages), messages)
             self.assertEqual(agent.truncate_messages(messages, max_new_tokens=SOLVE_MAX_TOKENS),
-                             [messages[0], messages[2]])
+                             messages)
         self.assertEqual(len(messages), 3)
 
 
