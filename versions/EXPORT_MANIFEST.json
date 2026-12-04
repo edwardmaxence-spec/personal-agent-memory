@@ -1,0 +1,4359 @@
+{
+  "created": "2026-12-05",
+  "versions": [
+    {
+      "directory": "reflection_baseline_snapshot_v1",
+      "source": "C:/Users/Maxence Edward/Documents/ChatGPT/rsi ai 学长/output/versions/reflection_baseline_snapshot_v1",
+      "description": "Reflection 2048基线"
+    },
+    {
+      "directory": "mathhard_no_memory_v1",
+      "source": "D:/Research/MultiSessionCollab-mathhard-no-memory-v1",
+      "description": "No Memory 2048实际运行源码"
+    },
+    {
+      "directory": "reflection_plus1_v1",
+      "source": "D:/Research/MultiSessionCollab-mathhard-parallel-v2-2048-reflection-plus1",
+      "description": "Reflection＋① 2048"
+    },
+    {
+      "directory": "reflection_plus2_v1",
+      "source": "D:/Research/MultiSessionCollab-mathhard-parallel-v2-2048-reflection-plus2",
+      "description": "Reflection＋② 2048"
+    },
+    {
+      "directory": "reflection_plus3_v1",
+      "source": "D:/Research/MultiSessionCollab-mathhard-parallel-v2-2048-reflection-plus3",
+      "description": "Reflection＋③ solve2048"
+    },
+    {
+      "directory": "mathhard_parallel_v2_2048",
+      "source": "D:/Research/MultiSessionCollab-mathhard-parallel-v2-2048",
+      "description": "完整方法及Reflection原运行工作区 2048"
+    },
+    {
+      "directory": "mathhard_no_memory_8192_v1",
+      "source": "D:/Research/MultiSessionCollab-mathhard-no-memory-8192-v1",
+      "description": "No Memory 8192"
+    },
+    {
+      "directory": "reflection_baseline_8192_v1",
+      "source": "D:/Research/MultiSessionCollab-mathhard-reflection-8192-v1",
+      "description": "Reflection 8192"
+    },
+    {
+      "directory": "reflection_plus1_8192_v1",
+      "source": "D:/Research/MultiSessionCollab-mathhard-reflection-plus1-8192-v1",
+      "description": "Reflection＋① 8192"
+    },
+    {
+      "directory": "reflection_plus2_8192_v1",
+      "source": "D:/Research/MultiSessionCollab-mathhard-reflection-plus2-8192-v1",
+      "description": "Reflection＋② 8192"
+    },
+    {
+      "directory": "reflection_plus3_8192_v1",
+      "source": "D:/Research/MultiSessionCollab-mathhard-reflection-plus3-8192-v1",
+      "description": "Reflection＋③ solve8192"
+    }
+  ],
+  "file_count": 857,
+  "source_files": [
+    {
+      "path": "reflection_baseline_snapshot_v1/.env.example",
+      "sha256": "b890cd16a7db1c9655fe1ce3fe955ffbfaa6953b8a35dbaceb42cf9569559c21",
+      "bytes": 223
+    },
+    {
+      "path": "reflection_baseline_snapshot_v1/.gitignore",
+      "sha256": "10fb32c09bcb3e833b7eac7362efd20821a72633a1c5550f8a41c78f1d71c0bc",
+      "bytes": 70
+    },
+    {
+      "path": "reflection_baseline_snapshot_v1/BUILD_MANIFEST.json",
+      "sha256": "9086c67e1c26aeccb548199bf4c62702247e2f75d3cb97f4f7ca2bba557121a3",
+      "bytes": 1793
+    },
+    {
+      "path": "reflection_baseline_snapshot_v1/BUILD_MANIFEST_FROM_V1.json",
+      "sha256": "f05f3596e0b839be965f011ddbd35182f8396092960c78ade5064903d3c8c51d",
+      "bytes": 1201
+    },
+    {
+      "path": "reflection_baseline_snapshot_v1/check_api.py",
+      "sha256": "d2b3ee08cf663b74d94b06759a44cc5a7ea7e57ea959175335e49c8810baffc0",
+      "bytes": 2557
+    },
+    {
+      "path": "reflection_baseline_snapshot_v1/collaborativeagents/agents/collaborator_agent.py",
+      "sha256": "e52abf82b4867d14497dbf605e1dbe8253c878d214f003e60fcb8dfc9aadb704",
+      "bytes": 11997
+    },
+    {
+      "path": "reflection_baseline_snapshot_v1/collaborativeagents/agents/user_agent.py",
+      "sha256": "885743f0da0ac4e421ebd98b261fd016c79c86e568b2b23ec12d856819a2d716",
+      "bytes": 2842
+    },
+    {
+      "path": "reflection_baseline_snapshot_v1/collaborativeagents/agents/__init__.py",
+      "sha256": "5dcd4c43c5b51fed2d60049b2d43eafcf297aec1b8baaf424718ff011c631e58",
+      "bytes": 84
+    },
+    {
+      "path": "reflection_baseline_snapshot_v1/collaborativeagents/boundary.py",
+      "sha256": "06189d18419faeacc03c70347bc8f7beae7dd24afcffbf7617fc3b5b2e3d0590",
+      "bytes": 19586
+    },
+    {
+      "path": "reflection_baseline_snapshot_v1/collaborativeagents/contrast.py",
+      "sha256": "4204cbd8c2700343a1d0403d6d8ff5220a2c6bd8e5a3ed4cfb4ecd653db3d13c",
+      "bytes": 8074
+    },
+    {
+      "path": "reflection_baseline_snapshot_v1/collaborativeagents/conversation_evaluator.py",
+      "sha256": "a8b128c8b2e70ff6bac9673de6d37400ad0d04d99bf8b59fb080ab5180b5c290",
+      "bytes": 4792
+    },
+    {
+      "path": "reflection_baseline_snapshot_v1/collaborativeagents/conversation_generator.py",
+      "sha256": "1ecea09e02c5e3bcce87d7f1b77bb4df14f1798eadbf33c301001dc68fce2512",
+      "bytes": 10286
+    },
+    {
+      "path": "reflection_baseline_snapshot_v1/collaborativeagents/correction_evidence.py",
+      "sha256": "e01df3fd7e5d1e0960a4631023c4e63005a5452485cef04669ee1804cc4e6c52",
+      "bytes": 3045
+    },
+    {
+      "path": "reflection_baseline_snapshot_v1/collaborativeagents/datasets/cache/logiqa/testset_size20_seed42.json",
+      "sha256": "3bb70c545101c8e676ed121f154835fc2d8238d4e3b769ee4477a528fa68ab4e",
+      "bytes": 22708
+    },
+    {
+      "path": "reflection_baseline_snapshot_v1/collaborativeagents/datasets/cache/logiqa/trainset_size20_seed42.json",
+      "sha256": "0316651352e9be56382ad130042aa57f78a04f0e8d10254fe103aa6a1d6d8d5d",
+      "bytes": 21938
+    },
+    {
+      "path": "reflection_baseline_snapshot_v1/collaborativeagents/datasets/cache/math-500/testset_size20_seed42.json",
+      "sha256": "b03b53cc1ed5c6f537c3c6c91cc6eb9ad768e3fc2aaa12463d7c642a33bde4ff",
+      "bytes": 15765
+    },
+    {
+      "path": "reflection_baseline_snapshot_v1/collaborativeagents/datasets/cache/math-500/trainset_size20_seed42.json",
+      "sha256": "d6e878efa4de316c2fa32da2201e564f34e38148f0d2f1acfa2a48c196fcd10d",
+      "bytes": 17459
+    },
+    {
+      "path": "reflection_baseline_snapshot_v1/collaborativeagents/datasets/cache/math_hard/testset_size20_seed42.json",
+      "sha256": "d83873b57c1f889eefe4f12a6fdd0e79218dca5c3734913ce08d6cd20fb08b0f",
+      "bytes": 24373
+    },
+    {
+      "path": "reflection_baseline_snapshot_v1/collaborativeagents/datasets/cache/math_hard/trainset_size20_seed42.json",
+      "sha256": "55cf2165f7927ce9a7f25c715ab2a64bcd0a635ef4d66c4e8a7d02b7fbd66a5b",
+      "bytes": 20280
+    },
+    {
+      "path": "reflection_baseline_snapshot_v1/collaborativeagents/datasets/cache/medqa/testset_size20_seed42.json",
+      "sha256": "e36a4a2dec12ba41c13eccd18a94a7f5710c12cc7f82bb7e2e0fbc9ca3f7c92a",
+      "bytes": 20954
+    },
+    {
+      "path": "reflection_baseline_snapshot_v1/collaborativeagents/datasets/cache/medqa/trainset_size20_seed42.json",
+      "sha256": "ce59e7a29630f8311a9e121cf723506005396ae7dab43aadb2c0db39d12376d7",
+      "bytes": 18002
+    },
+    {
+      "path": "reflection_baseline_snapshot_v1/collaborativeagents/datasets/cache/mmlu/testset_size20_seed42.json",
+      "sha256": "cd4e28a6e4a3dbad25777b719c47d7778bb73f88b469e0728e8a7d8ff60238dc",
+      "bytes": 11987
+    },
+    {
+      "path": "reflection_baseline_snapshot_v1/collaborativeagents/datasets/cache/mmlu/trainset_size20_seed42.json",
+      "sha256": "be05e46f67ac6264db845fe70d8daa5ff0c5b0aea3e645992d45ced52abbbddb",
+      "bytes": 13785
+    },
+    {
+      "path": "reflection_baseline_snapshot_v1/collaborativeagents/datasets/logiqa.py",
+      "sha256": "094a0f76f3a1eec50f5895706ad729df6e00e16e7fc554de55a56b37e112df22",
+      "bytes": 2611
+    },
+    {
+      "path": "reflection_baseline_snapshot_v1/collaborativeagents/datasets/math_500.py",
+      "sha256": "8fdef63575571396be120a64cb6db395a4e6ccad46f150a085308145cd989194",
+      "bytes": 2855
+    },
+    {
+      "path": "reflection_baseline_snapshot_v1/collaborativeagents/datasets/math_hard.py",
+      "sha256": "d223787515065283f5b9510fe7b179c869f184162e9013ce5fb2969b7aa4792a",
+      "bytes": 2848
+    },
+    {
+      "path": "reflection_baseline_snapshot_v1/collaborativeagents/datasets/medqa.py",
+      "sha256": "8c302dfe5c6cff2f69cf9a352326ee4facb014a15b818762fdd14319b164dad8",
+      "bytes": 2830
+    },
+    {
+      "path": "reflection_baseline_snapshot_v1/collaborativeagents/datasets/mmlu.py",
+      "sha256": "40ab8f2a2e4179f12328a0d18c2a65e9188e7cf4c2ce41f26f4f2ee1da2bc65d",
+      "bytes": 2861
+    },
+    {
+      "path": "reflection_baseline_snapshot_v1/collaborativeagents/datasets/__init__.py",
+      "sha256": "9931e43b3d2d0cdc1ba31165a193d4da3fc5b7b4012a41d08f3814c55ba76c86",
+      "bytes": 848
+    },
+    {
+      "path": "reflection_baseline_snapshot_v1/collaborativeagents/mechanisms.py",
+      "sha256": "ff57a657f3f8723695c5a0eacb124eb7cac93f43fd11dba9f55584d33ce6589c",
+      "bytes": 882
+    },
+    {
+      "path": "reflection_baseline_snapshot_v1/collaborativeagents/prompts.py",
+      "sha256": "c8a5b9c194d62967b4b9843fe8f2a3f55c26d8a31f6b712a34d5249b46b8d3f4",
+      "bytes": 24045
+    },
+    {
+      "path": "reflection_baseline_snapshot_v1/collaborativeagents/public_evidence.py",
+      "sha256": "88f3d12d0272ee9c397fb30a21a861c7be938d0554fe79d89ff84b12c1443b32",
+      "bytes": 8779
+    },
+    {
+      "path": "reflection_baseline_snapshot_v1/collaborativeagents/structured.py",
+      "sha256": "0674f786f828728da63f0d421456869b9a32771b845b2429ff93855149f43a7e",
+      "bytes": 2605
+    },
+    {
+      "path": "reflection_baseline_snapshot_v1/collaborativeagents/twostage.py",
+      "sha256": "483f8641a0d0c07497e132d7b4362eb354103a090a8f50718a077c7fb88cc7a2",
+      "bytes": 16422
+    },
+    {
+      "path": "reflection_baseline_snapshot_v1/collaborativeagents/user_profiles/user_profiles.json",
+      "sha256": "e81462810d963864c66cb53a7bf0a41cdb56338d596065a316d36f85764109b0",
+      "bytes": 127556
+    },
+    {
+      "path": "reflection_baseline_snapshot_v1/collaborativeagents/utils.py",
+      "sha256": "5deeeaa55950936757b2b6348f6881972c732cb112f4c357ffcf3f7728c8b056",
+      "bytes": 143
+    },
+    {
+      "path": "reflection_baseline_snapshot_v1/collaborativeagents/__init__.py",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "path": "reflection_baseline_snapshot_v1/compare_runs.py",
+      "sha256": "cadbc803f9d692fbdde6a35edd8e72dbbab525c6ef1694c91f7258c89bad6236",
+      "bytes": 7422
+    },
+    {
+      "path": "reflection_baseline_snapshot_v1/DS执行指令.md",
+      "sha256": "4cb9a9862d91d82c040e15c5faf0d92e0271b47b0d057af88cb17dff6e381435",
+      "bytes": 6291
+    },
+    {
+      "path": "reflection_baseline_snapshot_v1/experiment_summary.py",
+      "sha256": "04b1402929d3a08c7b67d079592824900a89c770fddf5c6bf0bae35f00263850",
+      "bytes": 10916
+    },
+    {
+      "path": "reflection_baseline_snapshot_v1/LICENSE",
+      "sha256": "11232d593746c1a3b1abeb598f66ae2fe1afbb5532865c716c3ae124ce78c309",
+      "bytes": 1110
+    },
+    {
+      "path": "reflection_baseline_snapshot_v1/MATHHard并发版本说明.md",
+      "sha256": "55d627108c63b2efbf8a5e7964ed64e47d8c4c3c19a6d3d59686629de7119d0a",
+      "bytes": 7072
+    },
+    {
+      "path": "reflection_baseline_snapshot_v1/offline_check.py",
+      "sha256": "67e40fe4776b7a72b632c3a49d317c5e30b18c610dc3db4658b7a9e5908f057e",
+      "bytes": 3103
+    },
+    {
+      "path": "reflection_baseline_snapshot_v1/parallel_runtime.py",
+      "sha256": "97b3ea5576c8edf898ee4b29d7ce9c7186d6bec11e9501ad807c0d72722c0e54",
+      "bytes": 10655
+    },
+    {
+      "path": "reflection_baseline_snapshot_v1/parallel_summary.py",
+      "sha256": "a577f685cc91a05f34b74d4d1133dc19bf0521b52d119f7ddb9780d6270a6d03",
+      "bytes": 3280
+    },
+    {
+      "path": "reflection_baseline_snapshot_v1/PREEXPERIMENT.md",
+      "sha256": "8fc9c39c7ff8041a97984d86315117403fee41d8da2791cb7c109f989696814e",
+      "bytes": 3577
+    },
+    {
+      "path": "reflection_baseline_snapshot_v1/preflight.py",
+      "sha256": "13dc9d5c9e8d28c00b439dee26e05749c9d5c345c88d87eb88b7dc7baf1454d5",
+      "bytes": 746
+    },
+    {
+      "path": "reflection_baseline_snapshot_v1/README.md",
+      "sha256": "4e4dab67dbf80d56e85ae7514043126e561d030b31e8790c3820b5d205da058c",
+      "bytes": 5128
+    },
+    {
+      "path": "reflection_baseline_snapshot_v1/requirements-logiqa.lock.txt",
+      "sha256": "e1cbf9ba0fc5dccb5bdd5fd0ae6442e2c3bb92375cb36e22e85bd2a2cd81811f",
+      "bytes": 1419
+    },
+    {
+      "path": "reflection_baseline_snapshot_v1/requirements.txt",
+      "sha256": "db39c48508d3b14623b6bdd0c62dfb381cb1e5411e61cc8a6bb6a69f5a994175",
+      "bytes": 74
+    },
+    {
+      "path": "reflection_baseline_snapshot_v1/run.py",
+      "sha256": "cee2f21b11bb2967045ca42e05b5ffdb1de1a46d17f099bb7ae948b21f3dc01e",
+      "bytes": 12342
+    },
+    {
+      "path": "reflection_baseline_snapshot_v1/run_logiqa_experiment.py",
+      "sha256": "dd2fb275c86affa0ec25b4570c9c2a44757321b7799f18d3e779f6a98aa7dbac",
+      "bytes": 18631
+    },
+    {
+      "path": "reflection_baseline_snapshot_v1/run_logiqa_smoke.py",
+      "sha256": "9b76a6a60e967772aed3fc2bfdb08f8f152e65fc754bd059f21f71fe0246d2c4",
+      "bytes": 13018
+    },
+    {
+      "path": "reflection_baseline_snapshot_v1/run_mathhard_parallel.py",
+      "sha256": "c947f2354cf830a911fdfa948d52808c3831b22c5cbab69d69e4c9fe0ba4bf1f",
+      "bytes": 17967
+    },
+    {
+      "path": "reflection_baseline_snapshot_v1/setup.py",
+      "sha256": "1a99d43c88660e9da747d7cedab7f0a239162bfa721775878685c0656ce07cc3",
+      "bytes": 359
+    },
+    {
+      "path": "reflection_baseline_snapshot_v1/SMOKE_RESULT.md",
+      "sha256": "671d1d27576bf4fcaf743665ecfd9903d5a1fe7c099446be3286f9d8f6a70372",
+      "bytes": 2593
+    },
+    {
+      "path": "reflection_baseline_snapshot_v1/SOURCE_MANIFEST.json",
+      "sha256": "55f3f4e0188bbde54205a6bedaefb83d7d9b808f6d08c4da914d69afbe0d9606",
+      "bytes": 6363
+    },
+    {
+      "path": "reflection_baseline_snapshot_v1/tests/check_checkout.py",
+      "sha256": "9965d27b34a15a8f663a490f55685e3b85bf5cc88e13bec17e1152d9b20a8208",
+      "bytes": 2984
+    },
+    {
+      "path": "reflection_baseline_snapshot_v1/tests/test_boundary.py",
+      "sha256": "5aecd1a23592bf5c6320b77c53a953e2cff0bbb0e8cfb5133ad7d5fa85078e97",
+      "bytes": 13164
+    },
+    {
+      "path": "reflection_baseline_snapshot_v1/tests/test_contrast_memory.py",
+      "sha256": "6b812feb583ac053e8ada9015ada556b3d878cb183241a819a56328dc3b7b30a",
+      "bytes": 4487
+    },
+    {
+      "path": "reflection_baseline_snapshot_v1/tests/test_public_evidence.py",
+      "sha256": "e9575aa21acc96e7909f413e31e47a3f8f76349cbd37f90aa52aeba76ba53cbe",
+      "bytes": 11745
+    },
+    {
+      "path": "reflection_baseline_snapshot_v1/tests/test_solve_budget.py",
+      "sha256": "6c3d0b5892a512a0ff6d9d6fc783b7a813dc1b9b75ffe2a682be28cbc741cb94",
+      "bytes": 2357
+    },
+    {
+      "path": "reflection_baseline_snapshot_v1/tests/test_twostage.py",
+      "sha256": "586d9a36b4623a5fb332190b29fd6740db69cabcda2d0839f661a5b63f5790ac",
+      "bytes": 13570
+    },
+    {
+      "path": "reflection_baseline_snapshot_v1/tests/verify_experiment.py",
+      "sha256": "2ccca184d70a86ae5304a68ecf4f1e82b943b7842dc5c234f06e540ce7ebdd76",
+      "bytes": 14092
+    },
+    {
+      "path": "reflection_baseline_snapshot_v1/tests/verify_mathhard_parallel.py",
+      "sha256": "c4cca1469c52b0af0145a20e4879d40a8319279b5ad871a5d0f320147553757e",
+      "bytes": 8336
+    },
+    {
+      "path": "reflection_baseline_snapshot_v1/tests/verify_smoke.py",
+      "sha256": "b255909421a1fdc0c6c15f24cd8b709154bc10d34dcbc00e8ccfce69b02d84b0",
+      "bytes": 10410
+    },
+    {
+      "path": "reflection_baseline_snapshot_v1/副本来源记录.json",
+      "sha256": "0e113f08826e023315ec6f98c2e33229160c7d84ea405af74aba5bdb038636a6",
+      "bytes": 12846
+    },
+    {
+      "path": "reflection_baseline_snapshot_v1/副本说明.md",
+      "sha256": "252df0a970cc709547e522f695cd242e0f7da67fb50a0dd39f015a5965114596",
+      "bytes": 1089
+    },
+    {
+      "path": "reflection_baseline_snapshot_v1/实验说明.md",
+      "sha256": "0474bae5465ae92bc0d66477fc323f8b700fc71a4347c64ce36c66c9b8610a8e",
+      "bytes": 4016
+    },
+    {
+      "path": "reflection_baseline_snapshot_v1/机制对照.md",
+      "sha256": "9103a8854775b1523ac2e3ba8284a03c9a947941ff128cd9b16505a99ae060b1",
+      "bytes": 12969
+    },
+    {
+      "path": "reflection_baseline_snapshot_v1/版本说明-v2.md",
+      "sha256": "c0133f4e8988ddd7968f68448781c5efa095ee3c0598f7cf3e03f5d53963850d",
+      "bytes": 7368
+    },
+    {
+      "path": "reflection_baseline_snapshot_v1/版本说明-v4.md",
+      "sha256": "926906f4b556c4dae1bbef4e9bfcf7ccc16876a1b695dc027eb99c2103e2769e",
+      "bytes": 3027
+    },
+    {
+      "path": "reflection_baseline_snapshot_v1/部署到D盘.ps1",
+      "sha256": "0c0f883e068b895f0de6652f4f96539ab4f16871fbb0ee3f0e628c0540ed19df",
+      "bytes": 1873
+    },
+    {
+      "path": "reflection_baseline_snapshot_v1/预算恢复记录.md",
+      "sha256": "98d6ae86a47c1648dfe1ec6b31604f3b0d23c29c8e2ed55daeb0abf971f0f65c",
+      "bytes": 946
+    },
+    {
+      "path": "mathhard_no_memory_v1/.env.example",
+      "sha256": "b890cd16a7db1c9655fe1ce3fe955ffbfaa6953b8a35dbaceb42cf9569559c21",
+      "bytes": 223
+    },
+    {
+      "path": "mathhard_no_memory_v1/.gitignore",
+      "sha256": "10fb32c09bcb3e833b7eac7362efd20821a72633a1c5550f8a41c78f1d71c0bc",
+      "bytes": 70
+    },
+    {
+      "path": "mathhard_no_memory_v1/BUILD_MANIFEST.json",
+      "sha256": "9086c67e1c26aeccb548199bf4c62702247e2f75d3cb97f4f7ca2bba557121a3",
+      "bytes": 1793
+    },
+    {
+      "path": "mathhard_no_memory_v1/BUILD_MANIFEST_FROM_V1.json",
+      "sha256": "f05f3596e0b839be965f011ddbd35182f8396092960c78ade5064903d3c8c51d",
+      "bytes": 1201
+    },
+    {
+      "path": "mathhard_no_memory_v1/check_api.py",
+      "sha256": "d2b3ee08cf663b74d94b06759a44cc5a7ea7e57ea959175335e49c8810baffc0",
+      "bytes": 2557
+    },
+    {
+      "path": "mathhard_no_memory_v1/collaborativeagents/agents/collaborator_agent.py",
+      "sha256": "e52abf82b4867d14497dbf605e1dbe8253c878d214f003e60fcb8dfc9aadb704",
+      "bytes": 11997
+    },
+    {
+      "path": "mathhard_no_memory_v1/collaborativeagents/agents/user_agent.py",
+      "sha256": "885743f0da0ac4e421ebd98b261fd016c79c86e568b2b23ec12d856819a2d716",
+      "bytes": 2842
+    },
+    {
+      "path": "mathhard_no_memory_v1/collaborativeagents/agents/__init__.py",
+      "sha256": "5dcd4c43c5b51fed2d60049b2d43eafcf297aec1b8baaf424718ff011c631e58",
+      "bytes": 84
+    },
+    {
+      "path": "mathhard_no_memory_v1/collaborativeagents/boundary.py",
+      "sha256": "06189d18419faeacc03c70347bc8f7beae7dd24afcffbf7617fc3b5b2e3d0590",
+      "bytes": 19586
+    },
+    {
+      "path": "mathhard_no_memory_v1/collaborativeagents/contrast.py",
+      "sha256": "4204cbd8c2700343a1d0403d6d8ff5220a2c6bd8e5a3ed4cfb4ecd653db3d13c",
+      "bytes": 8074
+    },
+    {
+      "path": "mathhard_no_memory_v1/collaborativeagents/conversation_evaluator.py",
+      "sha256": "a8b128c8b2e70ff6bac9673de6d37400ad0d04d99bf8b59fb080ab5180b5c290",
+      "bytes": 4792
+    },
+    {
+      "path": "mathhard_no_memory_v1/collaborativeagents/conversation_generator.py",
+      "sha256": "1ecea09e02c5e3bcce87d7f1b77bb4df14f1798eadbf33c301001dc68fce2512",
+      "bytes": 10286
+    },
+    {
+      "path": "mathhard_no_memory_v1/collaborativeagents/correction_evidence.py",
+      "sha256": "e01df3fd7e5d1e0960a4631023c4e63005a5452485cef04669ee1804cc4e6c52",
+      "bytes": 3045
+    },
+    {
+      "path": "mathhard_no_memory_v1/collaborativeagents/datasets/cache/logiqa/testset_size20_seed42.json",
+      "sha256": "3bb70c545101c8e676ed121f154835fc2d8238d4e3b769ee4477a528fa68ab4e",
+      "bytes": 22708
+    },
+    {
+      "path": "mathhard_no_memory_v1/collaborativeagents/datasets/cache/logiqa/trainset_size20_seed42.json",
+      "sha256": "0316651352e9be56382ad130042aa57f78a04f0e8d10254fe103aa6a1d6d8d5d",
+      "bytes": 21938
+    },
+    {
+      "path": "mathhard_no_memory_v1/collaborativeagents/datasets/cache/math-500/testset_size20_seed42.json",
+      "sha256": "b03b53cc1ed5c6f537c3c6c91cc6eb9ad768e3fc2aaa12463d7c642a33bde4ff",
+      "bytes": 15765
+    },
+    {
+      "path": "mathhard_no_memory_v1/collaborativeagents/datasets/cache/math-500/trainset_size20_seed42.json",
+      "sha256": "d6e878efa4de316c2fa32da2201e564f34e38148f0d2f1acfa2a48c196fcd10d",
+      "bytes": 17459
+    },
+    {
+      "path": "mathhard_no_memory_v1/collaborativeagents/datasets/cache/math_hard/testset_size20_seed42.json",
+      "sha256": "d83873b57c1f889eefe4f12a6fdd0e79218dca5c3734913ce08d6cd20fb08b0f",
+      "bytes": 24373
+    },
+    {
+      "path": "mathhard_no_memory_v1/collaborativeagents/datasets/cache/math_hard/trainset_size20_seed42.json",
+      "sha256": "55cf2165f7927ce9a7f25c715ab2a64bcd0a635ef4d66c4e8a7d02b7fbd66a5b",
+      "bytes": 20280
+    },
+    {
+      "path": "mathhard_no_memory_v1/collaborativeagents/datasets/cache/medqa/testset_size20_seed42.json",
+      "sha256": "e36a4a2dec12ba41c13eccd18a94a7f5710c12cc7f82bb7e2e0fbc9ca3f7c92a",
+      "bytes": 20954
+    },
+    {
+      "path": "mathhard_no_memory_v1/collaborativeagents/datasets/cache/medqa/trainset_size20_seed42.json",
+      "sha256": "ce59e7a29630f8311a9e121cf723506005396ae7dab43aadb2c0db39d12376d7",
+      "bytes": 18002
+    },
+    {
+      "path": "mathhard_no_memory_v1/collaborativeagents/datasets/cache/mmlu/testset_size20_seed42.json",
+      "sha256": "cd4e28a6e4a3dbad25777b719c47d7778bb73f88b469e0728e8a7d8ff60238dc",
+      "bytes": 11987
+    },
+    {
+      "path": "mathhard_no_memory_v1/collaborativeagents/datasets/cache/mmlu/trainset_size20_seed42.json",
+      "sha256": "be05e46f67ac6264db845fe70d8daa5ff0c5b0aea3e645992d45ced52abbbddb",
+      "bytes": 13785
+    },
+    {
+      "path": "mathhard_no_memory_v1/collaborativeagents/datasets/logiqa.py",
+      "sha256": "094a0f76f3a1eec50f5895706ad729df6e00e16e7fc554de55a56b37e112df22",
+      "bytes": 2611
+    },
+    {
+      "path": "mathhard_no_memory_v1/collaborativeagents/datasets/math_500.py",
+      "sha256": "8fdef63575571396be120a64cb6db395a4e6ccad46f150a085308145cd989194",
+      "bytes": 2855
+    },
+    {
+      "path": "mathhard_no_memory_v1/collaborativeagents/datasets/math_hard.py",
+      "sha256": "d223787515065283f5b9510fe7b179c869f184162e9013ce5fb2969b7aa4792a",
+      "bytes": 2848
+    },
+    {
+      "path": "mathhard_no_memory_v1/collaborativeagents/datasets/medqa.py",
+      "sha256": "8c302dfe5c6cff2f69cf9a352326ee4facb014a15b818762fdd14319b164dad8",
+      "bytes": 2830
+    },
+    {
+      "path": "mathhard_no_memory_v1/collaborativeagents/datasets/mmlu.py",
+      "sha256": "40ab8f2a2e4179f12328a0d18c2a65e9188e7cf4c2ce41f26f4f2ee1da2bc65d",
+      "bytes": 2861
+    },
+    {
+      "path": "mathhard_no_memory_v1/collaborativeagents/datasets/__init__.py",
+      "sha256": "9931e43b3d2d0cdc1ba31165a193d4da3fc5b7b4012a41d08f3814c55ba76c86",
+      "bytes": 848
+    },
+    {
+      "path": "mathhard_no_memory_v1/collaborativeagents/mechanisms.py",
+      "sha256": "ff57a657f3f8723695c5a0eacb124eb7cac93f43fd11dba9f55584d33ce6589c",
+      "bytes": 882
+    },
+    {
+      "path": "mathhard_no_memory_v1/collaborativeagents/prompts.py",
+      "sha256": "c8a5b9c194d62967b4b9843fe8f2a3f55c26d8a31f6b712a34d5249b46b8d3f4",
+      "bytes": 24045
+    },
+    {
+      "path": "mathhard_no_memory_v1/collaborativeagents/public_evidence.py",
+      "sha256": "88f3d12d0272ee9c397fb30a21a861c7be938d0554fe79d89ff84b12c1443b32",
+      "bytes": 8779
+    },
+    {
+      "path": "mathhard_no_memory_v1/collaborativeagents/structured.py",
+      "sha256": "0674f786f828728da63f0d421456869b9a32771b845b2429ff93855149f43a7e",
+      "bytes": 2605
+    },
+    {
+      "path": "mathhard_no_memory_v1/collaborativeagents/twostage.py",
+      "sha256": "483f8641a0d0c07497e132d7b4362eb354103a090a8f50718a077c7fb88cc7a2",
+      "bytes": 16422
+    },
+    {
+      "path": "mathhard_no_memory_v1/collaborativeagents/user_profiles/user_profiles.json",
+      "sha256": "e81462810d963864c66cb53a7bf0a41cdb56338d596065a316d36f85764109b0",
+      "bytes": 127556
+    },
+    {
+      "path": "mathhard_no_memory_v1/collaborativeagents/utils.py",
+      "sha256": "5deeeaa55950936757b2b6348f6881972c732cb112f4c357ffcf3f7728c8b056",
+      "bytes": 143
+    },
+    {
+      "path": "mathhard_no_memory_v1/collaborativeagents/__init__.py",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "path": "mathhard_no_memory_v1/compare_mathhard_three_groups.py",
+      "sha256": "49936f5ffb0367556017a4895a9c15515e13609edc2493a727620635b5e11ae4",
+      "bytes": 3930
+    },
+    {
+      "path": "mathhard_no_memory_v1/compare_runs.py",
+      "sha256": "cadbc803f9d692fbdde6a35edd8e72dbbab525c6ef1694c91f7258c89bad6236",
+      "bytes": 7422
+    },
+    {
+      "path": "mathhard_no_memory_v1/DS执行指令.md",
+      "sha256": "4cb9a9862d91d82c040e15c5faf0d92e0271b47b0d057af88cb17dff6e381435",
+      "bytes": 6291
+    },
+    {
+      "path": "mathhard_no_memory_v1/experiment_summary.py",
+      "sha256": "04b1402929d3a08c7b67d079592824900a89c770fddf5c6bf0bae35f00263850",
+      "bytes": 10916
+    },
+    {
+      "path": "mathhard_no_memory_v1/LICENSE",
+      "sha256": "11232d593746c1a3b1abeb598f66ae2fe1afbb5532865c716c3ae124ce78c309",
+      "bytes": 1110
+    },
+    {
+      "path": "mathhard_no_memory_v1/MATHHard并发版本说明.md",
+      "sha256": "55d627108c63b2efbf8a5e7964ed64e47d8c4c3c19a6d3d59686629de7119d0a",
+      "bytes": 7072
+    },
+    {
+      "path": "mathhard_no_memory_v1/offline_check.py",
+      "sha256": "67e40fe4776b7a72b632c3a49d317c5e30b18c610dc3db4658b7a9e5908f057e",
+      "bytes": 3103
+    },
+    {
+      "path": "mathhard_no_memory_v1/parallel_runtime.py",
+      "sha256": "97b3ea5576c8edf898ee4b29d7ce9c7186d6bec11e9501ad807c0d72722c0e54",
+      "bytes": 10655
+    },
+    {
+      "path": "mathhard_no_memory_v1/parallel_summary.py",
+      "sha256": "a577f685cc91a05f34b74d4d1133dc19bf0521b52d119f7ddb9780d6270a6d03",
+      "bytes": 3280
+    },
+    {
+      "path": "mathhard_no_memory_v1/PREEXPERIMENT.md",
+      "sha256": "8fc9c39c7ff8041a97984d86315117403fee41d8da2791cb7c109f989696814e",
+      "bytes": 3577
+    },
+    {
+      "path": "mathhard_no_memory_v1/preflight.py",
+      "sha256": "13dc9d5c9e8d28c00b439dee26e05749c9d5c345c88d87eb88b7dc7baf1454d5",
+      "bytes": 746
+    },
+    {
+      "path": "mathhard_no_memory_v1/README.md",
+      "sha256": "4e4dab67dbf80d56e85ae7514043126e561d030b31e8790c3820b5d205da058c",
+      "bytes": 5128
+    },
+    {
+      "path": "mathhard_no_memory_v1/requirements-logiqa.lock.txt",
+      "sha256": "e1cbf9ba0fc5dccb5bdd5fd0ae6442e2c3bb92375cb36e22e85bd2a2cd81811f",
+      "bytes": 1419
+    },
+    {
+      "path": "mathhard_no_memory_v1/requirements.txt",
+      "sha256": "db39c48508d3b14623b6bdd0c62dfb381cb1e5411e61cc8a6bb6a69f5a994175",
+      "bytes": 74
+    },
+    {
+      "path": "mathhard_no_memory_v1/run.py",
+      "sha256": "cee2f21b11bb2967045ca42e05b5ffdb1de1a46d17f099bb7ae948b21f3dc01e",
+      "bytes": 12342
+    },
+    {
+      "path": "mathhard_no_memory_v1/run_logiqa_experiment.py",
+      "sha256": "dd2fb275c86affa0ec25b4570c9c2a44757321b7799f18d3e779f6a98aa7dbac",
+      "bytes": 18631
+    },
+    {
+      "path": "mathhard_no_memory_v1/run_logiqa_smoke.py",
+      "sha256": "9b76a6a60e967772aed3fc2bfdb08f8f152e65fc754bd059f21f71fe0246d2c4",
+      "bytes": 13018
+    },
+    {
+      "path": "mathhard_no_memory_v1/run_mathhard_no_memory.py",
+      "sha256": "50acb7e9503ae6a8ff3bd307a05b299e54333e1723164fc0a25318547b0359f3",
+      "bytes": 23347
+    },
+    {
+      "path": "mathhard_no_memory_v1/run_mathhard_parallel.py",
+      "sha256": "c947f2354cf830a911fdfa948d52808c3831b22c5cbab69d69e4c9fe0ba4bf1f",
+      "bytes": 17967
+    },
+    {
+      "path": "mathhard_no_memory_v1/setup.py",
+      "sha256": "1a99d43c88660e9da747d7cedab7f0a239162bfa721775878685c0656ce07cc3",
+      "bytes": 359
+    },
+    {
+      "path": "mathhard_no_memory_v1/SMOKE_RESULT.md",
+      "sha256": "671d1d27576bf4fcaf743665ecfd9903d5a1fe7c099446be3286f9d8f6a70372",
+      "bytes": 2593
+    },
+    {
+      "path": "mathhard_no_memory_v1/SOURCE_MANIFEST.json",
+      "sha256": "55f3f4e0188bbde54205a6bedaefb83d7d9b808f6d08c4da914d69afbe0d9606",
+      "bytes": 6363
+    },
+    {
+      "path": "mathhard_no_memory_v1/tests/check_checkout.py",
+      "sha256": "9965d27b34a15a8f663a490f55685e3b85bf5cc88e13bec17e1152d9b20a8208",
+      "bytes": 2984
+    },
+    {
+      "path": "mathhard_no_memory_v1/tests/test_boundary.py",
+      "sha256": "5aecd1a23592bf5c6320b77c53a953e2cff0bbb0e8cfb5133ad7d5fa85078e97",
+      "bytes": 13164
+    },
+    {
+      "path": "mathhard_no_memory_v1/tests/test_contrast_memory.py",
+      "sha256": "6b812feb583ac053e8ada9015ada556b3d878cb183241a819a56328dc3b7b30a",
+      "bytes": 4487
+    },
+    {
+      "path": "mathhard_no_memory_v1/tests/test_public_evidence.py",
+      "sha256": "e9575aa21acc96e7909f413e31e47a3f8f76349cbd37f90aa52aeba76ba53cbe",
+      "bytes": 11745
+    },
+    {
+      "path": "mathhard_no_memory_v1/tests/test_solve_budget.py",
+      "sha256": "6c3d0b5892a512a0ff6d9d6fc783b7a813dc1b9b75ffe2a682be28cbc741cb94",
+      "bytes": 2357
+    },
+    {
+      "path": "mathhard_no_memory_v1/tests/test_twostage.py",
+      "sha256": "586d9a36b4623a5fb332190b29fd6740db69cabcda2d0839f661a5b63f5790ac",
+      "bytes": 13570
+    },
+    {
+      "path": "mathhard_no_memory_v1/tests/verify_experiment.py",
+      "sha256": "2ccca184d70a86ae5304a68ecf4f1e82b943b7842dc5c234f06e540ce7ebdd76",
+      "bytes": 14092
+    },
+    {
+      "path": "mathhard_no_memory_v1/tests/verify_mathhard_parallel.py",
+      "sha256": "c4cca1469c52b0af0145a20e4879d40a8319279b5ad871a5d0f320147553757e",
+      "bytes": 8336
+    },
+    {
+      "path": "mathhard_no_memory_v1/tests/verify_smoke.py",
+      "sha256": "b255909421a1fdc0c6c15f24cd8b709154bc10d34dcbc00e8ccfce69b02d84b0",
+      "bytes": 10410
+    },
+    {
+      "path": "mathhard_no_memory_v1/实验说明.md",
+      "sha256": "0474bae5465ae92bc0d66477fc323f8b700fc71a4347c64ce36c66c9b8610a8e",
+      "bytes": 4016
+    },
+    {
+      "path": "mathhard_no_memory_v1/机制对照.md",
+      "sha256": "9103a8854775b1523ac2e3ba8284a03c9a947941ff128cd9b16505a99ae060b1",
+      "bytes": 12969
+    },
+    {
+      "path": "mathhard_no_memory_v1/版本说明-v2.md",
+      "sha256": "c0133f4e8988ddd7968f68448781c5efa095ee3c0598f7cf3e03f5d53963850d",
+      "bytes": 7368
+    },
+    {
+      "path": "mathhard_no_memory_v1/版本说明-v4.md",
+      "sha256": "926906f4b556c4dae1bbef4e9bfcf7ccc16876a1b695dc027eb99c2103e2769e",
+      "bytes": 3027
+    },
+    {
+      "path": "mathhard_no_memory_v1/部署到D盘.ps1",
+      "sha256": "0c0f883e068b895f0de6652f4f96539ab4f16871fbb0ee3f0e628c0540ed19df",
+      "bytes": 1873
+    },
+    {
+      "path": "mathhard_no_memory_v1/预算恢复记录.md",
+      "sha256": "98d6ae86a47c1648dfe1ec6b31604f3b0d23c29c8e2ed55daeb0abf971f0f65c",
+      "bytes": 946
+    },
+    {
+      "path": "reflection_plus1_v1/.env.example",
+      "sha256": "b890cd16a7db1c9655fe1ce3fe955ffbfaa6953b8a35dbaceb42cf9569559c21",
+      "bytes": 223
+    },
+    {
+      "path": "reflection_plus1_v1/.gitignore",
+      "sha256": "10fb32c09bcb3e833b7eac7362efd20821a72633a1c5550f8a41c78f1d71c0bc",
+      "bytes": 70
+    },
+    {
+      "path": "reflection_plus1_v1/BUILD_MANIFEST.json",
+      "sha256": "9086c67e1c26aeccb548199bf4c62702247e2f75d3cb97f4f7ca2bba557121a3",
+      "bytes": 1793
+    },
+    {
+      "path": "reflection_plus1_v1/BUILD_MANIFEST_FROM_V1.json",
+      "sha256": "f05f3596e0b839be965f011ddbd35182f8396092960c78ade5064903d3c8c51d",
+      "bytes": 1201
+    },
+    {
+      "path": "reflection_plus1_v1/check_api.py",
+      "sha256": "d2b3ee08cf663b74d94b06759a44cc5a7ea7e57ea959175335e49c8810baffc0",
+      "bytes": 2557
+    },
+    {
+      "path": "reflection_plus1_v1/collaborativeagents/agents/collaborator_agent.py",
+      "sha256": "28aa8d38d8317f5dc9c42582d2d8fbe15e963519cddb7630494ab351fc0f5913",
+      "bytes": 12211
+    },
+    {
+      "path": "reflection_plus1_v1/collaborativeagents/agents/user_agent.py",
+      "sha256": "885743f0da0ac4e421ebd98b261fd016c79c86e568b2b23ec12d856819a2d716",
+      "bytes": 2842
+    },
+    {
+      "path": "reflection_plus1_v1/collaborativeagents/agents/__init__.py",
+      "sha256": "5dcd4c43c5b51fed2d60049b2d43eafcf297aec1b8baaf424718ff011c631e58",
+      "bytes": 84
+    },
+    {
+      "path": "reflection_plus1_v1/collaborativeagents/boundary.py",
+      "sha256": "06189d18419faeacc03c70347bc8f7beae7dd24afcffbf7617fc3b5b2e3d0590",
+      "bytes": 19586
+    },
+    {
+      "path": "reflection_plus1_v1/collaborativeagents/contrast.py",
+      "sha256": "4640fc0aa86f2d40f13b43fddf8956d16992bca6fdad0736b482ebc6f59a74e3",
+      "bytes": 10170
+    },
+    {
+      "path": "reflection_plus1_v1/collaborativeagents/conversation_evaluator.py",
+      "sha256": "a8b128c8b2e70ff6bac9673de6d37400ad0d04d99bf8b59fb080ab5180b5c290",
+      "bytes": 4792
+    },
+    {
+      "path": "reflection_plus1_v1/collaborativeagents/conversation_generator.py",
+      "sha256": "1ecea09e02c5e3bcce87d7f1b77bb4df14f1798eadbf33c301001dc68fce2512",
+      "bytes": 10286
+    },
+    {
+      "path": "reflection_plus1_v1/collaborativeagents/correction_evidence.py",
+      "sha256": "e01df3fd7e5d1e0960a4631023c4e63005a5452485cef04669ee1804cc4e6c52",
+      "bytes": 3045
+    },
+    {
+      "path": "reflection_plus1_v1/collaborativeagents/datasets/cache/logiqa/testset_size20_seed42.json",
+      "sha256": "3bb70c545101c8e676ed121f154835fc2d8238d4e3b769ee4477a528fa68ab4e",
+      "bytes": 22708
+    },
+    {
+      "path": "reflection_plus1_v1/collaborativeagents/datasets/cache/logiqa/trainset_size20_seed42.json",
+      "sha256": "0316651352e9be56382ad130042aa57f78a04f0e8d10254fe103aa6a1d6d8d5d",
+      "bytes": 21938
+    },
+    {
+      "path": "reflection_plus1_v1/collaborativeagents/datasets/cache/math-500/testset_size20_seed42.json",
+      "sha256": "b03b53cc1ed5c6f537c3c6c91cc6eb9ad768e3fc2aaa12463d7c642a33bde4ff",
+      "bytes": 15765
+    },
+    {
+      "path": "reflection_plus1_v1/collaborativeagents/datasets/cache/math-500/trainset_size20_seed42.json",
+      "sha256": "d6e878efa4de316c2fa32da2201e564f34e38148f0d2f1acfa2a48c196fcd10d",
+      "bytes": 17459
+    },
+    {
+      "path": "reflection_plus1_v1/collaborativeagents/datasets/cache/math_hard/testset_size20_seed42.json",
+      "sha256": "d83873b57c1f889eefe4f12a6fdd0e79218dca5c3734913ce08d6cd20fb08b0f",
+      "bytes": 24373
+    },
+    {
+      "path": "reflection_plus1_v1/collaborativeagents/datasets/cache/math_hard/trainset_size20_seed42.json",
+      "sha256": "55cf2165f7927ce9a7f25c715ab2a64bcd0a635ef4d66c4e8a7d02b7fbd66a5b",
+      "bytes": 20280
+    },
+    {
+      "path": "reflection_plus1_v1/collaborativeagents/datasets/cache/medqa/testset_size20_seed42.json",
+      "sha256": "e36a4a2dec12ba41c13eccd18a94a7f5710c12cc7f82bb7e2e0fbc9ca3f7c92a",
+      "bytes": 20954
+    },
+    {
+      "path": "reflection_plus1_v1/collaborativeagents/datasets/cache/medqa/trainset_size20_seed42.json",
+      "sha256": "ce59e7a29630f8311a9e121cf723506005396ae7dab43aadb2c0db39d12376d7",
+      "bytes": 18002
+    },
+    {
+      "path": "reflection_plus1_v1/collaborativeagents/datasets/cache/mmlu/testset_size20_seed42.json",
+      "sha256": "cd4e28a6e4a3dbad25777b719c47d7778bb73f88b469e0728e8a7d8ff60238dc",
+      "bytes": 11987
+    },
+    {
+      "path": "reflection_plus1_v1/collaborativeagents/datasets/cache/mmlu/trainset_size20_seed42.json",
+      "sha256": "be05e46f67ac6264db845fe70d8daa5ff0c5b0aea3e645992d45ced52abbbddb",
+      "bytes": 13785
+    },
+    {
+      "path": "reflection_plus1_v1/collaborativeagents/datasets/logiqa.py",
+      "sha256": "094a0f76f3a1eec50f5895706ad729df6e00e16e7fc554de55a56b37e112df22",
+      "bytes": 2611
+    },
+    {
+      "path": "reflection_plus1_v1/collaborativeagents/datasets/math_500.py",
+      "sha256": "8fdef63575571396be120a64cb6db395a4e6ccad46f150a085308145cd989194",
+      "bytes": 2855
+    },
+    {
+      "path": "reflection_plus1_v1/collaborativeagents/datasets/math_hard.py",
+      "sha256": "d223787515065283f5b9510fe7b179c869f184162e9013ce5fb2969b7aa4792a",
+      "bytes": 2848
+    },
+    {
+      "path": "reflection_plus1_v1/collaborativeagents/datasets/medqa.py",
+      "sha256": "8c302dfe5c6cff2f69cf9a352326ee4facb014a15b818762fdd14319b164dad8",
+      "bytes": 2830
+    },
+    {
+      "path": "reflection_plus1_v1/collaborativeagents/datasets/mmlu.py",
+      "sha256": "40ab8f2a2e4179f12328a0d18c2a65e9188e7cf4c2ce41f26f4f2ee1da2bc65d",
+      "bytes": 2861
+    },
+    {
+      "path": "reflection_plus1_v1/collaborativeagents/datasets/__init__.py",
+      "sha256": "9931e43b3d2d0cdc1ba31165a193d4da3fc5b7b4012a41d08f3814c55ba76c86",
+      "bytes": 848
+    },
+    {
+      "path": "reflection_plus1_v1/collaborativeagents/mechanisms.py",
+      "sha256": "ff57a657f3f8723695c5a0eacb124eb7cac93f43fd11dba9f55584d33ce6589c",
+      "bytes": 882
+    },
+    {
+      "path": "reflection_plus1_v1/collaborativeagents/prompts.py",
+      "sha256": "c8a5b9c194d62967b4b9843fe8f2a3f55c26d8a31f6b712a34d5249b46b8d3f4",
+      "bytes": 24045
+    },
+    {
+      "path": "reflection_plus1_v1/collaborativeagents/public_evidence.py",
+      "sha256": "88f3d12d0272ee9c397fb30a21a861c7be938d0554fe79d89ff84b12c1443b32",
+      "bytes": 8779
+    },
+    {
+      "path": "reflection_plus1_v1/collaborativeagents/structured.py",
+      "sha256": "0674f786f828728da63f0d421456869b9a32771b845b2429ff93855149f43a7e",
+      "bytes": 2605
+    },
+    {
+      "path": "reflection_plus1_v1/collaborativeagents/twostage.py",
+      "sha256": "483f8641a0d0c07497e132d7b4362eb354103a090a8f50718a077c7fb88cc7a2",
+      "bytes": 16422
+    },
+    {
+      "path": "reflection_plus1_v1/collaborativeagents/user_profiles/user_profiles.json",
+      "sha256": "e81462810d963864c66cb53a7bf0a41cdb56338d596065a316d36f85764109b0",
+      "bytes": 127556
+    },
+    {
+      "path": "reflection_plus1_v1/collaborativeagents/utils.py",
+      "sha256": "5deeeaa55950936757b2b6348f6881972c732cb112f4c357ffcf3f7728c8b056",
+      "bytes": 143
+    },
+    {
+      "path": "reflection_plus1_v1/collaborativeagents/__init__.py",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "path": "reflection_plus1_v1/compare_runs.py",
+      "sha256": "cadbc803f9d692fbdde6a35edd8e72dbbab525c6ef1694c91f7258c89bad6236",
+      "bytes": 7422
+    },
+    {
+      "path": "reflection_plus1_v1/DS执行指令-Reflection+1.md",
+      "sha256": "d84358ebad18f7465a6c4dc87c9efcebde9accc96e019ee92760337376ebb11b",
+      "bytes": 5932
+    },
+    {
+      "path": "reflection_plus1_v1/DS执行指令.md",
+      "sha256": "4cb9a9862d91d82c040e15c5faf0d92e0271b47b0d057af88cb17dff6e381435",
+      "bytes": 6291
+    },
+    {
+      "path": "reflection_plus1_v1/experiment_summary.py",
+      "sha256": "24880aeaa3b40035d348d879999eaac3e2c7a261f13af830138e5dd150f44b08",
+      "bytes": 11871
+    },
+    {
+      "path": "reflection_plus1_v1/LICENSE",
+      "sha256": "11232d593746c1a3b1abeb598f66ae2fe1afbb5532865c716c3ae124ce78c309",
+      "bytes": 1110
+    },
+    {
+      "path": "reflection_plus1_v1/MATHHard并发版本说明.md",
+      "sha256": "55d627108c63b2efbf8a5e7964ed64e47d8c4c3c19a6d3d59686629de7119d0a",
+      "bytes": 7072
+    },
+    {
+      "path": "reflection_plus1_v1/offline_check.py",
+      "sha256": "67e40fe4776b7a72b632c3a49d317c5e30b18c610dc3db4658b7a9e5908f057e",
+      "bytes": 3103
+    },
+    {
+      "path": "reflection_plus1_v1/parallel_runtime.py",
+      "sha256": "97b3ea5576c8edf898ee4b29d7ce9c7186d6bec11e9501ad807c0d72722c0e54",
+      "bytes": 10655
+    },
+    {
+      "path": "reflection_plus1_v1/parallel_summary.py",
+      "sha256": "a577f685cc91a05f34b74d4d1133dc19bf0521b52d119f7ddb9780d6270a6d03",
+      "bytes": 3280
+    },
+    {
+      "path": "reflection_plus1_v1/PREEXPERIMENT.md",
+      "sha256": "8fc9c39c7ff8041a97984d86315117403fee41d8da2791cb7c109f989696814e",
+      "bytes": 3577
+    },
+    {
+      "path": "reflection_plus1_v1/preflight.py",
+      "sha256": "13dc9d5c9e8d28c00b439dee26e05749c9d5c345c88d87eb88b7dc7baf1454d5",
+      "bytes": 746
+    },
+    {
+      "path": "reflection_plus1_v1/README.md",
+      "sha256": "4e4dab67dbf80d56e85ae7514043126e561d030b31e8790c3820b5d205da058c",
+      "bytes": 5128
+    },
+    {
+      "path": "reflection_plus1_v1/Reflection+1版本说明.md",
+      "sha256": "44733b1e8b8cc738698ddb64d46d804f2e1d98483d2c62f993da490c928a7cb6",
+      "bytes": 5617
+    },
+    {
+      "path": "reflection_plus1_v1/requirements-logiqa.lock.txt",
+      "sha256": "e1cbf9ba0fc5dccb5bdd5fd0ae6442e2c3bb92375cb36e22e85bd2a2cd81811f",
+      "bytes": 1419
+    },
+    {
+      "path": "reflection_plus1_v1/requirements.txt",
+      "sha256": "db39c48508d3b14623b6bdd0c62dfb381cb1e5411e61cc8a6bb6a69f5a994175",
+      "bytes": 74
+    },
+    {
+      "path": "reflection_plus1_v1/run.py",
+      "sha256": "cee2f21b11bb2967045ca42e05b5ffdb1de1a46d17f099bb7ae948b21f3dc01e",
+      "bytes": 12342
+    },
+    {
+      "path": "reflection_plus1_v1/run_logiqa_experiment.py",
+      "sha256": "dd2fb275c86affa0ec25b4570c9c2a44757321b7799f18d3e779f6a98aa7dbac",
+      "bytes": 18631
+    },
+    {
+      "path": "reflection_plus1_v1/run_logiqa_smoke.py",
+      "sha256": "9b76a6a60e967772aed3fc2bfdb08f8f152e65fc754bd059f21f71fe0246d2c4",
+      "bytes": 13018
+    },
+    {
+      "path": "reflection_plus1_v1/run_mathhard_parallel.py",
+      "sha256": "859da934ff7994e2e2ddcc1f53ec85ef7f50d2effde28cb984175d3d2233aca7",
+      "bytes": 18689
+    },
+    {
+      "path": "reflection_plus1_v1/run_reflection_plus1_mathhard.py",
+      "sha256": "21809f491320c8edc1f5436b2925293b6603151f9b60f729e2d37649571fed7e",
+      "bytes": 13283
+    },
+    {
+      "path": "reflection_plus1_v1/setup.py",
+      "sha256": "1a99d43c88660e9da747d7cedab7f0a239162bfa721775878685c0656ce07cc3",
+      "bytes": 359
+    },
+    {
+      "path": "reflection_plus1_v1/SMOKE_RESULT.md",
+      "sha256": "671d1d27576bf4fcaf743665ecfd9903d5a1fe7c099446be3286f9d8f6a70372",
+      "bytes": 2593
+    },
+    {
+      "path": "reflection_plus1_v1/SOURCE_MANIFEST.json",
+      "sha256": "f24eab7c319c824302e2ce9634a41643c8720c08c74d675ba7b72530d5507dca",
+      "bytes": 7423
+    },
+    {
+      "path": "reflection_plus1_v1/tests/check_checkout.py",
+      "sha256": "9965d27b34a15a8f663a490f55685e3b85bf5cc88e13bec17e1152d9b20a8208",
+      "bytes": 2984
+    },
+    {
+      "path": "reflection_plus1_v1/tests/test_boundary.py",
+      "sha256": "5aecd1a23592bf5c6320b77c53a953e2cff0bbb0e8cfb5133ad7d5fa85078e97",
+      "bytes": 13164
+    },
+    {
+      "path": "reflection_plus1_v1/tests/test_contrast_memory.py",
+      "sha256": "89d7677e7436890af5a6aa1edecbc4a34fe9d4fc2b6277cf860abb5245d329e6",
+      "bytes": 7986
+    },
+    {
+      "path": "reflection_plus1_v1/tests/test_public_evidence.py",
+      "sha256": "e9575aa21acc96e7909f413e31e47a3f8f76349cbd37f90aa52aeba76ba53cbe",
+      "bytes": 11745
+    },
+    {
+      "path": "reflection_plus1_v1/tests/test_solve_budget.py",
+      "sha256": "6c3d0b5892a512a0ff6d9d6fc783b7a813dc1b9b75ffe2a682be28cbc741cb94",
+      "bytes": 2357
+    },
+    {
+      "path": "reflection_plus1_v1/tests/test_twostage.py",
+      "sha256": "586d9a36b4623a5fb332190b29fd6740db69cabcda2d0839f661a5b63f5790ac",
+      "bytes": 13570
+    },
+    {
+      "path": "reflection_plus1_v1/tests/verify_experiment.py",
+      "sha256": "2ccca184d70a86ae5304a68ecf4f1e82b943b7842dc5c234f06e540ce7ebdd76",
+      "bytes": 14092
+    },
+    {
+      "path": "reflection_plus1_v1/tests/verify_mathhard_parallel.py",
+      "sha256": "92c76eb5dbfa2eb19125a763c01a13ab6b1c8d4934ec15982f25923b3fa64c47",
+      "bytes": 11660
+    },
+    {
+      "path": "reflection_plus1_v1/tests/verify_smoke.py",
+      "sha256": "b255909421a1fdc0c6c15f24cd8b709154bc10d34dcbc00e8ccfce69b02d84b0",
+      "bytes": 10410
+    },
+    {
+      "path": "reflection_plus1_v1/副本来源记录.json",
+      "sha256": "0e113f08826e023315ec6f98c2e33229160c7d84ea405af74aba5bdb038636a6",
+      "bytes": 12846
+    },
+    {
+      "path": "reflection_plus1_v1/副本说明.md",
+      "sha256": "ba95762aa728edf5f7b736f23de411ead8f5d68c160fdd9155207e7178fb3ba0",
+      "bytes": 1526
+    },
+    {
+      "path": "reflection_plus1_v1/实验说明.md",
+      "sha256": "0474bae5465ae92bc0d66477fc323f8b700fc71a4347c64ce36c66c9b8610a8e",
+      "bytes": 4016
+    },
+    {
+      "path": "reflection_plus1_v1/机制对照.md",
+      "sha256": "9103a8854775b1523ac2e3ba8284a03c9a947941ff128cd9b16505a99ae060b1",
+      "bytes": 12969
+    },
+    {
+      "path": "reflection_plus1_v1/版本说明-v2.md",
+      "sha256": "c0133f4e8988ddd7968f68448781c5efa095ee3c0598f7cf3e03f5d53963850d",
+      "bytes": 7368
+    },
+    {
+      "path": "reflection_plus1_v1/版本说明-v4.md",
+      "sha256": "926906f4b556c4dae1bbef4e9bfcf7ccc16876a1b695dc027eb99c2103e2769e",
+      "bytes": 3027
+    },
+    {
+      "path": "reflection_plus1_v1/部署到D盘.ps1",
+      "sha256": "0c0f883e068b895f0de6652f4f96539ab4f16871fbb0ee3f0e628c0540ed19df",
+      "bytes": 1873
+    },
+    {
+      "path": "reflection_plus1_v1/预算恢复记录.md",
+      "sha256": "98d6ae86a47c1648dfe1ec6b31604f3b0d23c29c8e2ed55daeb0abf971f0f65c",
+      "bytes": 946
+    },
+    {
+      "path": "reflection_plus2_v1/.env.example",
+      "sha256": "b890cd16a7db1c9655fe1ce3fe955ffbfaa6953b8a35dbaceb42cf9569559c21",
+      "bytes": 223
+    },
+    {
+      "path": "reflection_plus2_v1/.gitignore",
+      "sha256": "10fb32c09bcb3e833b7eac7362efd20821a72633a1c5550f8a41c78f1d71c0bc",
+      "bytes": 70
+    },
+    {
+      "path": "reflection_plus2_v1/BUILD_MANIFEST.json",
+      "sha256": "9086c67e1c26aeccb548199bf4c62702247e2f75d3cb97f4f7ca2bba557121a3",
+      "bytes": 1793
+    },
+    {
+      "path": "reflection_plus2_v1/BUILD_MANIFEST_FROM_V1.json",
+      "sha256": "f05f3596e0b839be965f011ddbd35182f8396092960c78ade5064903d3c8c51d",
+      "bytes": 1201
+    },
+    {
+      "path": "reflection_plus2_v1/check_api.py",
+      "sha256": "d2b3ee08cf663b74d94b06759a44cc5a7ea7e57ea959175335e49c8810baffc0",
+      "bytes": 2557
+    },
+    {
+      "path": "reflection_plus2_v1/collaborativeagents/agents/collaborator_agent.py",
+      "sha256": "890e5a92e1f315c9f8f4ac4f9e8f7374a35bca5bf9250d2e4cb97b588bc99585",
+      "bytes": 12277
+    },
+    {
+      "path": "reflection_plus2_v1/collaborativeagents/agents/user_agent.py",
+      "sha256": "885743f0da0ac4e421ebd98b261fd016c79c86e568b2b23ec12d856819a2d716",
+      "bytes": 2842
+    },
+    {
+      "path": "reflection_plus2_v1/collaborativeagents/agents/__init__.py",
+      "sha256": "5dcd4c43c5b51fed2d60049b2d43eafcf297aec1b8baaf424718ff011c631e58",
+      "bytes": 84
+    },
+    {
+      "path": "reflection_plus2_v1/collaborativeagents/boundary.py",
+      "sha256": "c9b661ced569f6b9adf52480f2bd2214a2985f33f1abdc0e87196e1dc1cb23e0",
+      "bytes": 22020
+    },
+    {
+      "path": "reflection_plus2_v1/collaborativeagents/contrast.py",
+      "sha256": "4204cbd8c2700343a1d0403d6d8ff5220a2c6bd8e5a3ed4cfb4ecd653db3d13c",
+      "bytes": 8074
+    },
+    {
+      "path": "reflection_plus2_v1/collaborativeagents/conversation_evaluator.py",
+      "sha256": "a8b128c8b2e70ff6bac9673de6d37400ad0d04d99bf8b59fb080ab5180b5c290",
+      "bytes": 4792
+    },
+    {
+      "path": "reflection_plus2_v1/collaborativeagents/conversation_generator.py",
+      "sha256": "1ecea09e02c5e3bcce87d7f1b77bb4df14f1798eadbf33c301001dc68fce2512",
+      "bytes": 10286
+    },
+    {
+      "path": "reflection_plus2_v1/collaborativeagents/correction_evidence.py",
+      "sha256": "e01df3fd7e5d1e0960a4631023c4e63005a5452485cef04669ee1804cc4e6c52",
+      "bytes": 3045
+    },
+    {
+      "path": "reflection_plus2_v1/collaborativeagents/datasets/cache/logiqa/testset_size20_seed42.json",
+      "sha256": "3bb70c545101c8e676ed121f154835fc2d8238d4e3b769ee4477a528fa68ab4e",
+      "bytes": 22708
+    },
+    {
+      "path": "reflection_plus2_v1/collaborativeagents/datasets/cache/logiqa/trainset_size20_seed42.json",
+      "sha256": "0316651352e9be56382ad130042aa57f78a04f0e8d10254fe103aa6a1d6d8d5d",
+      "bytes": 21938
+    },
+    {
+      "path": "reflection_plus2_v1/collaborativeagents/datasets/cache/math-500/testset_size20_seed42.json",
+      "sha256": "b03b53cc1ed5c6f537c3c6c91cc6eb9ad768e3fc2aaa12463d7c642a33bde4ff",
+      "bytes": 15765
+    },
+    {
+      "path": "reflection_plus2_v1/collaborativeagents/datasets/cache/math-500/trainset_size20_seed42.json",
+      "sha256": "d6e878efa4de316c2fa32da2201e564f34e38148f0d2f1acfa2a48c196fcd10d",
+      "bytes": 17459
+    },
+    {
+      "path": "reflection_plus2_v1/collaborativeagents/datasets/cache/math_hard/testset_size20_seed42.json",
+      "sha256": "d83873b57c1f889eefe4f12a6fdd0e79218dca5c3734913ce08d6cd20fb08b0f",
+      "bytes": 24373
+    },
+    {
+      "path": "reflection_plus2_v1/collaborativeagents/datasets/cache/math_hard/trainset_size20_seed42.json",
+      "sha256": "55cf2165f7927ce9a7f25c715ab2a64bcd0a635ef4d66c4e8a7d02b7fbd66a5b",
+      "bytes": 20280
+    },
+    {
+      "path": "reflection_plus2_v1/collaborativeagents/datasets/cache/medqa/testset_size20_seed42.json",
+      "sha256": "e36a4a2dec12ba41c13eccd18a94a7f5710c12cc7f82bb7e2e0fbc9ca3f7c92a",
+      "bytes": 20954
+    },
+    {
+      "path": "reflection_plus2_v1/collaborativeagents/datasets/cache/medqa/trainset_size20_seed42.json",
+      "sha256": "ce59e7a29630f8311a9e121cf723506005396ae7dab43aadb2c0db39d12376d7",
+      "bytes": 18002
+    },
+    {
+      "path": "reflection_plus2_v1/collaborativeagents/datasets/cache/mmlu/testset_size20_seed42.json",
+      "sha256": "cd4e28a6e4a3dbad25777b719c47d7778bb73f88b469e0728e8a7d8ff60238dc",
+      "bytes": 11987
+    },
+    {
+      "path": "reflection_plus2_v1/collaborativeagents/datasets/cache/mmlu/trainset_size20_seed42.json",
+      "sha256": "be05e46f67ac6264db845fe70d8daa5ff0c5b0aea3e645992d45ced52abbbddb",
+      "bytes": 13785
+    },
+    {
+      "path": "reflection_plus2_v1/collaborativeagents/datasets/logiqa.py",
+      "sha256": "094a0f76f3a1eec50f5895706ad729df6e00e16e7fc554de55a56b37e112df22",
+      "bytes": 2611
+    },
+    {
+      "path": "reflection_plus2_v1/collaborativeagents/datasets/math_500.py",
+      "sha256": "8fdef63575571396be120a64cb6db395a4e6ccad46f150a085308145cd989194",
+      "bytes": 2855
+    },
+    {
+      "path": "reflection_plus2_v1/collaborativeagents/datasets/math_hard.py",
+      "sha256": "d223787515065283f5b9510fe7b179c869f184162e9013ce5fb2969b7aa4792a",
+      "bytes": 2848
+    },
+    {
+      "path": "reflection_plus2_v1/collaborativeagents/datasets/medqa.py",
+      "sha256": "8c302dfe5c6cff2f69cf9a352326ee4facb014a15b818762fdd14319b164dad8",
+      "bytes": 2830
+    },
+    {
+      "path": "reflection_plus2_v1/collaborativeagents/datasets/mmlu.py",
+      "sha256": "40ab8f2a2e4179f12328a0d18c2a65e9188e7cf4c2ce41f26f4f2ee1da2bc65d",
+      "bytes": 2861
+    },
+    {
+      "path": "reflection_plus2_v1/collaborativeagents/datasets/__init__.py",
+      "sha256": "9931e43b3d2d0cdc1ba31165a193d4da3fc5b7b4012a41d08f3814c55ba76c86",
+      "bytes": 848
+    },
+    {
+      "path": "reflection_plus2_v1/collaborativeagents/mechanisms.py",
+      "sha256": "ff57a657f3f8723695c5a0eacb124eb7cac93f43fd11dba9f55584d33ce6589c",
+      "bytes": 882
+    },
+    {
+      "path": "reflection_plus2_v1/collaborativeagents/prompts.py",
+      "sha256": "c8a5b9c194d62967b4b9843fe8f2a3f55c26d8a31f6b712a34d5249b46b8d3f4",
+      "bytes": 24045
+    },
+    {
+      "path": "reflection_plus2_v1/collaborativeagents/public_evidence.py",
+      "sha256": "88f3d12d0272ee9c397fb30a21a861c7be938d0554fe79d89ff84b12c1443b32",
+      "bytes": 8779
+    },
+    {
+      "path": "reflection_plus2_v1/collaborativeagents/structured.py",
+      "sha256": "0674f786f828728da63f0d421456869b9a32771b845b2429ff93855149f43a7e",
+      "bytes": 2605
+    },
+    {
+      "path": "reflection_plus2_v1/collaborativeagents/twostage.py",
+      "sha256": "483f8641a0d0c07497e132d7b4362eb354103a090a8f50718a077c7fb88cc7a2",
+      "bytes": 16422
+    },
+    {
+      "path": "reflection_plus2_v1/collaborativeagents/user_profiles/user_profiles.json",
+      "sha256": "e81462810d963864c66cb53a7bf0a41cdb56338d596065a316d36f85764109b0",
+      "bytes": 127556
+    },
+    {
+      "path": "reflection_plus2_v1/collaborativeagents/utils.py",
+      "sha256": "5deeeaa55950936757b2b6348f6881972c732cb112f4c357ffcf3f7728c8b056",
+      "bytes": 143
+    },
+    {
+      "path": "reflection_plus2_v1/collaborativeagents/__init__.py",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "path": "reflection_plus2_v1/compare_runs.py",
+      "sha256": "cadbc803f9d692fbdde6a35edd8e72dbbab525c6ef1694c91f7258c89bad6236",
+      "bytes": 7422
+    },
+    {
+      "path": "reflection_plus2_v1/DS执行指令-Reflection+2.md",
+      "sha256": "903123358670af6294580273fce47cf4a21954c013493e340585f8e40951293b",
+      "bytes": 6729
+    },
+    {
+      "path": "reflection_plus2_v1/DS执行指令.md",
+      "sha256": "4cb9a9862d91d82c040e15c5faf0d92e0271b47b0d057af88cb17dff6e381435",
+      "bytes": 6291
+    },
+    {
+      "path": "reflection_plus2_v1/experiment_summary.py",
+      "sha256": "e1030ad4cee38c2de745ab40ed0c366fcc11cc0a4c5b8ed2795eedee599bdc95",
+      "bytes": 13535
+    },
+    {
+      "path": "reflection_plus2_v1/LICENSE",
+      "sha256": "11232d593746c1a3b1abeb598f66ae2fe1afbb5532865c716c3ae124ce78c309",
+      "bytes": 1110
+    },
+    {
+      "path": "reflection_plus2_v1/MATHHard并发版本说明.md",
+      "sha256": "55d627108c63b2efbf8a5e7964ed64e47d8c4c3c19a6d3d59686629de7119d0a",
+      "bytes": 7072
+    },
+    {
+      "path": "reflection_plus2_v1/offline_check.py",
+      "sha256": "67e40fe4776b7a72b632c3a49d317c5e30b18c610dc3db4658b7a9e5908f057e",
+      "bytes": 3103
+    },
+    {
+      "path": "reflection_plus2_v1/parallel_runtime.py",
+      "sha256": "97b3ea5576c8edf898ee4b29d7ce9c7186d6bec11e9501ad807c0d72722c0e54",
+      "bytes": 10655
+    },
+    {
+      "path": "reflection_plus2_v1/parallel_summary.py",
+      "sha256": "a577f685cc91a05f34b74d4d1133dc19bf0521b52d119f7ddb9780d6270a6d03",
+      "bytes": 3280
+    },
+    {
+      "path": "reflection_plus2_v1/PREEXPERIMENT.md",
+      "sha256": "8fc9c39c7ff8041a97984d86315117403fee41d8da2791cb7c109f989696814e",
+      "bytes": 3577
+    },
+    {
+      "path": "reflection_plus2_v1/preflight.py",
+      "sha256": "13dc9d5c9e8d28c00b439dee26e05749c9d5c345c88d87eb88b7dc7baf1454d5",
+      "bytes": 746
+    },
+    {
+      "path": "reflection_plus2_v1/README.md",
+      "sha256": "4e4dab67dbf80d56e85ae7514043126e561d030b31e8790c3820b5d205da058c",
+      "bytes": 5128
+    },
+    {
+      "path": "reflection_plus2_v1/Reflection+2版本说明.md",
+      "sha256": "71b7778294d823638fe1ed92b4ef6e39d4ad29ec1a95ee172f7b8176743d0666",
+      "bytes": 8394
+    },
+    {
+      "path": "reflection_plus2_v1/requirements-logiqa.lock.txt",
+      "sha256": "e1cbf9ba0fc5dccb5bdd5fd0ae6442e2c3bb92375cb36e22e85bd2a2cd81811f",
+      "bytes": 1419
+    },
+    {
+      "path": "reflection_plus2_v1/requirements.txt",
+      "sha256": "db39c48508d3b14623b6bdd0c62dfb381cb1e5411e61cc8a6bb6a69f5a994175",
+      "bytes": 74
+    },
+    {
+      "path": "reflection_plus2_v1/run.py",
+      "sha256": "cee2f21b11bb2967045ca42e05b5ffdb1de1a46d17f099bb7ae948b21f3dc01e",
+      "bytes": 12342
+    },
+    {
+      "path": "reflection_plus2_v1/run_logiqa_experiment.py",
+      "sha256": "dd2fb275c86affa0ec25b4570c9c2a44757321b7799f18d3e779f6a98aa7dbac",
+      "bytes": 18631
+    },
+    {
+      "path": "reflection_plus2_v1/run_logiqa_smoke.py",
+      "sha256": "9b76a6a60e967772aed3fc2bfdb08f8f152e65fc754bd059f21f71fe0246d2c4",
+      "bytes": 13018
+    },
+    {
+      "path": "reflection_plus2_v1/run_mathhard_parallel.py",
+      "sha256": "48765defdaa6573815fb1dbd7829298111110530b9ff7b92d632dd16f60ac89b",
+      "bytes": 18789
+    },
+    {
+      "path": "reflection_plus2_v1/run_reflection_plus2_mathhard.py",
+      "sha256": "cf67ffe33da26bcb8607333d924dd8ab3c4693400b483b960098260344f743c2",
+      "bytes": 14167
+    },
+    {
+      "path": "reflection_plus2_v1/setup.py",
+      "sha256": "1a99d43c88660e9da747d7cedab7f0a239162bfa721775878685c0656ce07cc3",
+      "bytes": 359
+    },
+    {
+      "path": "reflection_plus2_v1/SMOKE_RESULT.md",
+      "sha256": "671d1d27576bf4fcaf743665ecfd9903d5a1fe7c099446be3286f9d8f6a70372",
+      "bytes": 2593
+    },
+    {
+      "path": "reflection_plus2_v1/SOURCE_MANIFEST.json",
+      "sha256": "9b82a492c95cc1cb0146a8c7e18f6459894946a16a9f9bcba35ac094765e927f",
+      "bytes": 7434
+    },
+    {
+      "path": "reflection_plus2_v1/tests/check_checkout.py",
+      "sha256": "9965d27b34a15a8f663a490f55685e3b85bf5cc88e13bec17e1152d9b20a8208",
+      "bytes": 2984
+    },
+    {
+      "path": "reflection_plus2_v1/tests/test_boundary.py",
+      "sha256": "87c7036df11cf6fddef97c8e10a24e47b84f84968f026492d1462ded156e7404",
+      "bytes": 18065
+    },
+    {
+      "path": "reflection_plus2_v1/tests/test_contrast_memory.py",
+      "sha256": "6b812feb583ac053e8ada9015ada556b3d878cb183241a819a56328dc3b7b30a",
+      "bytes": 4487
+    },
+    {
+      "path": "reflection_plus2_v1/tests/test_public_evidence.py",
+      "sha256": "e9575aa21acc96e7909f413e31e47a3f8f76349cbd37f90aa52aeba76ba53cbe",
+      "bytes": 11745
+    },
+    {
+      "path": "reflection_plus2_v1/tests/test_solve_budget.py",
+      "sha256": "6c3d0b5892a512a0ff6d9d6fc783b7a813dc1b9b75ffe2a682be28cbc741cb94",
+      "bytes": 2357
+    },
+    {
+      "path": "reflection_plus2_v1/tests/test_twostage.py",
+      "sha256": "586d9a36b4623a5fb332190b29fd6740db69cabcda2d0839f661a5b63f5790ac",
+      "bytes": 13570
+    },
+    {
+      "path": "reflection_plus2_v1/tests/verify_experiment.py",
+      "sha256": "2ccca184d70a86ae5304a68ecf4f1e82b943b7842dc5c234f06e540ce7ebdd76",
+      "bytes": 14092
+    },
+    {
+      "path": "reflection_plus2_v1/tests/verify_mathhard_parallel.py",
+      "sha256": "0963824296da25a3895a97b15083c598c6dfa8a188b7bd0143fb99c2e48eab73",
+      "bytes": 13656
+    },
+    {
+      "path": "reflection_plus2_v1/tests/verify_smoke.py",
+      "sha256": "b255909421a1fdc0c6c15f24cd8b709154bc10d34dcbc00e8ccfce69b02d84b0",
+      "bytes": 10410
+    },
+    {
+      "path": "reflection_plus2_v1/副本来源记录.json",
+      "sha256": "0e113f08826e023315ec6f98c2e33229160c7d84ea405af74aba5bdb038636a6",
+      "bytes": 12846
+    },
+    {
+      "path": "reflection_plus2_v1/副本说明.md",
+      "sha256": "99fcbc16c22e282fca1cf2df1fb8410013f8e715f37bd731cb70479c17f5a8cf",
+      "bytes": 1527
+    },
+    {
+      "path": "reflection_plus2_v1/实验说明.md",
+      "sha256": "0474bae5465ae92bc0d66477fc323f8b700fc71a4347c64ce36c66c9b8610a8e",
+      "bytes": 4016
+    },
+    {
+      "path": "reflection_plus2_v1/机制对照.md",
+      "sha256": "9103a8854775b1523ac2e3ba8284a03c9a947941ff128cd9b16505a99ae060b1",
+      "bytes": 12969
+    },
+    {
+      "path": "reflection_plus2_v1/版本说明-v2.md",
+      "sha256": "c0133f4e8988ddd7968f68448781c5efa095ee3c0598f7cf3e03f5d53963850d",
+      "bytes": 7368
+    },
+    {
+      "path": "reflection_plus2_v1/版本说明-v4.md",
+      "sha256": "926906f4b556c4dae1bbef4e9bfcf7ccc16876a1b695dc027eb99c2103e2769e",
+      "bytes": 3027
+    },
+    {
+      "path": "reflection_plus2_v1/部署到D盘.ps1",
+      "sha256": "0c0f883e068b895f0de6652f4f96539ab4f16871fbb0ee3f0e628c0540ed19df",
+      "bytes": 1873
+    },
+    {
+      "path": "reflection_plus2_v1/预算恢复记录.md",
+      "sha256": "98d6ae86a47c1648dfe1ec6b31604f3b0d23c29c8e2ed55daeb0abf971f0f65c",
+      "bytes": 946
+    },
+    {
+      "path": "reflection_plus3_v1/.env.example",
+      "sha256": "b890cd16a7db1c9655fe1ce3fe955ffbfaa6953b8a35dbaceb42cf9569559c21",
+      "bytes": 223
+    },
+    {
+      "path": "reflection_plus3_v1/.gitignore",
+      "sha256": "10fb32c09bcb3e833b7eac7362efd20821a72633a1c5550f8a41c78f1d71c0bc",
+      "bytes": 70
+    },
+    {
+      "path": "reflection_plus3_v1/BUILD_MANIFEST.json",
+      "sha256": "9086c67e1c26aeccb548199bf4c62702247e2f75d3cb97f4f7ca2bba557121a3",
+      "bytes": 1793
+    },
+    {
+      "path": "reflection_plus3_v1/BUILD_MANIFEST_FROM_V1.json",
+      "sha256": "f05f3596e0b839be965f011ddbd35182f8396092960c78ade5064903d3c8c51d",
+      "bytes": 1201
+    },
+    {
+      "path": "reflection_plus3_v1/check_api.py",
+      "sha256": "d2b3ee08cf663b74d94b06759a44cc5a7ea7e57ea959175335e49c8810baffc0",
+      "bytes": 2557
+    },
+    {
+      "path": "reflection_plus3_v1/collaborativeagents/agents/collaborator_agent.py",
+      "sha256": "e52abf82b4867d14497dbf605e1dbe8253c878d214f003e60fcb8dfc9aadb704",
+      "bytes": 11997
+    },
+    {
+      "path": "reflection_plus3_v1/collaborativeagents/agents/user_agent.py",
+      "sha256": "885743f0da0ac4e421ebd98b261fd016c79c86e568b2b23ec12d856819a2d716",
+      "bytes": 2842
+    },
+    {
+      "path": "reflection_plus3_v1/collaborativeagents/agents/__init__.py",
+      "sha256": "5dcd4c43c5b51fed2d60049b2d43eafcf297aec1b8baaf424718ff011c631e58",
+      "bytes": 84
+    },
+    {
+      "path": "reflection_plus3_v1/collaborativeagents/boundary.py",
+      "sha256": "06189d18419faeacc03c70347bc8f7beae7dd24afcffbf7617fc3b5b2e3d0590",
+      "bytes": 19586
+    },
+    {
+      "path": "reflection_plus3_v1/collaborativeagents/contrast.py",
+      "sha256": "4204cbd8c2700343a1d0403d6d8ff5220a2c6bd8e5a3ed4cfb4ecd653db3d13c",
+      "bytes": 8074
+    },
+    {
+      "path": "reflection_plus3_v1/collaborativeagents/conversation_evaluator.py",
+      "sha256": "a8b128c8b2e70ff6bac9673de6d37400ad0d04d99bf8b59fb080ab5180b5c290",
+      "bytes": 4792
+    },
+    {
+      "path": "reflection_plus3_v1/collaborativeagents/conversation_generator.py",
+      "sha256": "1ecea09e02c5e3bcce87d7f1b77bb4df14f1798eadbf33c301001dc68fce2512",
+      "bytes": 10286
+    },
+    {
+      "path": "reflection_plus3_v1/collaborativeagents/correction_evidence.py",
+      "sha256": "e01df3fd7e5d1e0960a4631023c4e63005a5452485cef04669ee1804cc4e6c52",
+      "bytes": 3045
+    },
+    {
+      "path": "reflection_plus3_v1/collaborativeagents/datasets/cache/logiqa/testset_size20_seed42.json",
+      "sha256": "3bb70c545101c8e676ed121f154835fc2d8238d4e3b769ee4477a528fa68ab4e",
+      "bytes": 22708
+    },
+    {
+      "path": "reflection_plus3_v1/collaborativeagents/datasets/cache/logiqa/trainset_size20_seed42.json",
+      "sha256": "0316651352e9be56382ad130042aa57f78a04f0e8d10254fe103aa6a1d6d8d5d",
+      "bytes": 21938
+    },
+    {
+      "path": "reflection_plus3_v1/collaborativeagents/datasets/cache/math-500/testset_size20_seed42.json",
+      "sha256": "b03b53cc1ed5c6f537c3c6c91cc6eb9ad768e3fc2aaa12463d7c642a33bde4ff",
+      "bytes": 15765
+    },
+    {
+      "path": "reflection_plus3_v1/collaborativeagents/datasets/cache/math-500/trainset_size20_seed42.json",
+      "sha256": "d6e878efa4de316c2fa32da2201e564f34e38148f0d2f1acfa2a48c196fcd10d",
+      "bytes": 17459
+    },
+    {
+      "path": "reflection_plus3_v1/collaborativeagents/datasets/cache/math_hard/testset_size20_seed42.json",
+      "sha256": "d83873b57c1f889eefe4f12a6fdd0e79218dca5c3734913ce08d6cd20fb08b0f",
+      "bytes": 24373
+    },
+    {
+      "path": "reflection_plus3_v1/collaborativeagents/datasets/cache/math_hard/trainset_size20_seed42.json",
+      "sha256": "55cf2165f7927ce9a7f25c715ab2a64bcd0a635ef4d66c4e8a7d02b7fbd66a5b",
+      "bytes": 20280
+    },
+    {
+      "path": "reflection_plus3_v1/collaborativeagents/datasets/cache/medqa/testset_size20_seed42.json",
+      "sha256": "e36a4a2dec12ba41c13eccd18a94a7f5710c12cc7f82bb7e2e0fbc9ca3f7c92a",
+      "bytes": 20954
+    },
+    {
+      "path": "reflection_plus3_v1/collaborativeagents/datasets/cache/medqa/trainset_size20_seed42.json",
+      "sha256": "ce59e7a29630f8311a9e121cf723506005396ae7dab43aadb2c0db39d12376d7",
+      "bytes": 18002
+    },
+    {
+      "path": "reflection_plus3_v1/collaborativeagents/datasets/cache/mmlu/testset_size20_seed42.json",
+      "sha256": "cd4e28a6e4a3dbad25777b719c47d7778bb73f88b469e0728e8a7d8ff60238dc",
+      "bytes": 11987
+    },
+    {
+      "path": "reflection_plus3_v1/collaborativeagents/datasets/cache/mmlu/trainset_size20_seed42.json",
+      "sha256": "be05e46f67ac6264db845fe70d8daa5ff0c5b0aea3e645992d45ced52abbbddb",
+      "bytes": 13785
+    },
+    {
+      "path": "reflection_plus3_v1/collaborativeagents/datasets/logiqa.py",
+      "sha256": "094a0f76f3a1eec50f5895706ad729df6e00e16e7fc554de55a56b37e112df22",
+      "bytes": 2611
+    },
+    {
+      "path": "reflection_plus3_v1/collaborativeagents/datasets/math_500.py",
+      "sha256": "8fdef63575571396be120a64cb6db395a4e6ccad46f150a085308145cd989194",
+      "bytes": 2855
+    },
+    {
+      "path": "reflection_plus3_v1/collaborativeagents/datasets/math_hard.py",
+      "sha256": "d223787515065283f5b9510fe7b179c869f184162e9013ce5fb2969b7aa4792a",
+      "bytes": 2848
+    },
+    {
+      "path": "reflection_plus3_v1/collaborativeagents/datasets/medqa.py",
+      "sha256": "8c302dfe5c6cff2f69cf9a352326ee4facb014a15b818762fdd14319b164dad8",
+      "bytes": 2830
+    },
+    {
+      "path": "reflection_plus3_v1/collaborativeagents/datasets/mmlu.py",
+      "sha256": "40ab8f2a2e4179f12328a0d18c2a65e9188e7cf4c2ce41f26f4f2ee1da2bc65d",
+      "bytes": 2861
+    },
+    {
+      "path": "reflection_plus3_v1/collaborativeagents/datasets/__init__.py",
+      "sha256": "9931e43b3d2d0cdc1ba31165a193d4da3fc5b7b4012a41d08f3814c55ba76c86",
+      "bytes": 848
+    },
+    {
+      "path": "reflection_plus3_v1/collaborativeagents/mechanisms.py",
+      "sha256": "ff57a657f3f8723695c5a0eacb124eb7cac93f43fd11dba9f55584d33ce6589c",
+      "bytes": 882
+    },
+    {
+      "path": "reflection_plus3_v1/collaborativeagents/prompts.py",
+      "sha256": "c8a5b9c194d62967b4b9843fe8f2a3f55c26d8a31f6b712a34d5249b46b8d3f4",
+      "bytes": 24045
+    },
+    {
+      "path": "reflection_plus3_v1/collaborativeagents/public_evidence.py",
+      "sha256": "88f3d12d0272ee9c397fb30a21a861c7be938d0554fe79d89ff84b12c1443b32",
+      "bytes": 8779
+    },
+    {
+      "path": "reflection_plus3_v1/collaborativeagents/structured.py",
+      "sha256": "0674f786f828728da63f0d421456869b9a32771b845b2429ff93855149f43a7e",
+      "bytes": 2605
+    },
+    {
+      "path": "reflection_plus3_v1/collaborativeagents/twostage.py",
+      "sha256": "483f8641a0d0c07497e132d7b4362eb354103a090a8f50718a077c7fb88cc7a2",
+      "bytes": 16422
+    },
+    {
+      "path": "reflection_plus3_v1/collaborativeagents/user_profiles/user_profiles.json",
+      "sha256": "e81462810d963864c66cb53a7bf0a41cdb56338d596065a316d36f85764109b0",
+      "bytes": 127556
+    },
+    {
+      "path": "reflection_plus3_v1/collaborativeagents/utils.py",
+      "sha256": "5deeeaa55950936757b2b6348f6881972c732cb112f4c357ffcf3f7728c8b056",
+      "bytes": 143
+    },
+    {
+      "path": "reflection_plus3_v1/collaborativeagents/__init__.py",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "path": "reflection_plus3_v1/compare_five_methods.py",
+      "sha256": "fcbb311f626fdd062921b1cd58e0af8fb1d30251df60ee9eedfab0416a7f025b",
+      "bytes": 6458
+    },
+    {
+      "path": "reflection_plus3_v1/compare_runs.py",
+      "sha256": "cadbc803f9d692fbdde6a35edd8e72dbbab525c6ef1694c91f7258c89bad6236",
+      "bytes": 7422
+    },
+    {
+      "path": "reflection_plus3_v1/DS执行指令-Reflection+3.md",
+      "sha256": "b8fb6ce7568dd5dbce71aa0b325f729e7817d98c603a626e84c5f259a3a504d6",
+      "bytes": 7942
+    },
+    {
+      "path": "reflection_plus3_v1/DS执行指令.md",
+      "sha256": "4cb9a9862d91d82c040e15c5faf0d92e0271b47b0d057af88cb17dff6e381435",
+      "bytes": 6291
+    },
+    {
+      "path": "reflection_plus3_v1/experiment_summary.py",
+      "sha256": "04b1402929d3a08c7b67d079592824900a89c770fddf5c6bf0bae35f00263850",
+      "bytes": 10916
+    },
+    {
+      "path": "reflection_plus3_v1/LICENSE",
+      "sha256": "11232d593746c1a3b1abeb598f66ae2fe1afbb5532865c716c3ae124ce78c309",
+      "bytes": 1110
+    },
+    {
+      "path": "reflection_plus3_v1/MATHHard并发版本说明.md",
+      "sha256": "55d627108c63b2efbf8a5e7964ed64e47d8c4c3c19a6d3d59686629de7119d0a",
+      "bytes": 7072
+    },
+    {
+      "path": "reflection_plus3_v1/offline_check.py",
+      "sha256": "67e40fe4776b7a72b632c3a49d317c5e30b18c610dc3db4658b7a9e5908f057e",
+      "bytes": 3103
+    },
+    {
+      "path": "reflection_plus3_v1/parallel_runtime.py",
+      "sha256": "97b3ea5576c8edf898ee4b29d7ce9c7186d6bec11e9501ad807c0d72722c0e54",
+      "bytes": 10655
+    },
+    {
+      "path": "reflection_plus3_v1/parallel_summary.py",
+      "sha256": "a577f685cc91a05f34b74d4d1133dc19bf0521b52d119f7ddb9780d6270a6d03",
+      "bytes": 3280
+    },
+    {
+      "path": "reflection_plus3_v1/PREEXPERIMENT.md",
+      "sha256": "8fc9c39c7ff8041a97984d86315117403fee41d8da2791cb7c109f989696814e",
+      "bytes": 3577
+    },
+    {
+      "path": "reflection_plus3_v1/preflight.py",
+      "sha256": "13dc9d5c9e8d28c00b439dee26e05749c9d5c345c88d87eb88b7dc7baf1454d5",
+      "bytes": 746
+    },
+    {
+      "path": "reflection_plus3_v1/README.md",
+      "sha256": "4e4dab67dbf80d56e85ae7514043126e561d030b31e8790c3820b5d205da058c",
+      "bytes": 5128
+    },
+    {
+      "path": "reflection_plus3_v1/Reflection+3版本说明.md",
+      "sha256": "13a7820ee11f26cf8cdd4c6e2927b8b6d4e22c0591fab7b22240cda3d0aec36c",
+      "bytes": 6254
+    },
+    {
+      "path": "reflection_plus3_v1/requirements-logiqa.lock.txt",
+      "sha256": "e1cbf9ba0fc5dccb5bdd5fd0ae6442e2c3bb92375cb36e22e85bd2a2cd81811f",
+      "bytes": 1419
+    },
+    {
+      "path": "reflection_plus3_v1/requirements.txt",
+      "sha256": "db39c48508d3b14623b6bdd0c62dfb381cb1e5411e61cc8a6bb6a69f5a994175",
+      "bytes": 74
+    },
+    {
+      "path": "reflection_plus3_v1/run.py",
+      "sha256": "cee2f21b11bb2967045ca42e05b5ffdb1de1a46d17f099bb7ae948b21f3dc01e",
+      "bytes": 12342
+    },
+    {
+      "path": "reflection_plus3_v1/run_logiqa_experiment.py",
+      "sha256": "dd2fb275c86affa0ec25b4570c9c2a44757321b7799f18d3e779f6a98aa7dbac",
+      "bytes": 18631
+    },
+    {
+      "path": "reflection_plus3_v1/run_logiqa_smoke.py",
+      "sha256": "9b76a6a60e967772aed3fc2bfdb08f8f152e65fc754bd059f21f71fe0246d2c4",
+      "bytes": 13018
+    },
+    {
+      "path": "reflection_plus3_v1/run_mathhard_parallel.py",
+      "sha256": "0fed03084da29b1ec1a79e6f30dd1529bbc7dcd444594f7fc794b8ed9ecbd955",
+      "bytes": 19116
+    },
+    {
+      "path": "reflection_plus3_v1/run_reflection_plus3_mathhard.py",
+      "sha256": "e4f6a715bbe9cfa8a63fa2f53788a92cc4fea4f3a9f49d428b10e2b9817066cf",
+      "bytes": 17531
+    },
+    {
+      "path": "reflection_plus3_v1/setup.py",
+      "sha256": "1a99d43c88660e9da747d7cedab7f0a239162bfa721775878685c0656ce07cc3",
+      "bytes": 359
+    },
+    {
+      "path": "reflection_plus3_v1/SMOKE_RESULT.md",
+      "sha256": "671d1d27576bf4fcaf743665ecfd9903d5a1fe7c099446be3286f9d8f6a70372",
+      "bytes": 2593
+    },
+    {
+      "path": "reflection_plus3_v1/SOURCE_MANIFEST.json",
+      "sha256": "55f3f4e0188bbde54205a6bedaefb83d7d9b808f6d08c4da914d69afbe0d9606",
+      "bytes": 6363
+    },
+    {
+      "path": "reflection_plus3_v1/tests/check_checkout.py",
+      "sha256": "9965d27b34a15a8f663a490f55685e3b85bf5cc88e13bec17e1152d9b20a8208",
+      "bytes": 2984
+    },
+    {
+      "path": "reflection_plus3_v1/tests/test_boundary.py",
+      "sha256": "5aecd1a23592bf5c6320b77c53a953e2cff0bbb0e8cfb5133ad7d5fa85078e97",
+      "bytes": 13164
+    },
+    {
+      "path": "reflection_plus3_v1/tests/test_contrast_memory.py",
+      "sha256": "6b812feb583ac053e8ada9015ada556b3d878cb183241a819a56328dc3b7b30a",
+      "bytes": 4487
+    },
+    {
+      "path": "reflection_plus3_v1/tests/test_public_evidence.py",
+      "sha256": "e9575aa21acc96e7909f413e31e47a3f8f76349cbd37f90aa52aeba76ba53cbe",
+      "bytes": 11745
+    },
+    {
+      "path": "reflection_plus3_v1/tests/test_solve_budget.py",
+      "sha256": "6c3d0b5892a512a0ff6d9d6fc783b7a813dc1b9b75ffe2a682be28cbc741cb94",
+      "bytes": 2357
+    },
+    {
+      "path": "reflection_plus3_v1/tests/test_twostage.py",
+      "sha256": "586d9a36b4623a5fb332190b29fd6740db69cabcda2d0839f661a5b63f5790ac",
+      "bytes": 13570
+    },
+    {
+      "path": "reflection_plus3_v1/tests/verify_experiment.py",
+      "sha256": "2ccca184d70a86ae5304a68ecf4f1e82b943b7842dc5c234f06e540ce7ebdd76",
+      "bytes": 14092
+    },
+    {
+      "path": "reflection_plus3_v1/tests/verify_mathhard_parallel.py",
+      "sha256": "ad5e61e2f81fcc9cae706c40f46d71e7c62bbc3065585e8a7264fe6e2a9e3848",
+      "bytes": 16670
+    },
+    {
+      "path": "reflection_plus3_v1/tests/verify_smoke.py",
+      "sha256": "b255909421a1fdc0c6c15f24cd8b709154bc10d34dcbc00e8ccfce69b02d84b0",
+      "bytes": 10410
+    },
+    {
+      "path": "reflection_plus3_v1/副本来源记录.json",
+      "sha256": "0e113f08826e023315ec6f98c2e33229160c7d84ea405af74aba5bdb038636a6",
+      "bytes": 12846
+    },
+    {
+      "path": "reflection_plus3_v1/副本说明.md",
+      "sha256": "8502bd66d0984698ffcfc951c484da3e189575b317e5c4b096c1ffba95d27f2a",
+      "bytes": 1536
+    },
+    {
+      "path": "reflection_plus3_v1/实验说明.md",
+      "sha256": "0474bae5465ae92bc0d66477fc323f8b700fc71a4347c64ce36c66c9b8610a8e",
+      "bytes": 4016
+    },
+    {
+      "path": "reflection_plus3_v1/机制对照.md",
+      "sha256": "9103a8854775b1523ac2e3ba8284a03c9a947941ff128cd9b16505a99ae060b1",
+      "bytes": 12969
+    },
+    {
+      "path": "reflection_plus3_v1/版本说明-v2.md",
+      "sha256": "c0133f4e8988ddd7968f68448781c5efa095ee3c0598f7cf3e03f5d53963850d",
+      "bytes": 7368
+    },
+    {
+      "path": "reflection_plus3_v1/版本说明-v4.md",
+      "sha256": "926906f4b556c4dae1bbef4e9bfcf7ccc16876a1b695dc027eb99c2103e2769e",
+      "bytes": 3027
+    },
+    {
+      "path": "reflection_plus3_v1/部署到D盘.ps1",
+      "sha256": "0c0f883e068b895f0de6652f4f96539ab4f16871fbb0ee3f0e628c0540ed19df",
+      "bytes": 1873
+    },
+    {
+      "path": "reflection_plus3_v1/预算恢复记录.md",
+      "sha256": "98d6ae86a47c1648dfe1ec6b31604f3b0d23c29c8e2ed55daeb0abf971f0f65c",
+      "bytes": 946
+    },
+    {
+      "path": "mathhard_parallel_v2_2048/.env.example",
+      "sha256": "b890cd16a7db1c9655fe1ce3fe955ffbfaa6953b8a35dbaceb42cf9569559c21",
+      "bytes": 223
+    },
+    {
+      "path": "mathhard_parallel_v2_2048/.gitignore",
+      "sha256": "10fb32c09bcb3e833b7eac7362efd20821a72633a1c5550f8a41c78f1d71c0bc",
+      "bytes": 70
+    },
+    {
+      "path": "mathhard_parallel_v2_2048/BUILD_MANIFEST.json",
+      "sha256": "9086c67e1c26aeccb548199bf4c62702247e2f75d3cb97f4f7ca2bba557121a3",
+      "bytes": 1793
+    },
+    {
+      "path": "mathhard_parallel_v2_2048/BUILD_MANIFEST_FROM_V1.json",
+      "sha256": "f05f3596e0b839be965f011ddbd35182f8396092960c78ade5064903d3c8c51d",
+      "bytes": 1201
+    },
+    {
+      "path": "mathhard_parallel_v2_2048/check_api.py",
+      "sha256": "d2b3ee08cf663b74d94b06759a44cc5a7ea7e57ea959175335e49c8810baffc0",
+      "bytes": 2557
+    },
+    {
+      "path": "mathhard_parallel_v2_2048/collaborativeagents/agents/collaborator_agent.py",
+      "sha256": "e52abf82b4867d14497dbf605e1dbe8253c878d214f003e60fcb8dfc9aadb704",
+      "bytes": 11997
+    },
+    {
+      "path": "mathhard_parallel_v2_2048/collaborativeagents/agents/user_agent.py",
+      "sha256": "885743f0da0ac4e421ebd98b261fd016c79c86e568b2b23ec12d856819a2d716",
+      "bytes": 2842
+    },
+    {
+      "path": "mathhard_parallel_v2_2048/collaborativeagents/agents/__init__.py",
+      "sha256": "5dcd4c43c5b51fed2d60049b2d43eafcf297aec1b8baaf424718ff011c631e58",
+      "bytes": 84
+    },
+    {
+      "path": "mathhard_parallel_v2_2048/collaborativeagents/boundary.py",
+      "sha256": "06189d18419faeacc03c70347bc8f7beae7dd24afcffbf7617fc3b5b2e3d0590",
+      "bytes": 19586
+    },
+    {
+      "path": "mathhard_parallel_v2_2048/collaborativeagents/contrast.py",
+      "sha256": "4204cbd8c2700343a1d0403d6d8ff5220a2c6bd8e5a3ed4cfb4ecd653db3d13c",
+      "bytes": 8074
+    },
+    {
+      "path": "mathhard_parallel_v2_2048/collaborativeagents/conversation_evaluator.py",
+      "sha256": "a8b128c8b2e70ff6bac9673de6d37400ad0d04d99bf8b59fb080ab5180b5c290",
+      "bytes": 4792
+    },
+    {
+      "path": "mathhard_parallel_v2_2048/collaborativeagents/conversation_generator.py",
+      "sha256": "1ecea09e02c5e3bcce87d7f1b77bb4df14f1798eadbf33c301001dc68fce2512",
+      "bytes": 10286
+    },
+    {
+      "path": "mathhard_parallel_v2_2048/collaborativeagents/correction_evidence.py",
+      "sha256": "e01df3fd7e5d1e0960a4631023c4e63005a5452485cef04669ee1804cc4e6c52",
+      "bytes": 3045
+    },
+    {
+      "path": "mathhard_parallel_v2_2048/collaborativeagents/datasets/cache/logiqa/testset_size20_seed42.json",
+      "sha256": "3bb70c545101c8e676ed121f154835fc2d8238d4e3b769ee4477a528fa68ab4e",
+      "bytes": 22708
+    },
+    {
+      "path": "mathhard_parallel_v2_2048/collaborativeagents/datasets/cache/logiqa/trainset_size20_seed42.json",
+      "sha256": "0316651352e9be56382ad130042aa57f78a04f0e8d10254fe103aa6a1d6d8d5d",
+      "bytes": 21938
+    },
+    {
+      "path": "mathhard_parallel_v2_2048/collaborativeagents/datasets/cache/math-500/testset_size20_seed42.json",
+      "sha256": "b03b53cc1ed5c6f537c3c6c91cc6eb9ad768e3fc2aaa12463d7c642a33bde4ff",
+      "bytes": 15765
+    },
+    {
+      "path": "mathhard_parallel_v2_2048/collaborativeagents/datasets/cache/math-500/trainset_size20_seed42.json",
+      "sha256": "d6e878efa4de316c2fa32da2201e564f34e38148f0d2f1acfa2a48c196fcd10d",
+      "bytes": 17459
+    },
+    {
+      "path": "mathhard_parallel_v2_2048/collaborativeagents/datasets/cache/math_hard/testset_size20_seed42.json",
+      "sha256": "d83873b57c1f889eefe4f12a6fdd0e79218dca5c3734913ce08d6cd20fb08b0f",
+      "bytes": 24373
+    },
+    {
+      "path": "mathhard_parallel_v2_2048/collaborativeagents/datasets/cache/math_hard/trainset_size20_seed42.json",
+      "sha256": "55cf2165f7927ce9a7f25c715ab2a64bcd0a635ef4d66c4e8a7d02b7fbd66a5b",
+      "bytes": 20280
+    },
+    {
+      "path": "mathhard_parallel_v2_2048/collaborativeagents/datasets/cache/medqa/testset_size20_seed42.json",
+      "sha256": "e36a4a2dec12ba41c13eccd18a94a7f5710c12cc7f82bb7e2e0fbc9ca3f7c92a",
+      "bytes": 20954
+    },
+    {
+      "path": "mathhard_parallel_v2_2048/collaborativeagents/datasets/cache/medqa/trainset_size20_seed42.json",
+      "sha256": "ce59e7a29630f8311a9e121cf723506005396ae7dab43aadb2c0db39d12376d7",
+      "bytes": 18002
+    },
+    {
+      "path": "mathhard_parallel_v2_2048/collaborativeagents/datasets/cache/mmlu/testset_size20_seed42.json",
+      "sha256": "cd4e28a6e4a3dbad25777b719c47d7778bb73f88b469e0728e8a7d8ff60238dc",
+      "bytes": 11987
+    },
+    {
+      "path": "mathhard_parallel_v2_2048/collaborativeagents/datasets/cache/mmlu/trainset_size20_seed42.json",
+      "sha256": "be05e46f67ac6264db845fe70d8daa5ff0c5b0aea3e645992d45ced52abbbddb",
+      "bytes": 13785
+    },
+    {
+      "path": "mathhard_parallel_v2_2048/collaborativeagents/datasets/logiqa.py",
+      "sha256": "094a0f76f3a1eec50f5895706ad729df6e00e16e7fc554de55a56b37e112df22",
+      "bytes": 2611
+    },
+    {
+      "path": "mathhard_parallel_v2_2048/collaborativeagents/datasets/math_500.py",
+      "sha256": "8fdef63575571396be120a64cb6db395a4e6ccad46f150a085308145cd989194",
+      "bytes": 2855
+    },
+    {
+      "path": "mathhard_parallel_v2_2048/collaborativeagents/datasets/math_hard.py",
+      "sha256": "d223787515065283f5b9510fe7b179c869f184162e9013ce5fb2969b7aa4792a",
+      "bytes": 2848
+    },
+    {
+      "path": "mathhard_parallel_v2_2048/collaborativeagents/datasets/medqa.py",
+      "sha256": "8c302dfe5c6cff2f69cf9a352326ee4facb014a15b818762fdd14319b164dad8",
+      "bytes": 2830
+    },
+    {
+      "path": "mathhard_parallel_v2_2048/collaborativeagents/datasets/mmlu.py",
+      "sha256": "40ab8f2a2e4179f12328a0d18c2a65e9188e7cf4c2ce41f26f4f2ee1da2bc65d",
+      "bytes": 2861
+    },
+    {
+      "path": "mathhard_parallel_v2_2048/collaborativeagents/datasets/__init__.py",
+      "sha256": "9931e43b3d2d0cdc1ba31165a193d4da3fc5b7b4012a41d08f3814c55ba76c86",
+      "bytes": 848
+    },
+    {
+      "path": "mathhard_parallel_v2_2048/collaborativeagents/mechanisms.py",
+      "sha256": "ff57a657f3f8723695c5a0eacb124eb7cac93f43fd11dba9f55584d33ce6589c",
+      "bytes": 882
+    },
+    {
+      "path": "mathhard_parallel_v2_2048/collaborativeagents/prompts.py",
+      "sha256": "c8a5b9c194d62967b4b9843fe8f2a3f55c26d8a31f6b712a34d5249b46b8d3f4",
+      "bytes": 24045
+    },
+    {
+      "path": "mathhard_parallel_v2_2048/collaborativeagents/public_evidence.py",
+      "sha256": "88f3d12d0272ee9c397fb30a21a861c7be938d0554fe79d89ff84b12c1443b32",
+      "bytes": 8779
+    },
+    {
+      "path": "mathhard_parallel_v2_2048/collaborativeagents/structured.py",
+      "sha256": "0674f786f828728da63f0d421456869b9a32771b845b2429ff93855149f43a7e",
+      "bytes": 2605
+    },
+    {
+      "path": "mathhard_parallel_v2_2048/collaborativeagents/twostage.py",
+      "sha256": "483f8641a0d0c07497e132d7b4362eb354103a090a8f50718a077c7fb88cc7a2",
+      "bytes": 16422
+    },
+    {
+      "path": "mathhard_parallel_v2_2048/collaborativeagents/user_profiles/user_profiles.json",
+      "sha256": "e81462810d963864c66cb53a7bf0a41cdb56338d596065a316d36f85764109b0",
+      "bytes": 127556
+    },
+    {
+      "path": "mathhard_parallel_v2_2048/collaborativeagents/utils.py",
+      "sha256": "5deeeaa55950936757b2b6348f6881972c732cb112f4c357ffcf3f7728c8b056",
+      "bytes": 143
+    },
+    {
+      "path": "mathhard_parallel_v2_2048/collaborativeagents/__init__.py",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "path": "mathhard_parallel_v2_2048/compare_runs.py",
+      "sha256": "cadbc803f9d692fbdde6a35edd8e72dbbab525c6ef1694c91f7258c89bad6236",
+      "bytes": 7422
+    },
+    {
+      "path": "mathhard_parallel_v2_2048/DS执行指令.md",
+      "sha256": "4cb9a9862d91d82c040e15c5faf0d92e0271b47b0d057af88cb17dff6e381435",
+      "bytes": 6291
+    },
+    {
+      "path": "mathhard_parallel_v2_2048/experiment_summary.py",
+      "sha256": "04b1402929d3a08c7b67d079592824900a89c770fddf5c6bf0bae35f00263850",
+      "bytes": 10916
+    },
+    {
+      "path": "mathhard_parallel_v2_2048/LICENSE",
+      "sha256": "11232d593746c1a3b1abeb598f66ae2fe1afbb5532865c716c3ae124ce78c309",
+      "bytes": 1110
+    },
+    {
+      "path": "mathhard_parallel_v2_2048/MATHHard并发版本说明.md",
+      "sha256": "55d627108c63b2efbf8a5e7964ed64e47d8c4c3c19a6d3d59686629de7119d0a",
+      "bytes": 7072
+    },
+    {
+      "path": "mathhard_parallel_v2_2048/offline_check.py",
+      "sha256": "67e40fe4776b7a72b632c3a49d317c5e30b18c610dc3db4658b7a9e5908f057e",
+      "bytes": 3103
+    },
+    {
+      "path": "mathhard_parallel_v2_2048/parallel_runtime.py",
+      "sha256": "97b3ea5576c8edf898ee4b29d7ce9c7186d6bec11e9501ad807c0d72722c0e54",
+      "bytes": 10655
+    },
+    {
+      "path": "mathhard_parallel_v2_2048/parallel_summary.py",
+      "sha256": "a577f685cc91a05f34b74d4d1133dc19bf0521b52d119f7ddb9780d6270a6d03",
+      "bytes": 3280
+    },
+    {
+      "path": "mathhard_parallel_v2_2048/PREEXPERIMENT.md",
+      "sha256": "8fc9c39c7ff8041a97984d86315117403fee41d8da2791cb7c109f989696814e",
+      "bytes": 3577
+    },
+    {
+      "path": "mathhard_parallel_v2_2048/preflight.py",
+      "sha256": "13dc9d5c9e8d28c00b439dee26e05749c9d5c345c88d87eb88b7dc7baf1454d5",
+      "bytes": 746
+    },
+    {
+      "path": "mathhard_parallel_v2_2048/README.md",
+      "sha256": "4e4dab67dbf80d56e85ae7514043126e561d030b31e8790c3820b5d205da058c",
+      "bytes": 5128
+    },
+    {
+      "path": "mathhard_parallel_v2_2048/requirements-logiqa.lock.txt",
+      "sha256": "e1cbf9ba0fc5dccb5bdd5fd0ae6442e2c3bb92375cb36e22e85bd2a2cd81811f",
+      "bytes": 1419
+    },
+    {
+      "path": "mathhard_parallel_v2_2048/requirements.txt",
+      "sha256": "db39c48508d3b14623b6bdd0c62dfb381cb1e5411e61cc8a6bb6a69f5a994175",
+      "bytes": 74
+    },
+    {
+      "path": "mathhard_parallel_v2_2048/run.py",
+      "sha256": "cee2f21b11bb2967045ca42e05b5ffdb1de1a46d17f099bb7ae948b21f3dc01e",
+      "bytes": 12342
+    },
+    {
+      "path": "mathhard_parallel_v2_2048/run_logiqa_experiment.py",
+      "sha256": "dd2fb275c86affa0ec25b4570c9c2a44757321b7799f18d3e779f6a98aa7dbac",
+      "bytes": 18631
+    },
+    {
+      "path": "mathhard_parallel_v2_2048/run_logiqa_smoke.py",
+      "sha256": "9b76a6a60e967772aed3fc2bfdb08f8f152e65fc754bd059f21f71fe0246d2c4",
+      "bytes": 13018
+    },
+    {
+      "path": "mathhard_parallel_v2_2048/run_mathhard_parallel.py",
+      "sha256": "c947f2354cf830a911fdfa948d52808c3831b22c5cbab69d69e4c9fe0ba4bf1f",
+      "bytes": 17967
+    },
+    {
+      "path": "mathhard_parallel_v2_2048/setup.py",
+      "sha256": "1a99d43c88660e9da747d7cedab7f0a239162bfa721775878685c0656ce07cc3",
+      "bytes": 359
+    },
+    {
+      "path": "mathhard_parallel_v2_2048/SMOKE_RESULT.md",
+      "sha256": "671d1d27576bf4fcaf743665ecfd9903d5a1fe7c099446be3286f9d8f6a70372",
+      "bytes": 2593
+    },
+    {
+      "path": "mathhard_parallel_v2_2048/SOURCE_MANIFEST.json",
+      "sha256": "55f3f4e0188bbde54205a6bedaefb83d7d9b808f6d08c4da914d69afbe0d9606",
+      "bytes": 6363
+    },
+    {
+      "path": "mathhard_parallel_v2_2048/tests/check_checkout.py",
+      "sha256": "9965d27b34a15a8f663a490f55685e3b85bf5cc88e13bec17e1152d9b20a8208",
+      "bytes": 2984
+    },
+    {
+      "path": "mathhard_parallel_v2_2048/tests/test_boundary.py",
+      "sha256": "5aecd1a23592bf5c6320b77c53a953e2cff0bbb0e8cfb5133ad7d5fa85078e97",
+      "bytes": 13164
+    },
+    {
+      "path": "mathhard_parallel_v2_2048/tests/test_contrast_memory.py",
+      "sha256": "6b812feb583ac053e8ada9015ada556b3d878cb183241a819a56328dc3b7b30a",
+      "bytes": 4487
+    },
+    {
+      "path": "mathhard_parallel_v2_2048/tests/test_public_evidence.py",
+      "sha256": "e9575aa21acc96e7909f413e31e47a3f8f76349cbd37f90aa52aeba76ba53cbe",
+      "bytes": 11745
+    },
+    {
+      "path": "mathhard_parallel_v2_2048/tests/test_solve_budget.py",
+      "sha256": "6c3d0b5892a512a0ff6d9d6fc783b7a813dc1b9b75ffe2a682be28cbc741cb94",
+      "bytes": 2357
+    },
+    {
+      "path": "mathhard_parallel_v2_2048/tests/test_twostage.py",
+      "sha256": "586d9a36b4623a5fb332190b29fd6740db69cabcda2d0839f661a5b63f5790ac",
+      "bytes": 13570
+    },
+    {
+      "path": "mathhard_parallel_v2_2048/tests/verify_experiment.py",
+      "sha256": "2ccca184d70a86ae5304a68ecf4f1e82b943b7842dc5c234f06e540ce7ebdd76",
+      "bytes": 14092
+    },
+    {
+      "path": "mathhard_parallel_v2_2048/tests/verify_mathhard_parallel.py",
+      "sha256": "c4cca1469c52b0af0145a20e4879d40a8319279b5ad871a5d0f320147553757e",
+      "bytes": 8336
+    },
+    {
+      "path": "mathhard_parallel_v2_2048/tests/verify_smoke.py",
+      "sha256": "b255909421a1fdc0c6c15f24cd8b709154bc10d34dcbc00e8ccfce69b02d84b0",
+      "bytes": 10410
+    },
+    {
+      "path": "mathhard_parallel_v2_2048/tmp_ref_u1s5.txt",
+      "sha256": "01622929e11700dccd1218c8d6a674d70cc246c53731f6c502d7df726c7c8454",
+      "bytes": 1679
+    },
+    {
+      "path": "mathhard_parallel_v2_2048/实验说明.md",
+      "sha256": "0474bae5465ae92bc0d66477fc323f8b700fc71a4347c64ce36c66c9b8610a8e",
+      "bytes": 4016
+    },
+    {
+      "path": "mathhard_parallel_v2_2048/机制对照.md",
+      "sha256": "9103a8854775b1523ac2e3ba8284a03c9a947941ff128cd9b16505a99ae060b1",
+      "bytes": 12969
+    },
+    {
+      "path": "mathhard_parallel_v2_2048/版本说明-v2.md",
+      "sha256": "c0133f4e8988ddd7968f68448781c5efa095ee3c0598f7cf3e03f5d53963850d",
+      "bytes": 7368
+    },
+    {
+      "path": "mathhard_parallel_v2_2048/版本说明-v4.md",
+      "sha256": "926906f4b556c4dae1bbef4e9bfcf7ccc16876a1b695dc027eb99c2103e2769e",
+      "bytes": 3027
+    },
+    {
+      "path": "mathhard_parallel_v2_2048/部署到D盘.ps1",
+      "sha256": "0c0f883e068b895f0de6652f4f96539ab4f16871fbb0ee3f0e628c0540ed19df",
+      "bytes": 1873
+    },
+    {
+      "path": "mathhard_parallel_v2_2048/预算恢复记录.md",
+      "sha256": "98d6ae86a47c1648dfe1ec6b31604f3b0d23c29c8e2ed55daeb0abf971f0f65c",
+      "bytes": 946
+    },
+    {
+      "path": "mathhard_no_memory_8192_v1/.env.example",
+      "sha256": "b890cd16a7db1c9655fe1ce3fe955ffbfaa6953b8a35dbaceb42cf9569559c21",
+      "bytes": 223
+    },
+    {
+      "path": "mathhard_no_memory_8192_v1/.gitignore",
+      "sha256": "10fb32c09bcb3e833b7eac7362efd20821a72633a1c5550f8a41c78f1d71c0bc",
+      "bytes": 70
+    },
+    {
+      "path": "mathhard_no_memory_8192_v1/8192变更记录.json",
+      "sha256": "e2510ea511c6178e45c2a9da5c6bbed9c55a3c18673bb42a53c658747b07fa12",
+      "bytes": 22921
+    },
+    {
+      "path": "mathhard_no_memory_8192_v1/8192版本说明.md",
+      "sha256": "25bdb9e589dd906532c016d56b2c7184b10b0a032d61407c43110dbc4e7a2add",
+      "bytes": 1376
+    },
+    {
+      "path": "mathhard_no_memory_8192_v1/BUILD_MANIFEST.json",
+      "sha256": "9086c67e1c26aeccb548199bf4c62702247e2f75d3cb97f4f7ca2bba557121a3",
+      "bytes": 1793
+    },
+    {
+      "path": "mathhard_no_memory_8192_v1/BUILD_MANIFEST_FROM_V1.json",
+      "sha256": "f05f3596e0b839be965f011ddbd35182f8396092960c78ade5064903d3c8c51d",
+      "bytes": 1201
+    },
+    {
+      "path": "mathhard_no_memory_8192_v1/check_api.py",
+      "sha256": "d2b3ee08cf663b74d94b06759a44cc5a7ea7e57ea959175335e49c8810baffc0",
+      "bytes": 2557
+    },
+    {
+      "path": "mathhard_no_memory_8192_v1/collaborativeagents/agents/collaborator_agent.py",
+      "sha256": "c50751a355f82c642398a241c56c61ca6bfb4dd388b42f9f66b6d08cc5365803",
+      "bytes": 11997
+    },
+    {
+      "path": "mathhard_no_memory_8192_v1/collaborativeagents/agents/user_agent.py",
+      "sha256": "885743f0da0ac4e421ebd98b261fd016c79c86e568b2b23ec12d856819a2d716",
+      "bytes": 2842
+    },
+    {
+      "path": "mathhard_no_memory_8192_v1/collaborativeagents/agents/__init__.py",
+      "sha256": "5dcd4c43c5b51fed2d60049b2d43eafcf297aec1b8baaf424718ff011c631e58",
+      "bytes": 84
+    },
+    {
+      "path": "mathhard_no_memory_8192_v1/collaborativeagents/boundary.py",
+      "sha256": "06189d18419faeacc03c70347bc8f7beae7dd24afcffbf7617fc3b5b2e3d0590",
+      "bytes": 19586
+    },
+    {
+      "path": "mathhard_no_memory_8192_v1/collaborativeagents/contrast.py",
+      "sha256": "4204cbd8c2700343a1d0403d6d8ff5220a2c6bd8e5a3ed4cfb4ecd653db3d13c",
+      "bytes": 8074
+    },
+    {
+      "path": "mathhard_no_memory_8192_v1/collaborativeagents/conversation_evaluator.py",
+      "sha256": "a8b128c8b2e70ff6bac9673de6d37400ad0d04d99bf8b59fb080ab5180b5c290",
+      "bytes": 4792
+    },
+    {
+      "path": "mathhard_no_memory_8192_v1/collaborativeagents/conversation_generator.py",
+      "sha256": "1ecea09e02c5e3bcce87d7f1b77bb4df14f1798eadbf33c301001dc68fce2512",
+      "bytes": 10286
+    },
+    {
+      "path": "mathhard_no_memory_8192_v1/collaborativeagents/correction_evidence.py",
+      "sha256": "e01df3fd7e5d1e0960a4631023c4e63005a5452485cef04669ee1804cc4e6c52",
+      "bytes": 3045
+    },
+    {
+      "path": "mathhard_no_memory_8192_v1/collaborativeagents/datasets/cache/logiqa/testset_size20_seed42.json",
+      "sha256": "3bb70c545101c8e676ed121f154835fc2d8238d4e3b769ee4477a528fa68ab4e",
+      "bytes": 22708
+    },
+    {
+      "path": "mathhard_no_memory_8192_v1/collaborativeagents/datasets/cache/logiqa/trainset_size20_seed42.json",
+      "sha256": "0316651352e9be56382ad130042aa57f78a04f0e8d10254fe103aa6a1d6d8d5d",
+      "bytes": 21938
+    },
+    {
+      "path": "mathhard_no_memory_8192_v1/collaborativeagents/datasets/cache/math-500/testset_size20_seed42.json",
+      "sha256": "b03b53cc1ed5c6f537c3c6c91cc6eb9ad768e3fc2aaa12463d7c642a33bde4ff",
+      "bytes": 15765
+    },
+    {
+      "path": "mathhard_no_memory_8192_v1/collaborativeagents/datasets/cache/math-500/trainset_size20_seed42.json",
+      "sha256": "d6e878efa4de316c2fa32da2201e564f34e38148f0d2f1acfa2a48c196fcd10d",
+      "bytes": 17459
+    },
+    {
+      "path": "mathhard_no_memory_8192_v1/collaborativeagents/datasets/cache/math_hard/testset_size20_seed42.json",
+      "sha256": "d83873b57c1f889eefe4f12a6fdd0e79218dca5c3734913ce08d6cd20fb08b0f",
+      "bytes": 24373
+    },
+    {
+      "path": "mathhard_no_memory_8192_v1/collaborativeagents/datasets/cache/math_hard/trainset_size20_seed42.json",
+      "sha256": "55cf2165f7927ce9a7f25c715ab2a64bcd0a635ef4d66c4e8a7d02b7fbd66a5b",
+      "bytes": 20280
+    },
+    {
+      "path": "mathhard_no_memory_8192_v1/collaborativeagents/datasets/cache/medqa/testset_size20_seed42.json",
+      "sha256": "e36a4a2dec12ba41c13eccd18a94a7f5710c12cc7f82bb7e2e0fbc9ca3f7c92a",
+      "bytes": 20954
+    },
+    {
+      "path": "mathhard_no_memory_8192_v1/collaborativeagents/datasets/cache/medqa/trainset_size20_seed42.json",
+      "sha256": "ce59e7a29630f8311a9e121cf723506005396ae7dab43aadb2c0db39d12376d7",
+      "bytes": 18002
+    },
+    {
+      "path": "mathhard_no_memory_8192_v1/collaborativeagents/datasets/cache/mmlu/testset_size20_seed42.json",
+      "sha256": "cd4e28a6e4a3dbad25777b719c47d7778bb73f88b469e0728e8a7d8ff60238dc",
+      "bytes": 11987
+    },
+    {
+      "path": "mathhard_no_memory_8192_v1/collaborativeagents/datasets/cache/mmlu/trainset_size20_seed42.json",
+      "sha256": "be05e46f67ac6264db845fe70d8daa5ff0c5b0aea3e645992d45ced52abbbddb",
+      "bytes": 13785
+    },
+    {
+      "path": "mathhard_no_memory_8192_v1/collaborativeagents/datasets/logiqa.py",
+      "sha256": "094a0f76f3a1eec50f5895706ad729df6e00e16e7fc554de55a56b37e112df22",
+      "bytes": 2611
+    },
+    {
+      "path": "mathhard_no_memory_8192_v1/collaborativeagents/datasets/math_500.py",
+      "sha256": "8fdef63575571396be120a64cb6db395a4e6ccad46f150a085308145cd989194",
+      "bytes": 2855
+    },
+    {
+      "path": "mathhard_no_memory_8192_v1/collaborativeagents/datasets/math_hard.py",
+      "sha256": "d223787515065283f5b9510fe7b179c869f184162e9013ce5fb2969b7aa4792a",
+      "bytes": 2848
+    },
+    {
+      "path": "mathhard_no_memory_8192_v1/collaborativeagents/datasets/medqa.py",
+      "sha256": "8c302dfe5c6cff2f69cf9a352326ee4facb014a15b818762fdd14319b164dad8",
+      "bytes": 2830
+    },
+    {
+      "path": "mathhard_no_memory_8192_v1/collaborativeagents/datasets/mmlu.py",
+      "sha256": "40ab8f2a2e4179f12328a0d18c2a65e9188e7cf4c2ce41f26f4f2ee1da2bc65d",
+      "bytes": 2861
+    },
+    {
+      "path": "mathhard_no_memory_8192_v1/collaborativeagents/datasets/__init__.py",
+      "sha256": "9931e43b3d2d0cdc1ba31165a193d4da3fc5b7b4012a41d08f3814c55ba76c86",
+      "bytes": 848
+    },
+    {
+      "path": "mathhard_no_memory_8192_v1/collaborativeagents/mechanisms.py",
+      "sha256": "ff57a657f3f8723695c5a0eacb124eb7cac93f43fd11dba9f55584d33ce6589c",
+      "bytes": 882
+    },
+    {
+      "path": "mathhard_no_memory_8192_v1/collaborativeagents/prompts.py",
+      "sha256": "c8a5b9c194d62967b4b9843fe8f2a3f55c26d8a31f6b712a34d5249b46b8d3f4",
+      "bytes": 24045
+    },
+    {
+      "path": "mathhard_no_memory_8192_v1/collaborativeagents/public_evidence.py",
+      "sha256": "88f3d12d0272ee9c397fb30a21a861c7be938d0554fe79d89ff84b12c1443b32",
+      "bytes": 8779
+    },
+    {
+      "path": "mathhard_no_memory_8192_v1/collaborativeagents/structured.py",
+      "sha256": "0674f786f828728da63f0d421456869b9a32771b845b2429ff93855149f43a7e",
+      "bytes": 2605
+    },
+    {
+      "path": "mathhard_no_memory_8192_v1/collaborativeagents/twostage.py",
+      "sha256": "483f8641a0d0c07497e132d7b4362eb354103a090a8f50718a077c7fb88cc7a2",
+      "bytes": 16422
+    },
+    {
+      "path": "mathhard_no_memory_8192_v1/collaborativeagents/user_profiles/user_profiles.json",
+      "sha256": "e81462810d963864c66cb53a7bf0a41cdb56338d596065a316d36f85764109b0",
+      "bytes": 127556
+    },
+    {
+      "path": "mathhard_no_memory_8192_v1/collaborativeagents/utils.py",
+      "sha256": "5deeeaa55950936757b2b6348f6881972c732cb112f4c357ffcf3f7728c8b056",
+      "bytes": 143
+    },
+    {
+      "path": "mathhard_no_memory_8192_v1/collaborativeagents/__init__.py",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "path": "mathhard_no_memory_8192_v1/compare_8192_methods.py",
+      "sha256": "8a57676dc077969982e63f2164570e347a03eb6ec14eb9b930600024519c4915",
+      "bytes": 4239
+    },
+    {
+      "path": "mathhard_no_memory_8192_v1/compare_mathhard_three_groups.py",
+      "sha256": "49936f5ffb0367556017a4895a9c15515e13609edc2493a727620635b5e11ae4",
+      "bytes": 3930
+    },
+    {
+      "path": "mathhard_no_memory_8192_v1/compare_runs.py",
+      "sha256": "cadbc803f9d692fbdde6a35edd8e72dbbab525c6ef1694c91f7258c89bad6236",
+      "bytes": 7422
+    },
+    {
+      "path": "mathhard_no_memory_8192_v1/DS执行指令-8192.md",
+      "sha256": "57bedd3fad60dbc5174ed5d0d99c8d09525dd0709d3bb7780e0f5e8e14c8e912",
+      "bytes": 4036
+    },
+    {
+      "path": "mathhard_no_memory_8192_v1/DS执行指令.md",
+      "sha256": "4cb9a9862d91d82c040e15c5faf0d92e0271b47b0d057af88cb17dff6e381435",
+      "bytes": 6291
+    },
+    {
+      "path": "mathhard_no_memory_8192_v1/experiment_summary.py",
+      "sha256": "04b1402929d3a08c7b67d079592824900a89c770fddf5c6bf0bae35f00263850",
+      "bytes": 10916
+    },
+    {
+      "path": "mathhard_no_memory_8192_v1/LICENSE",
+      "sha256": "11232d593746c1a3b1abeb598f66ae2fe1afbb5532865c716c3ae124ce78c309",
+      "bytes": 1110
+    },
+    {
+      "path": "mathhard_no_memory_8192_v1/MATHHard并发版本说明.md",
+      "sha256": "55d627108c63b2efbf8a5e7964ed64e47d8c4c3c19a6d3d59686629de7119d0a",
+      "bytes": 7072
+    },
+    {
+      "path": "mathhard_no_memory_8192_v1/offline_check.py",
+      "sha256": "67e40fe4776b7a72b632c3a49d317c5e30b18c610dc3db4658b7a9e5908f057e",
+      "bytes": 3103
+    },
+    {
+      "path": "mathhard_no_memory_8192_v1/parallel_runtime.py",
+      "sha256": "97b3ea5576c8edf898ee4b29d7ce9c7186d6bec11e9501ad807c0d72722c0e54",
+      "bytes": 10655
+    },
+    {
+      "path": "mathhard_no_memory_8192_v1/parallel_summary.py",
+      "sha256": "a577f685cc91a05f34b74d4d1133dc19bf0521b52d119f7ddb9780d6270a6d03",
+      "bytes": 3280
+    },
+    {
+      "path": "mathhard_no_memory_8192_v1/PREEXPERIMENT.md",
+      "sha256": "8fc9c39c7ff8041a97984d86315117403fee41d8da2791cb7c109f989696814e",
+      "bytes": 3577
+    },
+    {
+      "path": "mathhard_no_memory_8192_v1/preflight.py",
+      "sha256": "13dc9d5c9e8d28c00b439dee26e05749c9d5c345c88d87eb88b7dc7baf1454d5",
+      "bytes": 746
+    },
+    {
+      "path": "mathhard_no_memory_8192_v1/README.md",
+      "sha256": "4e4dab67dbf80d56e85ae7514043126e561d030b31e8790c3820b5d205da058c",
+      "bytes": 5128
+    },
+    {
+      "path": "mathhard_no_memory_8192_v1/requirements-logiqa.lock.txt",
+      "sha256": "e1cbf9ba0fc5dccb5bdd5fd0ae6442e2c3bb92375cb36e22e85bd2a2cd81811f",
+      "bytes": 1419
+    },
+    {
+      "path": "mathhard_no_memory_8192_v1/requirements.txt",
+      "sha256": "db39c48508d3b14623b6bdd0c62dfb381cb1e5411e61cc8a6bb6a69f5a994175",
+      "bytes": 74
+    },
+    {
+      "path": "mathhard_no_memory_8192_v1/run.py",
+      "sha256": "cee2f21b11bb2967045ca42e05b5ffdb1de1a46d17f099bb7ae948b21f3dc01e",
+      "bytes": 12342
+    },
+    {
+      "path": "mathhard_no_memory_8192_v1/run_logiqa_experiment.py",
+      "sha256": "dd2fb275c86affa0ec25b4570c9c2a44757321b7799f18d3e779f6a98aa7dbac",
+      "bytes": 18631
+    },
+    {
+      "path": "mathhard_no_memory_8192_v1/run_logiqa_smoke.py",
+      "sha256": "9b76a6a60e967772aed3fc2bfdb08f8f152e65fc754bd059f21f71fe0246d2c4",
+      "bytes": 13018
+    },
+    {
+      "path": "mathhard_no_memory_8192_v1/run_mathhard_no_memory.py",
+      "sha256": "20469dbebf0f0ee58da62d8f0f3c26c158ad41642904915f3ddb1209ad9f04ea",
+      "bytes": 23330
+    },
+    {
+      "path": "mathhard_no_memory_8192_v1/run_mathhard_parallel.py",
+      "sha256": "c947f2354cf830a911fdfa948d52808c3831b22c5cbab69d69e4c9fe0ba4bf1f",
+      "bytes": 17967
+    },
+    {
+      "path": "mathhard_no_memory_8192_v1/setup.py",
+      "sha256": "1a99d43c88660e9da747d7cedab7f0a239162bfa721775878685c0656ce07cc3",
+      "bytes": 359
+    },
+    {
+      "path": "mathhard_no_memory_8192_v1/SMOKE_RESULT.md",
+      "sha256": "671d1d27576bf4fcaf743665ecfd9903d5a1fe7c099446be3286f9d8f6a70372",
+      "bytes": 2593
+    },
+    {
+      "path": "mathhard_no_memory_8192_v1/SOURCE_MANIFEST.json",
+      "sha256": "ae19a2d1607380d33cdf8c596450c7abd51749d9489a81737064d680518b5550",
+      "bytes": 6733
+    },
+    {
+      "path": "mathhard_no_memory_8192_v1/tests/check_checkout.py",
+      "sha256": "9965d27b34a15a8f663a490f55685e3b85bf5cc88e13bec17e1152d9b20a8208",
+      "bytes": 2984
+    },
+    {
+      "path": "mathhard_no_memory_8192_v1/tests/test_boundary.py",
+      "sha256": "5aecd1a23592bf5c6320b77c53a953e2cff0bbb0e8cfb5133ad7d5fa85078e97",
+      "bytes": 13164
+    },
+    {
+      "path": "mathhard_no_memory_8192_v1/tests/test_contrast_memory.py",
+      "sha256": "6b812feb583ac053e8ada9015ada556b3d878cb183241a819a56328dc3b7b30a",
+      "bytes": 4487
+    },
+    {
+      "path": "mathhard_no_memory_8192_v1/tests/test_public_evidence.py",
+      "sha256": "e9575aa21acc96e7909f413e31e47a3f8f76349cbd37f90aa52aeba76ba53cbe",
+      "bytes": 11745
+    },
+    {
+      "path": "mathhard_no_memory_8192_v1/tests/test_reference_output_budget_8192.py",
+      "sha256": "8f5912c46fd8b36a5f0074d43f236ea5753f539c1e08fd29149fd58bc164a8e0",
+      "bytes": 1866
+    },
+    {
+      "path": "mathhard_no_memory_8192_v1/tests/test_solve_budget.py",
+      "sha256": "6c3d0b5892a512a0ff6d9d6fc783b7a813dc1b9b75ffe2a682be28cbc741cb94",
+      "bytes": 2357
+    },
+    {
+      "path": "mathhard_no_memory_8192_v1/tests/test_twostage.py",
+      "sha256": "586d9a36b4623a5fb332190b29fd6740db69cabcda2d0839f661a5b63f5790ac",
+      "bytes": 13570
+    },
+    {
+      "path": "mathhard_no_memory_8192_v1/tests/verify_experiment.py",
+      "sha256": "2ccca184d70a86ae5304a68ecf4f1e82b943b7842dc5c234f06e540ce7ebdd76",
+      "bytes": 14092
+    },
+    {
+      "path": "mathhard_no_memory_8192_v1/tests/verify_mathhard_parallel.py",
+      "sha256": "c4cca1469c52b0af0145a20e4879d40a8319279b5ad871a5d0f320147553757e",
+      "bytes": 8336
+    },
+    {
+      "path": "mathhard_no_memory_8192_v1/tests/verify_smoke.py",
+      "sha256": "b255909421a1fdc0c6c15f24cd8b709154bc10d34dcbc00e8ccfce69b02d84b0",
+      "bytes": 10410
+    },
+    {
+      "path": "mathhard_no_memory_8192_v1/实验说明.md",
+      "sha256": "0474bae5465ae92bc0d66477fc323f8b700fc71a4347c64ce36c66c9b8610a8e",
+      "bytes": 4016
+    },
+    {
+      "path": "mathhard_no_memory_8192_v1/机制对照.md",
+      "sha256": "9103a8854775b1523ac2e3ba8284a03c9a947941ff128cd9b16505a99ae060b1",
+      "bytes": 12969
+    },
+    {
+      "path": "mathhard_no_memory_8192_v1/版本说明-v2.md",
+      "sha256": "c0133f4e8988ddd7968f68448781c5efa095ee3c0598f7cf3e03f5d53963850d",
+      "bytes": 7368
+    },
+    {
+      "path": "mathhard_no_memory_8192_v1/版本说明-v4.md",
+      "sha256": "926906f4b556c4dae1bbef4e9bfcf7ccc16876a1b695dc027eb99c2103e2769e",
+      "bytes": 3027
+    },
+    {
+      "path": "mathhard_no_memory_8192_v1/部署到D盘.ps1",
+      "sha256": "0c0f883e068b895f0de6652f4f96539ab4f16871fbb0ee3f0e628c0540ed19df",
+      "bytes": 1873
+    },
+    {
+      "path": "mathhard_no_memory_8192_v1/预算恢复记录.md",
+      "sha256": "98d6ae86a47c1648dfe1ec6b31604f3b0d23c29c8e2ed55daeb0abf971f0f65c",
+      "bytes": 946
+    },
+    {
+      "path": "reflection_baseline_8192_v1/.env.example",
+      "sha256": "b890cd16a7db1c9655fe1ce3fe955ffbfaa6953b8a35dbaceb42cf9569559c21",
+      "bytes": 223
+    },
+    {
+      "path": "reflection_baseline_8192_v1/.gitignore",
+      "sha256": "10fb32c09bcb3e833b7eac7362efd20821a72633a1c5550f8a41c78f1d71c0bc",
+      "bytes": 70
+    },
+    {
+      "path": "reflection_baseline_8192_v1/8192变更记录.json",
+      "sha256": "39234d06100d4b495c6c75a2f1b2ed2c828eae68aa031a0ed4fde793b94da8a4",
+      "bytes": 22934
+    },
+    {
+      "path": "reflection_baseline_8192_v1/8192版本说明.md",
+      "sha256": "42efc3a35d7fbac2fb63f407b249aa50287e06e5860c58a8399b1336207711d9",
+      "bytes": 1428
+    },
+    {
+      "path": "reflection_baseline_8192_v1/BUILD_MANIFEST.json",
+      "sha256": "9086c67e1c26aeccb548199bf4c62702247e2f75d3cb97f4f7ca2bba557121a3",
+      "bytes": 1793
+    },
+    {
+      "path": "reflection_baseline_8192_v1/BUILD_MANIFEST_FROM_V1.json",
+      "sha256": "f05f3596e0b839be965f011ddbd35182f8396092960c78ade5064903d3c8c51d",
+      "bytes": 1201
+    },
+    {
+      "path": "reflection_baseline_8192_v1/check_api.py",
+      "sha256": "d2b3ee08cf663b74d94b06759a44cc5a7ea7e57ea959175335e49c8810baffc0",
+      "bytes": 2557
+    },
+    {
+      "path": "reflection_baseline_8192_v1/collaborativeagents/agents/collaborator_agent.py",
+      "sha256": "c50751a355f82c642398a241c56c61ca6bfb4dd388b42f9f66b6d08cc5365803",
+      "bytes": 11997
+    },
+    {
+      "path": "reflection_baseline_8192_v1/collaborativeagents/agents/user_agent.py",
+      "sha256": "885743f0da0ac4e421ebd98b261fd016c79c86e568b2b23ec12d856819a2d716",
+      "bytes": 2842
+    },
+    {
+      "path": "reflection_baseline_8192_v1/collaborativeagents/agents/__init__.py",
+      "sha256": "5dcd4c43c5b51fed2d60049b2d43eafcf297aec1b8baaf424718ff011c631e58",
+      "bytes": 84
+    },
+    {
+      "path": "reflection_baseline_8192_v1/collaborativeagents/boundary.py",
+      "sha256": "06189d18419faeacc03c70347bc8f7beae7dd24afcffbf7617fc3b5b2e3d0590",
+      "bytes": 19586
+    },
+    {
+      "path": "reflection_baseline_8192_v1/collaborativeagents/contrast.py",
+      "sha256": "4204cbd8c2700343a1d0403d6d8ff5220a2c6bd8e5a3ed4cfb4ecd653db3d13c",
+      "bytes": 8074
+    },
+    {
+      "path": "reflection_baseline_8192_v1/collaborativeagents/conversation_evaluator.py",
+      "sha256": "a8b128c8b2e70ff6bac9673de6d37400ad0d04d99bf8b59fb080ab5180b5c290",
+      "bytes": 4792
+    },
+    {
+      "path": "reflection_baseline_8192_v1/collaborativeagents/conversation_generator.py",
+      "sha256": "1ecea09e02c5e3bcce87d7f1b77bb4df14f1798eadbf33c301001dc68fce2512",
+      "bytes": 10286
+    },
+    {
+      "path": "reflection_baseline_8192_v1/collaborativeagents/correction_evidence.py",
+      "sha256": "e01df3fd7e5d1e0960a4631023c4e63005a5452485cef04669ee1804cc4e6c52",
+      "bytes": 3045
+    },
+    {
+      "path": "reflection_baseline_8192_v1/collaborativeagents/datasets/cache/logiqa/testset_size20_seed42.json",
+      "sha256": "3bb70c545101c8e676ed121f154835fc2d8238d4e3b769ee4477a528fa68ab4e",
+      "bytes": 22708
+    },
+    {
+      "path": "reflection_baseline_8192_v1/collaborativeagents/datasets/cache/logiqa/trainset_size20_seed42.json",
+      "sha256": "0316651352e9be56382ad130042aa57f78a04f0e8d10254fe103aa6a1d6d8d5d",
+      "bytes": 21938
+    },
+    {
+      "path": "reflection_baseline_8192_v1/collaborativeagents/datasets/cache/math-500/testset_size20_seed42.json",
+      "sha256": "b03b53cc1ed5c6f537c3c6c91cc6eb9ad768e3fc2aaa12463d7c642a33bde4ff",
+      "bytes": 15765
+    },
+    {
+      "path": "reflection_baseline_8192_v1/collaborativeagents/datasets/cache/math-500/trainset_size20_seed42.json",
+      "sha256": "d6e878efa4de316c2fa32da2201e564f34e38148f0d2f1acfa2a48c196fcd10d",
+      "bytes": 17459
+    },
+    {
+      "path": "reflection_baseline_8192_v1/collaborativeagents/datasets/cache/math_hard/testset_size20_seed42.json",
+      "sha256": "d83873b57c1f889eefe4f12a6fdd0e79218dca5c3734913ce08d6cd20fb08b0f",
+      "bytes": 24373
+    },
+    {
+      "path": "reflection_baseline_8192_v1/collaborativeagents/datasets/cache/math_hard/trainset_size20_seed42.json",
+      "sha256": "55cf2165f7927ce9a7f25c715ab2a64bcd0a635ef4d66c4e8a7d02b7fbd66a5b",
+      "bytes": 20280
+    },
+    {
+      "path": "reflection_baseline_8192_v1/collaborativeagents/datasets/cache/medqa/testset_size20_seed42.json",
+      "sha256": "e36a4a2dec12ba41c13eccd18a94a7f5710c12cc7f82bb7e2e0fbc9ca3f7c92a",
+      "bytes": 20954
+    },
+    {
+      "path": "reflection_baseline_8192_v1/collaborativeagents/datasets/cache/medqa/trainset_size20_seed42.json",
+      "sha256": "ce59e7a29630f8311a9e121cf723506005396ae7dab43aadb2c0db39d12376d7",
+      "bytes": 18002
+    },
+    {
+      "path": "reflection_baseline_8192_v1/collaborativeagents/datasets/cache/mmlu/testset_size20_seed42.json",
+      "sha256": "cd4e28a6e4a3dbad25777b719c47d7778bb73f88b469e0728e8a7d8ff60238dc",
+      "bytes": 11987
+    },
+    {
+      "path": "reflection_baseline_8192_v1/collaborativeagents/datasets/cache/mmlu/trainset_size20_seed42.json",
+      "sha256": "be05e46f67ac6264db845fe70d8daa5ff0c5b0aea3e645992d45ced52abbbddb",
+      "bytes": 13785
+    },
+    {
+      "path": "reflection_baseline_8192_v1/collaborativeagents/datasets/logiqa.py",
+      "sha256": "094a0f76f3a1eec50f5895706ad729df6e00e16e7fc554de55a56b37e112df22",
+      "bytes": 2611
+    },
+    {
+      "path": "reflection_baseline_8192_v1/collaborativeagents/datasets/math_500.py",
+      "sha256": "8fdef63575571396be120a64cb6db395a4e6ccad46f150a085308145cd989194",
+      "bytes": 2855
+    },
+    {
+      "path": "reflection_baseline_8192_v1/collaborativeagents/datasets/math_hard.py",
+      "sha256": "d223787515065283f5b9510fe7b179c869f184162e9013ce5fb2969b7aa4792a",
+      "bytes": 2848
+    },
+    {
+      "path": "reflection_baseline_8192_v1/collaborativeagents/datasets/medqa.py",
+      "sha256": "8c302dfe5c6cff2f69cf9a352326ee4facb014a15b818762fdd14319b164dad8",
+      "bytes": 2830
+    },
+    {
+      "path": "reflection_baseline_8192_v1/collaborativeagents/datasets/mmlu.py",
+      "sha256": "40ab8f2a2e4179f12328a0d18c2a65e9188e7cf4c2ce41f26f4f2ee1da2bc65d",
+      "bytes": 2861
+    },
+    {
+      "path": "reflection_baseline_8192_v1/collaborativeagents/datasets/__init__.py",
+      "sha256": "9931e43b3d2d0cdc1ba31165a193d4da3fc5b7b4012a41d08f3814c55ba76c86",
+      "bytes": 848
+    },
+    {
+      "path": "reflection_baseline_8192_v1/collaborativeagents/mechanisms.py",
+      "sha256": "ff57a657f3f8723695c5a0eacb124eb7cac93f43fd11dba9f55584d33ce6589c",
+      "bytes": 882
+    },
+    {
+      "path": "reflection_baseline_8192_v1/collaborativeagents/prompts.py",
+      "sha256": "c8a5b9c194d62967b4b9843fe8f2a3f55c26d8a31f6b712a34d5249b46b8d3f4",
+      "bytes": 24045
+    },
+    {
+      "path": "reflection_baseline_8192_v1/collaborativeagents/public_evidence.py",
+      "sha256": "88f3d12d0272ee9c397fb30a21a861c7be938d0554fe79d89ff84b12c1443b32",
+      "bytes": 8779
+    },
+    {
+      "path": "reflection_baseline_8192_v1/collaborativeagents/structured.py",
+      "sha256": "0674f786f828728da63f0d421456869b9a32771b845b2429ff93855149f43a7e",
+      "bytes": 2605
+    },
+    {
+      "path": "reflection_baseline_8192_v1/collaborativeagents/twostage.py",
+      "sha256": "483f8641a0d0c07497e132d7b4362eb354103a090a8f50718a077c7fb88cc7a2",
+      "bytes": 16422
+    },
+    {
+      "path": "reflection_baseline_8192_v1/collaborativeagents/user_profiles/user_profiles.json",
+      "sha256": "e81462810d963864c66cb53a7bf0a41cdb56338d596065a316d36f85764109b0",
+      "bytes": 127556
+    },
+    {
+      "path": "reflection_baseline_8192_v1/collaborativeagents/utils.py",
+      "sha256": "5deeeaa55950936757b2b6348f6881972c732cb112f4c357ffcf3f7728c8b056",
+      "bytes": 143
+    },
+    {
+      "path": "reflection_baseline_8192_v1/collaborativeagents/__init__.py",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "path": "reflection_baseline_8192_v1/compare_8192_methods.py",
+      "sha256": "8a57676dc077969982e63f2164570e347a03eb6ec14eb9b930600024519c4915",
+      "bytes": 4239
+    },
+    {
+      "path": "reflection_baseline_8192_v1/compare_runs.py",
+      "sha256": "cadbc803f9d692fbdde6a35edd8e72dbbab525c6ef1694c91f7258c89bad6236",
+      "bytes": 7422
+    },
+    {
+      "path": "reflection_baseline_8192_v1/DS执行指令-8192.md",
+      "sha256": "9d199cf3bd4586da49f1711133e2e288d35dda0adda4166bcf1d989b30e63ea6",
+      "bytes": 4024
+    },
+    {
+      "path": "reflection_baseline_8192_v1/DS执行指令.md",
+      "sha256": "4cb9a9862d91d82c040e15c5faf0d92e0271b47b0d057af88cb17dff6e381435",
+      "bytes": 6291
+    },
+    {
+      "path": "reflection_baseline_8192_v1/experiment_summary.py",
+      "sha256": "04b1402929d3a08c7b67d079592824900a89c770fddf5c6bf0bae35f00263850",
+      "bytes": 10916
+    },
+    {
+      "path": "reflection_baseline_8192_v1/LICENSE",
+      "sha256": "11232d593746c1a3b1abeb598f66ae2fe1afbb5532865c716c3ae124ce78c309",
+      "bytes": 1110
+    },
+    {
+      "path": "reflection_baseline_8192_v1/MATHHard并发版本说明.md",
+      "sha256": "55d627108c63b2efbf8a5e7964ed64e47d8c4c3c19a6d3d59686629de7119d0a",
+      "bytes": 7072
+    },
+    {
+      "path": "reflection_baseline_8192_v1/offline_check.py",
+      "sha256": "67e40fe4776b7a72b632c3a49d317c5e30b18c610dc3db4658b7a9e5908f057e",
+      "bytes": 3103
+    },
+    {
+      "path": "reflection_baseline_8192_v1/parallel_runtime.py",
+      "sha256": "97b3ea5576c8edf898ee4b29d7ce9c7186d6bec11e9501ad807c0d72722c0e54",
+      "bytes": 10655
+    },
+    {
+      "path": "reflection_baseline_8192_v1/parallel_summary.py",
+      "sha256": "a577f685cc91a05f34b74d4d1133dc19bf0521b52d119f7ddb9780d6270a6d03",
+      "bytes": 3280
+    },
+    {
+      "path": "reflection_baseline_8192_v1/PREEXPERIMENT.md",
+      "sha256": "8fc9c39c7ff8041a97984d86315117403fee41d8da2791cb7c109f989696814e",
+      "bytes": 3577
+    },
+    {
+      "path": "reflection_baseline_8192_v1/preflight.py",
+      "sha256": "13dc9d5c9e8d28c00b439dee26e05749c9d5c345c88d87eb88b7dc7baf1454d5",
+      "bytes": 746
+    },
+    {
+      "path": "reflection_baseline_8192_v1/README.md",
+      "sha256": "4e4dab67dbf80d56e85ae7514043126e561d030b31e8790c3820b5d205da058c",
+      "bytes": 5128
+    },
+    {
+      "path": "reflection_baseline_8192_v1/requirements-logiqa.lock.txt",
+      "sha256": "e1cbf9ba0fc5dccb5bdd5fd0ae6442e2c3bb92375cb36e22e85bd2a2cd81811f",
+      "bytes": 1419
+    },
+    {
+      "path": "reflection_baseline_8192_v1/requirements.txt",
+      "sha256": "db39c48508d3b14623b6bdd0c62dfb381cb1e5411e61cc8a6bb6a69f5a994175",
+      "bytes": 74
+    },
+    {
+      "path": "reflection_baseline_8192_v1/run.py",
+      "sha256": "cee2f21b11bb2967045ca42e05b5ffdb1de1a46d17f099bb7ae948b21f3dc01e",
+      "bytes": 12342
+    },
+    {
+      "path": "reflection_baseline_8192_v1/run_logiqa_experiment.py",
+      "sha256": "dd2fb275c86affa0ec25b4570c9c2a44757321b7799f18d3e779f6a98aa7dbac",
+      "bytes": 18631
+    },
+    {
+      "path": "reflection_baseline_8192_v1/run_logiqa_smoke.py",
+      "sha256": "9b76a6a60e967772aed3fc2bfdb08f8f152e65fc754bd059f21f71fe0246d2c4",
+      "bytes": 13018
+    },
+    {
+      "path": "reflection_baseline_8192_v1/run_mathhard_parallel.py",
+      "sha256": "0f5ece70074be6f5670b72b03e83da36fa0375f82515445ed62eabbff9aa0229",
+      "bytes": 20490
+    },
+    {
+      "path": "reflection_baseline_8192_v1/setup.py",
+      "sha256": "1a99d43c88660e9da747d7cedab7f0a239162bfa721775878685c0656ce07cc3",
+      "bytes": 359
+    },
+    {
+      "path": "reflection_baseline_8192_v1/SMOKE_RESULT.md",
+      "sha256": "671d1d27576bf4fcaf743665ecfd9903d5a1fe7c099446be3286f9d8f6a70372",
+      "bytes": 2593
+    },
+    {
+      "path": "reflection_baseline_8192_v1/SOURCE_MANIFEST.json",
+      "sha256": "df923106a10bd38dbc0d6cde335108847eb3d023f0323fc92812951ebfcf3d05",
+      "bytes": 6735
+    },
+    {
+      "path": "reflection_baseline_8192_v1/tests/check_checkout.py",
+      "sha256": "9965d27b34a15a8f663a490f55685e3b85bf5cc88e13bec17e1152d9b20a8208",
+      "bytes": 2984
+    },
+    {
+      "path": "reflection_baseline_8192_v1/tests/test_boundary.py",
+      "sha256": "5aecd1a23592bf5c6320b77c53a953e2cff0bbb0e8cfb5133ad7d5fa85078e97",
+      "bytes": 13164
+    },
+    {
+      "path": "reflection_baseline_8192_v1/tests/test_contrast_memory.py",
+      "sha256": "6b812feb583ac053e8ada9015ada556b3d878cb183241a819a56328dc3b7b30a",
+      "bytes": 4487
+    },
+    {
+      "path": "reflection_baseline_8192_v1/tests/test_public_evidence.py",
+      "sha256": "e9575aa21acc96e7909f413e31e47a3f8f76349cbd37f90aa52aeba76ba53cbe",
+      "bytes": 11745
+    },
+    {
+      "path": "reflection_baseline_8192_v1/tests/test_reference_output_budget_8192.py",
+      "sha256": "8f5912c46fd8b36a5f0074d43f236ea5753f539c1e08fd29149fd58bc164a8e0",
+      "bytes": 1866
+    },
+    {
+      "path": "reflection_baseline_8192_v1/tests/test_solve_budget.py",
+      "sha256": "6c3d0b5892a512a0ff6d9d6fc783b7a813dc1b9b75ffe2a682be28cbc741cb94",
+      "bytes": 2357
+    },
+    {
+      "path": "reflection_baseline_8192_v1/tests/test_twostage.py",
+      "sha256": "586d9a36b4623a5fb332190b29fd6740db69cabcda2d0839f661a5b63f5790ac",
+      "bytes": 13570
+    },
+    {
+      "path": "reflection_baseline_8192_v1/tests/verify_experiment.py",
+      "sha256": "2ccca184d70a86ae5304a68ecf4f1e82b943b7842dc5c234f06e540ce7ebdd76",
+      "bytes": 14092
+    },
+    {
+      "path": "reflection_baseline_8192_v1/tests/verify_mathhard_parallel.py",
+      "sha256": "c4cca1469c52b0af0145a20e4879d40a8319279b5ad871a5d0f320147553757e",
+      "bytes": 8336
+    },
+    {
+      "path": "reflection_baseline_8192_v1/tests/verify_smoke.py",
+      "sha256": "b255909421a1fdc0c6c15f24cd8b709154bc10d34dcbc00e8ccfce69b02d84b0",
+      "bytes": 10410
+    },
+    {
+      "path": "reflection_baseline_8192_v1/副本来源记录.json",
+      "sha256": "0e113f08826e023315ec6f98c2e33229160c7d84ea405af74aba5bdb038636a6",
+      "bytes": 12846
+    },
+    {
+      "path": "reflection_baseline_8192_v1/副本说明.md",
+      "sha256": "252df0a970cc709547e522f695cd242e0f7da67fb50a0dd39f015a5965114596",
+      "bytes": 1089
+    },
+    {
+      "path": "reflection_baseline_8192_v1/实验说明.md",
+      "sha256": "0474bae5465ae92bc0d66477fc323f8b700fc71a4347c64ce36c66c9b8610a8e",
+      "bytes": 4016
+    },
+    {
+      "path": "reflection_baseline_8192_v1/机制对照.md",
+      "sha256": "9103a8854775b1523ac2e3ba8284a03c9a947941ff128cd9b16505a99ae060b1",
+      "bytes": 12969
+    },
+    {
+      "path": "reflection_baseline_8192_v1/版本说明-v2.md",
+      "sha256": "c0133f4e8988ddd7968f68448781c5efa095ee3c0598f7cf3e03f5d53963850d",
+      "bytes": 7368
+    },
+    {
+      "path": "reflection_baseline_8192_v1/版本说明-v4.md",
+      "sha256": "926906f4b556c4dae1bbef4e9bfcf7ccc16876a1b695dc027eb99c2103e2769e",
+      "bytes": 3027
+    },
+    {
+      "path": "reflection_baseline_8192_v1/部署到D盘.ps1",
+      "sha256": "0c0f883e068b895f0de6652f4f96539ab4f16871fbb0ee3f0e628c0540ed19df",
+      "bytes": 1873
+    },
+    {
+      "path": "reflection_baseline_8192_v1/预算恢复记录.md",
+      "sha256": "98d6ae86a47c1648dfe1ec6b31604f3b0d23c29c8e2ed55daeb0abf971f0f65c",
+      "bytes": 946
+    },
+    {
+      "path": "reflection_plus1_8192_v1/.env.example",
+      "sha256": "b890cd16a7db1c9655fe1ce3fe955ffbfaa6953b8a35dbaceb42cf9569559c21",
+      "bytes": 223
+    },
+    {
+      "path": "reflection_plus1_8192_v1/.gitignore",
+      "sha256": "10fb32c09bcb3e833b7eac7362efd20821a72633a1c5550f8a41c78f1d71c0bc",
+      "bytes": 70
+    },
+    {
+      "path": "reflection_plus1_8192_v1/8192变更记录.json",
+      "sha256": "3095c245b3c40affacc5cf5f90d81e491e6341dfa455f16bf9bbf65435caa953",
+      "bytes": 23984
+    },
+    {
+      "path": "reflection_plus1_8192_v1/8192版本说明.md",
+      "sha256": "be116eaa6ec87722882cdc229c12542e53dd065bbce8600a57904565f686d0a9",
+      "bytes": 1028
+    },
+    {
+      "path": "reflection_plus1_8192_v1/BUILD_MANIFEST.json",
+      "sha256": "9086c67e1c26aeccb548199bf4c62702247e2f75d3cb97f4f7ca2bba557121a3",
+      "bytes": 1793
+    },
+    {
+      "path": "reflection_plus1_8192_v1/BUILD_MANIFEST_FROM_V1.json",
+      "sha256": "f05f3596e0b839be965f011ddbd35182f8396092960c78ade5064903d3c8c51d",
+      "bytes": 1201
+    },
+    {
+      "path": "reflection_plus1_8192_v1/check_api.py",
+      "sha256": "d2b3ee08cf663b74d94b06759a44cc5a7ea7e57ea959175335e49c8810baffc0",
+      "bytes": 2557
+    },
+    {
+      "path": "reflection_plus1_8192_v1/collaborativeagents/agents/collaborator_agent.py",
+      "sha256": "f38438e298ca084bd14dd85aaeda0506ee49387f8047c297212c03fd79cef610",
+      "bytes": 12211
+    },
+    {
+      "path": "reflection_plus1_8192_v1/collaborativeagents/agents/user_agent.py",
+      "sha256": "885743f0da0ac4e421ebd98b261fd016c79c86e568b2b23ec12d856819a2d716",
+      "bytes": 2842
+    },
+    {
+      "path": "reflection_plus1_8192_v1/collaborativeagents/agents/__init__.py",
+      "sha256": "5dcd4c43c5b51fed2d60049b2d43eafcf297aec1b8baaf424718ff011c631e58",
+      "bytes": 84
+    },
+    {
+      "path": "reflection_plus1_8192_v1/collaborativeagents/boundary.py",
+      "sha256": "06189d18419faeacc03c70347bc8f7beae7dd24afcffbf7617fc3b5b2e3d0590",
+      "bytes": 19586
+    },
+    {
+      "path": "reflection_plus1_8192_v1/collaborativeagents/contrast.py",
+      "sha256": "4640fc0aa86f2d40f13b43fddf8956d16992bca6fdad0736b482ebc6f59a74e3",
+      "bytes": 10170
+    },
+    {
+      "path": "reflection_plus1_8192_v1/collaborativeagents/conversation_evaluator.py",
+      "sha256": "a8b128c8b2e70ff6bac9673de6d37400ad0d04d99bf8b59fb080ab5180b5c290",
+      "bytes": 4792
+    },
+    {
+      "path": "reflection_plus1_8192_v1/collaborativeagents/conversation_generator.py",
+      "sha256": "1ecea09e02c5e3bcce87d7f1b77bb4df14f1798eadbf33c301001dc68fce2512",
+      "bytes": 10286
+    },
+    {
+      "path": "reflection_plus1_8192_v1/collaborativeagents/correction_evidence.py",
+      "sha256": "e01df3fd7e5d1e0960a4631023c4e63005a5452485cef04669ee1804cc4e6c52",
+      "bytes": 3045
+    },
+    {
+      "path": "reflection_plus1_8192_v1/collaborativeagents/datasets/cache/logiqa/testset_size20_seed42.json",
+      "sha256": "3bb70c545101c8e676ed121f154835fc2d8238d4e3b769ee4477a528fa68ab4e",
+      "bytes": 22708
+    },
+    {
+      "path": "reflection_plus1_8192_v1/collaborativeagents/datasets/cache/logiqa/trainset_size20_seed42.json",
+      "sha256": "0316651352e9be56382ad130042aa57f78a04f0e8d10254fe103aa6a1d6d8d5d",
+      "bytes": 21938
+    },
+    {
+      "path": "reflection_plus1_8192_v1/collaborativeagents/datasets/cache/math-500/testset_size20_seed42.json",
+      "sha256": "b03b53cc1ed5c6f537c3c6c91cc6eb9ad768e3fc2aaa12463d7c642a33bde4ff",
+      "bytes": 15765
+    },
+    {
+      "path": "reflection_plus1_8192_v1/collaborativeagents/datasets/cache/math-500/trainset_size20_seed42.json",
+      "sha256": "d6e878efa4de316c2fa32da2201e564f34e38148f0d2f1acfa2a48c196fcd10d",
+      "bytes": 17459
+    },
+    {
+      "path": "reflection_plus1_8192_v1/collaborativeagents/datasets/cache/math_hard/testset_size20_seed42.json",
+      "sha256": "d83873b57c1f889eefe4f12a6fdd0e79218dca5c3734913ce08d6cd20fb08b0f",
+      "bytes": 24373
+    },
+    {
+      "path": "reflection_plus1_8192_v1/collaborativeagents/datasets/cache/math_hard/trainset_size20_seed42.json",
+      "sha256": "55cf2165f7927ce9a7f25c715ab2a64bcd0a635ef4d66c4e8a7d02b7fbd66a5b",
+      "bytes": 20280
+    },
+    {
+      "path": "reflection_plus1_8192_v1/collaborativeagents/datasets/cache/medqa/testset_size20_seed42.json",
+      "sha256": "e36a4a2dec12ba41c13eccd18a94a7f5710c12cc7f82bb7e2e0fbc9ca3f7c92a",
+      "bytes": 20954
+    },
+    {
+      "path": "reflection_plus1_8192_v1/collaborativeagents/datasets/cache/medqa/trainset_size20_seed42.json",
+      "sha256": "ce59e7a29630f8311a9e121cf723506005396ae7dab43aadb2c0db39d12376d7",
+      "bytes": 18002
+    },
+    {
+      "path": "reflection_plus1_8192_v1/collaborativeagents/datasets/cache/mmlu/testset_size20_seed42.json",
+      "sha256": "cd4e28a6e4a3dbad25777b719c47d7778bb73f88b469e0728e8a7d8ff60238dc",
+      "bytes": 11987
+    },
+    {
+      "path": "reflection_plus1_8192_v1/collaborativeagents/datasets/cache/mmlu/trainset_size20_seed42.json",
+      "sha256": "be05e46f67ac6264db845fe70d8daa5ff0c5b0aea3e645992d45ced52abbbddb",
+      "bytes": 13785
+    },
+    {
+      "path": "reflection_plus1_8192_v1/collaborativeagents/datasets/logiqa.py",
+      "sha256": "094a0f76f3a1eec50f5895706ad729df6e00e16e7fc554de55a56b37e112df22",
+      "bytes": 2611
+    },
+    {
+      "path": "reflection_plus1_8192_v1/collaborativeagents/datasets/math_500.py",
+      "sha256": "8fdef63575571396be120a64cb6db395a4e6ccad46f150a085308145cd989194",
+      "bytes": 2855
+    },
+    {
+      "path": "reflection_plus1_8192_v1/collaborativeagents/datasets/math_hard.py",
+      "sha256": "d223787515065283f5b9510fe7b179c869f184162e9013ce5fb2969b7aa4792a",
+      "bytes": 2848
+    },
+    {
+      "path": "reflection_plus1_8192_v1/collaborativeagents/datasets/medqa.py",
+      "sha256": "8c302dfe5c6cff2f69cf9a352326ee4facb014a15b818762fdd14319b164dad8",
+      "bytes": 2830
+    },
+    {
+      "path": "reflection_plus1_8192_v1/collaborativeagents/datasets/mmlu.py",
+      "sha256": "40ab8f2a2e4179f12328a0d18c2a65e9188e7cf4c2ce41f26f4f2ee1da2bc65d",
+      "bytes": 2861
+    },
+    {
+      "path": "reflection_plus1_8192_v1/collaborativeagents/datasets/__init__.py",
+      "sha256": "9931e43b3d2d0cdc1ba31165a193d4da3fc5b7b4012a41d08f3814c55ba76c86",
+      "bytes": 848
+    },
+    {
+      "path": "reflection_plus1_8192_v1/collaborativeagents/mechanisms.py",
+      "sha256": "ff57a657f3f8723695c5a0eacb124eb7cac93f43fd11dba9f55584d33ce6589c",
+      "bytes": 882
+    },
+    {
+      "path": "reflection_plus1_8192_v1/collaborativeagents/prompts.py",
+      "sha256": "c8a5b9c194d62967b4b9843fe8f2a3f55c26d8a31f6b712a34d5249b46b8d3f4",
+      "bytes": 24045
+    },
+    {
+      "path": "reflection_plus1_8192_v1/collaborativeagents/public_evidence.py",
+      "sha256": "88f3d12d0272ee9c397fb30a21a861c7be938d0554fe79d89ff84b12c1443b32",
+      "bytes": 8779
+    },
+    {
+      "path": "reflection_plus1_8192_v1/collaborativeagents/structured.py",
+      "sha256": "0674f786f828728da63f0d421456869b9a32771b845b2429ff93855149f43a7e",
+      "bytes": 2605
+    },
+    {
+      "path": "reflection_plus1_8192_v1/collaborativeagents/twostage.py",
+      "sha256": "483f8641a0d0c07497e132d7b4362eb354103a090a8f50718a077c7fb88cc7a2",
+      "bytes": 16422
+    },
+    {
+      "path": "reflection_plus1_8192_v1/collaborativeagents/user_profiles/user_profiles.json",
+      "sha256": "e81462810d963864c66cb53a7bf0a41cdb56338d596065a316d36f85764109b0",
+      "bytes": 127556
+    },
+    {
+      "path": "reflection_plus1_8192_v1/collaborativeagents/utils.py",
+      "sha256": "5deeeaa55950936757b2b6348f6881972c732cb112f4c357ffcf3f7728c8b056",
+      "bytes": 143
+    },
+    {
+      "path": "reflection_plus1_8192_v1/collaborativeagents/__init__.py",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "path": "reflection_plus1_8192_v1/compare_runs.py",
+      "sha256": "cadbc803f9d692fbdde6a35edd8e72dbbab525c6ef1694c91f7258c89bad6236",
+      "bytes": 7422
+    },
+    {
+      "path": "reflection_plus1_8192_v1/DS执行指令-8192.md",
+      "sha256": "adb1e75f0ee91b9dadd728c183eb04ae410ce65f245ca5609529ffc8e011894e",
+      "bytes": 4809
+    },
+    {
+      "path": "reflection_plus1_8192_v1/DS执行指令-Reflection+1.md",
+      "sha256": "d84358ebad18f7465a6c4dc87c9efcebde9accc96e019ee92760337376ebb11b",
+      "bytes": 5932
+    },
+    {
+      "path": "reflection_plus1_8192_v1/DS执行指令.md",
+      "sha256": "4cb9a9862d91d82c040e15c5faf0d92e0271b47b0d057af88cb17dff6e381435",
+      "bytes": 6291
+    },
+    {
+      "path": "reflection_plus1_8192_v1/experiment_summary.py",
+      "sha256": "24880aeaa3b40035d348d879999eaac3e2c7a261f13af830138e5dd150f44b08",
+      "bytes": 11871
+    },
+    {
+      "path": "reflection_plus1_8192_v1/LICENSE",
+      "sha256": "11232d593746c1a3b1abeb598f66ae2fe1afbb5532865c716c3ae124ce78c309",
+      "bytes": 1110
+    },
+    {
+      "path": "reflection_plus1_8192_v1/MATHHard并发版本说明.md",
+      "sha256": "55d627108c63b2efbf8a5e7964ed64e47d8c4c3c19a6d3d59686629de7119d0a",
+      "bytes": 7072
+    },
+    {
+      "path": "reflection_plus1_8192_v1/offline_check.py",
+      "sha256": "67e40fe4776b7a72b632c3a49d317c5e30b18c610dc3db4658b7a9e5908f057e",
+      "bytes": 3103
+    },
+    {
+      "path": "reflection_plus1_8192_v1/parallel_runtime.py",
+      "sha256": "97b3ea5576c8edf898ee4b29d7ce9c7186d6bec11e9501ad807c0d72722c0e54",
+      "bytes": 10655
+    },
+    {
+      "path": "reflection_plus1_8192_v1/parallel_summary.py",
+      "sha256": "a577f685cc91a05f34b74d4d1133dc19bf0521b52d119f7ddb9780d6270a6d03",
+      "bytes": 3280
+    },
+    {
+      "path": "reflection_plus1_8192_v1/PREEXPERIMENT.md",
+      "sha256": "8fc9c39c7ff8041a97984d86315117403fee41d8da2791cb7c109f989696814e",
+      "bytes": 3577
+    },
+    {
+      "path": "reflection_plus1_8192_v1/preflight.py",
+      "sha256": "13dc9d5c9e8d28c00b439dee26e05749c9d5c345c88d87eb88b7dc7baf1454d5",
+      "bytes": 746
+    },
+    {
+      "path": "reflection_plus1_8192_v1/README.md",
+      "sha256": "4e4dab67dbf80d56e85ae7514043126e561d030b31e8790c3820b5d205da058c",
+      "bytes": 5128
+    },
+    {
+      "path": "reflection_plus1_8192_v1/Reflection+1版本说明.md",
+      "sha256": "44733b1e8b8cc738698ddb64d46d804f2e1d98483d2c62f993da490c928a7cb6",
+      "bytes": 5617
+    },
+    {
+      "path": "reflection_plus1_8192_v1/report_output_budget.py",
+      "sha256": "e9db508b18fdb758b9a3103c2f8436ce1f833c473c1ab143d47f22005e343e7e",
+      "bytes": 4057
+    },
+    {
+      "path": "reflection_plus1_8192_v1/requirements-logiqa.lock.txt",
+      "sha256": "e1cbf9ba0fc5dccb5bdd5fd0ae6442e2c3bb92375cb36e22e85bd2a2cd81811f",
+      "bytes": 1419
+    },
+    {
+      "path": "reflection_plus1_8192_v1/requirements.txt",
+      "sha256": "db39c48508d3b14623b6bdd0c62dfb381cb1e5411e61cc8a6bb6a69f5a994175",
+      "bytes": 74
+    },
+    {
+      "path": "reflection_plus1_8192_v1/run.py",
+      "sha256": "cee2f21b11bb2967045ca42e05b5ffdb1de1a46d17f099bb7ae948b21f3dc01e",
+      "bytes": 12342
+    },
+    {
+      "path": "reflection_plus1_8192_v1/run_logiqa_experiment.py",
+      "sha256": "dd2fb275c86affa0ec25b4570c9c2a44757321b7799f18d3e779f6a98aa7dbac",
+      "bytes": 18631
+    },
+    {
+      "path": "reflection_plus1_8192_v1/run_logiqa_smoke.py",
+      "sha256": "9b76a6a60e967772aed3fc2bfdb08f8f152e65fc754bd059f21f71fe0246d2c4",
+      "bytes": 13018
+    },
+    {
+      "path": "reflection_plus1_8192_v1/run_mathhard_parallel.py",
+      "sha256": "a9664b56b266bd5f20491da3985f0771db7bdfe0c3ede5e7b4f6ca59e81401f2",
+      "bytes": 18720
+    },
+    {
+      "path": "reflection_plus1_8192_v1/run_reflection_plus1_mathhard.py",
+      "sha256": "a80dce9023579637e75f55e907ecd9b3c8173a5af961f2a241343672d9eac4d0",
+      "bytes": 14288
+    },
+    {
+      "path": "reflection_plus1_8192_v1/setup.py",
+      "sha256": "1a99d43c88660e9da747d7cedab7f0a239162bfa721775878685c0656ce07cc3",
+      "bytes": 359
+    },
+    {
+      "path": "reflection_plus1_8192_v1/SMOKE_RESULT.md",
+      "sha256": "671d1d27576bf4fcaf743665ecfd9903d5a1fe7c099446be3286f9d8f6a70372",
+      "bytes": 2593
+    },
+    {
+      "path": "reflection_plus1_8192_v1/SOURCE_MANIFEST.json",
+      "sha256": "be832aa65864b5d28ffc7367d4e0227f3bb99b14f2df1bd38801d26df9d68874",
+      "bytes": 7525
+    },
+    {
+      "path": "reflection_plus1_8192_v1/tests/check_checkout.py",
+      "sha256": "9965d27b34a15a8f663a490f55685e3b85bf5cc88e13bec17e1152d9b20a8208",
+      "bytes": 2984
+    },
+    {
+      "path": "reflection_plus1_8192_v1/tests/test_boundary.py",
+      "sha256": "5aecd1a23592bf5c6320b77c53a953e2cff0bbb0e8cfb5133ad7d5fa85078e97",
+      "bytes": 13164
+    },
+    {
+      "path": "reflection_plus1_8192_v1/tests/test_contrast_memory.py",
+      "sha256": "89d7677e7436890af5a6aa1edecbc4a34fe9d4fc2b6277cf860abb5245d329e6",
+      "bytes": 7986
+    },
+    {
+      "path": "reflection_plus1_8192_v1/tests/test_output_budget_8192.py",
+      "sha256": "837b947d0832275796e131c2dc6c6996122b75ae50ca99603edbe93311d2b8ec",
+      "bytes": 1651
+    },
+    {
+      "path": "reflection_plus1_8192_v1/tests/test_public_evidence.py",
+      "sha256": "e9575aa21acc96e7909f413e31e47a3f8f76349cbd37f90aa52aeba76ba53cbe",
+      "bytes": 11745
+    },
+    {
+      "path": "reflection_plus1_8192_v1/tests/test_solve_budget.py",
+      "sha256": "6c3d0b5892a512a0ff6d9d6fc783b7a813dc1b9b75ffe2a682be28cbc741cb94",
+      "bytes": 2357
+    },
+    {
+      "path": "reflection_plus1_8192_v1/tests/test_twostage.py",
+      "sha256": "586d9a36b4623a5fb332190b29fd6740db69cabcda2d0839f661a5b63f5790ac",
+      "bytes": 13570
+    },
+    {
+      "path": "reflection_plus1_8192_v1/tests/verify_experiment.py",
+      "sha256": "2ccca184d70a86ae5304a68ecf4f1e82b943b7842dc5c234f06e540ce7ebdd76",
+      "bytes": 14092
+    },
+    {
+      "path": "reflection_plus1_8192_v1/tests/verify_mathhard_parallel.py",
+      "sha256": "f26a3bb8b905d715c5fc31af1856944a64bb38e6c44346cc1709b58b64445e65",
+      "bytes": 11985
+    },
+    {
+      "path": "reflection_plus1_8192_v1/tests/verify_smoke.py",
+      "sha256": "b255909421a1fdc0c6c15f24cd8b709154bc10d34dcbc00e8ccfce69b02d84b0",
+      "bytes": 10410
+    },
+    {
+      "path": "reflection_plus1_8192_v1/副本来源记录.json",
+      "sha256": "0e113f08826e023315ec6f98c2e33229160c7d84ea405af74aba5bdb038636a6",
+      "bytes": 12846
+    },
+    {
+      "path": "reflection_plus1_8192_v1/副本说明.md",
+      "sha256": "ba95762aa728edf5f7b736f23de411ead8f5d68c160fdd9155207e7178fb3ba0",
+      "bytes": 1526
+    },
+    {
+      "path": "reflection_plus1_8192_v1/实验说明.md",
+      "sha256": "0474bae5465ae92bc0d66477fc323f8b700fc71a4347c64ce36c66c9b8610a8e",
+      "bytes": 4016
+    },
+    {
+      "path": "reflection_plus1_8192_v1/机制对照.md",
+      "sha256": "9103a8854775b1523ac2e3ba8284a03c9a947941ff128cd9b16505a99ae060b1",
+      "bytes": 12969
+    },
+    {
+      "path": "reflection_plus1_8192_v1/版本说明-v2.md",
+      "sha256": "c0133f4e8988ddd7968f68448781c5efa095ee3c0598f7cf3e03f5d53963850d",
+      "bytes": 7368
+    },
+    {
+      "path": "reflection_plus1_8192_v1/版本说明-v4.md",
+      "sha256": "926906f4b556c4dae1bbef4e9bfcf7ccc16876a1b695dc027eb99c2103e2769e",
+      "bytes": 3027
+    },
+    {
+      "path": "reflection_plus1_8192_v1/部署到D盘.ps1",
+      "sha256": "0c0f883e068b895f0de6652f4f96539ab4f16871fbb0ee3f0e628c0540ed19df",
+      "bytes": 1873
+    },
+    {
+      "path": "reflection_plus1_8192_v1/预算恢复记录.md",
+      "sha256": "98d6ae86a47c1648dfe1ec6b31604f3b0d23c29c8e2ed55daeb0abf971f0f65c",
+      "bytes": 946
+    },
+    {
+      "path": "reflection_plus2_8192_v1/.env.example",
+      "sha256": "b890cd16a7db1c9655fe1ce3fe955ffbfaa6953b8a35dbaceb42cf9569559c21",
+      "bytes": 223
+    },
+    {
+      "path": "reflection_plus2_8192_v1/.gitignore",
+      "sha256": "10fb32c09bcb3e833b7eac7362efd20821a72633a1c5550f8a41c78f1d71c0bc",
+      "bytes": 70
+    },
+    {
+      "path": "reflection_plus2_8192_v1/8192变更记录.json",
+      "sha256": "acb3058ed0800501629047bdb2093295d8e1035790f136e0efaab4349d244d80",
+      "bytes": 23984
+    },
+    {
+      "path": "reflection_plus2_8192_v1/8192版本说明.md",
+      "sha256": "51899a0b95cbb1a9f0e1037f599601df2093a391c08442dc4211caa6442149bb",
+      "bytes": 1028
+    },
+    {
+      "path": "reflection_plus2_8192_v1/BUILD_MANIFEST.json",
+      "sha256": "9086c67e1c26aeccb548199bf4c62702247e2f75d3cb97f4f7ca2bba557121a3",
+      "bytes": 1793
+    },
+    {
+      "path": "reflection_plus2_8192_v1/BUILD_MANIFEST_FROM_V1.json",
+      "sha256": "f05f3596e0b839be965f011ddbd35182f8396092960c78ade5064903d3c8c51d",
+      "bytes": 1201
+    },
+    {
+      "path": "reflection_plus2_8192_v1/check_api.py",
+      "sha256": "d2b3ee08cf663b74d94b06759a44cc5a7ea7e57ea959175335e49c8810baffc0",
+      "bytes": 2557
+    },
+    {
+      "path": "reflection_plus2_8192_v1/collaborativeagents/agents/collaborator_agent.py",
+      "sha256": "721cd2b2c32625fcaaaba7a1b40173a7556e1af418cca0c1f0adab3cc35b5eda",
+      "bytes": 12277
+    },
+    {
+      "path": "reflection_plus2_8192_v1/collaborativeagents/agents/user_agent.py",
+      "sha256": "885743f0da0ac4e421ebd98b261fd016c79c86e568b2b23ec12d856819a2d716",
+      "bytes": 2842
+    },
+    {
+      "path": "reflection_plus2_8192_v1/collaborativeagents/agents/__init__.py",
+      "sha256": "5dcd4c43c5b51fed2d60049b2d43eafcf297aec1b8baaf424718ff011c631e58",
+      "bytes": 84
+    },
+    {
+      "path": "reflection_plus2_8192_v1/collaborativeagents/boundary.py",
+      "sha256": "c9b661ced569f6b9adf52480f2bd2214a2985f33f1abdc0e87196e1dc1cb23e0",
+      "bytes": 22020
+    },
+    {
+      "path": "reflection_plus2_8192_v1/collaborativeagents/contrast.py",
+      "sha256": "4204cbd8c2700343a1d0403d6d8ff5220a2c6bd8e5a3ed4cfb4ecd653db3d13c",
+      "bytes": 8074
+    },
+    {
+      "path": "reflection_plus2_8192_v1/collaborativeagents/conversation_evaluator.py",
+      "sha256": "a8b128c8b2e70ff6bac9673de6d37400ad0d04d99bf8b59fb080ab5180b5c290",
+      "bytes": 4792
+    },
+    {
+      "path": "reflection_plus2_8192_v1/collaborativeagents/conversation_generator.py",
+      "sha256": "1ecea09e02c5e3bcce87d7f1b77bb4df14f1798eadbf33c301001dc68fce2512",
+      "bytes": 10286
+    },
+    {
+      "path": "reflection_plus2_8192_v1/collaborativeagents/correction_evidence.py",
+      "sha256": "e01df3fd7e5d1e0960a4631023c4e63005a5452485cef04669ee1804cc4e6c52",
+      "bytes": 3045
+    },
+    {
+      "path": "reflection_plus2_8192_v1/collaborativeagents/datasets/cache/logiqa/testset_size20_seed42.json",
+      "sha256": "3bb70c545101c8e676ed121f154835fc2d8238d4e3b769ee4477a528fa68ab4e",
+      "bytes": 22708
+    },
+    {
+      "path": "reflection_plus2_8192_v1/collaborativeagents/datasets/cache/logiqa/trainset_size20_seed42.json",
+      "sha256": "0316651352e9be56382ad130042aa57f78a04f0e8d10254fe103aa6a1d6d8d5d",
+      "bytes": 21938
+    },
+    {
+      "path": "reflection_plus2_8192_v1/collaborativeagents/datasets/cache/math-500/testset_size20_seed42.json",
+      "sha256": "b03b53cc1ed5c6f537c3c6c91cc6eb9ad768e3fc2aaa12463d7c642a33bde4ff",
+      "bytes": 15765
+    },
+    {
+      "path": "reflection_plus2_8192_v1/collaborativeagents/datasets/cache/math-500/trainset_size20_seed42.json",
+      "sha256": "d6e878efa4de316c2fa32da2201e564f34e38148f0d2f1acfa2a48c196fcd10d",
+      "bytes": 17459
+    },
+    {
+      "path": "reflection_plus2_8192_v1/collaborativeagents/datasets/cache/math_hard/testset_size20_seed42.json",
+      "sha256": "d83873b57c1f889eefe4f12a6fdd0e79218dca5c3734913ce08d6cd20fb08b0f",
+      "bytes": 24373
+    },
+    {
+      "path": "reflection_plus2_8192_v1/collaborativeagents/datasets/cache/math_hard/trainset_size20_seed42.json",
+      "sha256": "55cf2165f7927ce9a7f25c715ab2a64bcd0a635ef4d66c4e8a7d02b7fbd66a5b",
+      "bytes": 20280
+    },
+    {
+      "path": "reflection_plus2_8192_v1/collaborativeagents/datasets/cache/medqa/testset_size20_seed42.json",
+      "sha256": "e36a4a2dec12ba41c13eccd18a94a7f5710c12cc7f82bb7e2e0fbc9ca3f7c92a",
+      "bytes": 20954
+    },
+    {
+      "path": "reflection_plus2_8192_v1/collaborativeagents/datasets/cache/medqa/trainset_size20_seed42.json",
+      "sha256": "ce59e7a29630f8311a9e121cf723506005396ae7dab43aadb2c0db39d12376d7",
+      "bytes": 18002
+    },
+    {
+      "path": "reflection_plus2_8192_v1/collaborativeagents/datasets/cache/mmlu/testset_size20_seed42.json",
+      "sha256": "cd4e28a6e4a3dbad25777b719c47d7778bb73f88b469e0728e8a7d8ff60238dc",
+      "bytes": 11987
+    },
+    {
+      "path": "reflection_plus2_8192_v1/collaborativeagents/datasets/cache/mmlu/trainset_size20_seed42.json",
+      "sha256": "be05e46f67ac6264db845fe70d8daa5ff0c5b0aea3e645992d45ced52abbbddb",
+      "bytes": 13785
+    },
+    {
+      "path": "reflection_plus2_8192_v1/collaborativeagents/datasets/logiqa.py",
+      "sha256": "094a0f76f3a1eec50f5895706ad729df6e00e16e7fc554de55a56b37e112df22",
+      "bytes": 2611
+    },
+    {
+      "path": "reflection_plus2_8192_v1/collaborativeagents/datasets/math_500.py",
+      "sha256": "8fdef63575571396be120a64cb6db395a4e6ccad46f150a085308145cd989194",
+      "bytes": 2855
+    },
+    {
+      "path": "reflection_plus2_8192_v1/collaborativeagents/datasets/math_hard.py",
+      "sha256": "d223787515065283f5b9510fe7b179c869f184162e9013ce5fb2969b7aa4792a",
+      "bytes": 2848
+    },
+    {
+      "path": "reflection_plus2_8192_v1/collaborativeagents/datasets/medqa.py",
+      "sha256": "8c302dfe5c6cff2f69cf9a352326ee4facb014a15b818762fdd14319b164dad8",
+      "bytes": 2830
+    },
+    {
+      "path": "reflection_plus2_8192_v1/collaborativeagents/datasets/mmlu.py",
+      "sha256": "40ab8f2a2e4179f12328a0d18c2a65e9188e7cf4c2ce41f26f4f2ee1da2bc65d",
+      "bytes": 2861
+    },
+    {
+      "path": "reflection_plus2_8192_v1/collaborativeagents/datasets/__init__.py",
+      "sha256": "9931e43b3d2d0cdc1ba31165a193d4da3fc5b7b4012a41d08f3814c55ba76c86",
+      "bytes": 848
+    },
+    {
+      "path": "reflection_plus2_8192_v1/collaborativeagents/mechanisms.py",
+      "sha256": "ff57a657f3f8723695c5a0eacb124eb7cac93f43fd11dba9f55584d33ce6589c",
+      "bytes": 882
+    },
+    {
+      "path": "reflection_plus2_8192_v1/collaborativeagents/prompts.py",
+      "sha256": "c8a5b9c194d62967b4b9843fe8f2a3f55c26d8a31f6b712a34d5249b46b8d3f4",
+      "bytes": 24045
+    },
+    {
+      "path": "reflection_plus2_8192_v1/collaborativeagents/public_evidence.py",
+      "sha256": "88f3d12d0272ee9c397fb30a21a861c7be938d0554fe79d89ff84b12c1443b32",
+      "bytes": 8779
+    },
+    {
+      "path": "reflection_plus2_8192_v1/collaborativeagents/structured.py",
+      "sha256": "0674f786f828728da63f0d421456869b9a32771b845b2429ff93855149f43a7e",
+      "bytes": 2605
+    },
+    {
+      "path": "reflection_plus2_8192_v1/collaborativeagents/twostage.py",
+      "sha256": "483f8641a0d0c07497e132d7b4362eb354103a090a8f50718a077c7fb88cc7a2",
+      "bytes": 16422
+    },
+    {
+      "path": "reflection_plus2_8192_v1/collaborativeagents/user_profiles/user_profiles.json",
+      "sha256": "e81462810d963864c66cb53a7bf0a41cdb56338d596065a316d36f85764109b0",
+      "bytes": 127556
+    },
+    {
+      "path": "reflection_plus2_8192_v1/collaborativeagents/utils.py",
+      "sha256": "5deeeaa55950936757b2b6348f6881972c732cb112f4c357ffcf3f7728c8b056",
+      "bytes": 143
+    },
+    {
+      "path": "reflection_plus2_8192_v1/collaborativeagents/__init__.py",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "path": "reflection_plus2_8192_v1/compare_runs.py",
+      "sha256": "cadbc803f9d692fbdde6a35edd8e72dbbab525c6ef1694c91f7258c89bad6236",
+      "bytes": 7422
+    },
+    {
+      "path": "reflection_plus2_8192_v1/DS执行指令-8192.md",
+      "sha256": "67aaf998ceb1afe53aa21fe09f7f6b61b574d8a63ee37fc9ba02d0978ffa0291",
+      "bytes": 4802
+    },
+    {
+      "path": "reflection_plus2_8192_v1/DS执行指令-Reflection+2.md",
+      "sha256": "903123358670af6294580273fce47cf4a21954c013493e340585f8e40951293b",
+      "bytes": 6729
+    },
+    {
+      "path": "reflection_plus2_8192_v1/DS执行指令.md",
+      "sha256": "4cb9a9862d91d82c040e15c5faf0d92e0271b47b0d057af88cb17dff6e381435",
+      "bytes": 6291
+    },
+    {
+      "path": "reflection_plus2_8192_v1/experiment_summary.py",
+      "sha256": "e1030ad4cee38c2de745ab40ed0c366fcc11cc0a4c5b8ed2795eedee599bdc95",
+      "bytes": 13535
+    },
+    {
+      "path": "reflection_plus2_8192_v1/LICENSE",
+      "sha256": "11232d593746c1a3b1abeb598f66ae2fe1afbb5532865c716c3ae124ce78c309",
+      "bytes": 1110
+    },
+    {
+      "path": "reflection_plus2_8192_v1/MATHHard并发版本说明.md",
+      "sha256": "55d627108c63b2efbf8a5e7964ed64e47d8c4c3c19a6d3d59686629de7119d0a",
+      "bytes": 7072
+    },
+    {
+      "path": "reflection_plus2_8192_v1/offline_check.py",
+      "sha256": "67e40fe4776b7a72b632c3a49d317c5e30b18c610dc3db4658b7a9e5908f057e",
+      "bytes": 3103
+    },
+    {
+      "path": "reflection_plus2_8192_v1/parallel_runtime.py",
+      "sha256": "97b3ea5576c8edf898ee4b29d7ce9c7186d6bec11e9501ad807c0d72722c0e54",
+      "bytes": 10655
+    },
+    {
+      "path": "reflection_plus2_8192_v1/parallel_summary.py",
+      "sha256": "a577f685cc91a05f34b74d4d1133dc19bf0521b52d119f7ddb9780d6270a6d03",
+      "bytes": 3280
+    },
+    {
+      "path": "reflection_plus2_8192_v1/PREEXPERIMENT.md",
+      "sha256": "8fc9c39c7ff8041a97984d86315117403fee41d8da2791cb7c109f989696814e",
+      "bytes": 3577
+    },
+    {
+      "path": "reflection_plus2_8192_v1/preflight.py",
+      "sha256": "13dc9d5c9e8d28c00b439dee26e05749c9d5c345c88d87eb88b7dc7baf1454d5",
+      "bytes": 746
+    },
+    {
+      "path": "reflection_plus2_8192_v1/README.md",
+      "sha256": "4e4dab67dbf80d56e85ae7514043126e561d030b31e8790c3820b5d205da058c",
+      "bytes": 5128
+    },
+    {
+      "path": "reflection_plus2_8192_v1/Reflection+2版本说明.md",
+      "sha256": "71b7778294d823638fe1ed92b4ef6e39d4ad29ec1a95ee172f7b8176743d0666",
+      "bytes": 8394
+    },
+    {
+      "path": "reflection_plus2_8192_v1/report_output_budget.py",
+      "sha256": "e9db508b18fdb758b9a3103c2f8436ce1f833c473c1ab143d47f22005e343e7e",
+      "bytes": 4057
+    },
+    {
+      "path": "reflection_plus2_8192_v1/requirements-logiqa.lock.txt",
+      "sha256": "e1cbf9ba0fc5dccb5bdd5fd0ae6442e2c3bb92375cb36e22e85bd2a2cd81811f",
+      "bytes": 1419
+    },
+    {
+      "path": "reflection_plus2_8192_v1/requirements.txt",
+      "sha256": "db39c48508d3b14623b6bdd0c62dfb381cb1e5411e61cc8a6bb6a69f5a994175",
+      "bytes": 74
+    },
+    {
+      "path": "reflection_plus2_8192_v1/run.py",
+      "sha256": "cee2f21b11bb2967045ca42e05b5ffdb1de1a46d17f099bb7ae948b21f3dc01e",
+      "bytes": 12342
+    },
+    {
+      "path": "reflection_plus2_8192_v1/run_logiqa_experiment.py",
+      "sha256": "dd2fb275c86affa0ec25b4570c9c2a44757321b7799f18d3e779f6a98aa7dbac",
+      "bytes": 18631
+    },
+    {
+      "path": "reflection_plus2_8192_v1/run_logiqa_smoke.py",
+      "sha256": "9b76a6a60e967772aed3fc2bfdb08f8f152e65fc754bd059f21f71fe0246d2c4",
+      "bytes": 13018
+    },
+    {
+      "path": "reflection_plus2_8192_v1/run_mathhard_parallel.py",
+      "sha256": "eb3331a3ac39f850e4116968ba3b1e401a369ca0c9e653ab01a9d213e647144c",
+      "bytes": 18820
+    },
+    {
+      "path": "reflection_plus2_8192_v1/run_reflection_plus2_mathhard.py",
+      "sha256": "19ec96a8e76ed132ede63eb5c77e74f9b2dfbcde44a4673194d4be8dc575b310",
+      "bytes": 15172
+    },
+    {
+      "path": "reflection_plus2_8192_v1/setup.py",
+      "sha256": "1a99d43c88660e9da747d7cedab7f0a239162bfa721775878685c0656ce07cc3",
+      "bytes": 359
+    },
+    {
+      "path": "reflection_plus2_8192_v1/SMOKE_RESULT.md",
+      "sha256": "671d1d27576bf4fcaf743665ecfd9903d5a1fe7c099446be3286f9d8f6a70372",
+      "bytes": 2593
+    },
+    {
+      "path": "reflection_plus2_8192_v1/SOURCE_MANIFEST.json",
+      "sha256": "1f2154445db4d5d6f7e8fbfe04dbb4777708108b57539d4a7b9924f55906f3d4",
+      "bytes": 7546
+    },
+    {
+      "path": "reflection_plus2_8192_v1/tests/check_checkout.py",
+      "sha256": "9965d27b34a15a8f663a490f55685e3b85bf5cc88e13bec17e1152d9b20a8208",
+      "bytes": 2984
+    },
+    {
+      "path": "reflection_plus2_8192_v1/tests/test_boundary.py",
+      "sha256": "87c7036df11cf6fddef97c8e10a24e47b84f84968f026492d1462ded156e7404",
+      "bytes": 18065
+    },
+    {
+      "path": "reflection_plus2_8192_v1/tests/test_contrast_memory.py",
+      "sha256": "6b812feb583ac053e8ada9015ada556b3d878cb183241a819a56328dc3b7b30a",
+      "bytes": 4487
+    },
+    {
+      "path": "reflection_plus2_8192_v1/tests/test_output_budget_8192.py",
+      "sha256": "837b947d0832275796e131c2dc6c6996122b75ae50ca99603edbe93311d2b8ec",
+      "bytes": 1651
+    },
+    {
+      "path": "reflection_plus2_8192_v1/tests/test_public_evidence.py",
+      "sha256": "e9575aa21acc96e7909f413e31e47a3f8f76349cbd37f90aa52aeba76ba53cbe",
+      "bytes": 11745
+    },
+    {
+      "path": "reflection_plus2_8192_v1/tests/test_solve_budget.py",
+      "sha256": "6c3d0b5892a512a0ff6d9d6fc783b7a813dc1b9b75ffe2a682be28cbc741cb94",
+      "bytes": 2357
+    },
+    {
+      "path": "reflection_plus2_8192_v1/tests/test_twostage.py",
+      "sha256": "586d9a36b4623a5fb332190b29fd6740db69cabcda2d0839f661a5b63f5790ac",
+      "bytes": 13570
+    },
+    {
+      "path": "reflection_plus2_8192_v1/tests/verify_experiment.py",
+      "sha256": "2ccca184d70a86ae5304a68ecf4f1e82b943b7842dc5c234f06e540ce7ebdd76",
+      "bytes": 14092
+    },
+    {
+      "path": "reflection_plus2_8192_v1/tests/verify_mathhard_parallel.py",
+      "sha256": "089febec4597c065b3e28ca2783c2445baac64535414fa958801b7b59c82910f",
+      "bytes": 13981
+    },
+    {
+      "path": "reflection_plus2_8192_v1/tests/verify_smoke.py",
+      "sha256": "b255909421a1fdc0c6c15f24cd8b709154bc10d34dcbc00e8ccfce69b02d84b0",
+      "bytes": 10410
+    },
+    {
+      "path": "reflection_plus2_8192_v1/副本来源记录.json",
+      "sha256": "0e113f08826e023315ec6f98c2e33229160c7d84ea405af74aba5bdb038636a6",
+      "bytes": 12846
+    },
+    {
+      "path": "reflection_plus2_8192_v1/副本说明.md",
+      "sha256": "99fcbc16c22e282fca1cf2df1fb8410013f8e715f37bd731cb70479c17f5a8cf",
+      "bytes": 1527
+    },
+    {
+      "path": "reflection_plus2_8192_v1/实验说明.md",
+      "sha256": "0474bae5465ae92bc0d66477fc323f8b700fc71a4347c64ce36c66c9b8610a8e",
+      "bytes": 4016
+    },
+    {
+      "path": "reflection_plus2_8192_v1/机制对照.md",
+      "sha256": "9103a8854775b1523ac2e3ba8284a03c9a947941ff128cd9b16505a99ae060b1",
+      "bytes": 12969
+    },
+    {
+      "path": "reflection_plus2_8192_v1/版本说明-v2.md",
+      "sha256": "c0133f4e8988ddd7968f68448781c5efa095ee3c0598f7cf3e03f5d53963850d",
+      "bytes": 7368
+    },
+    {
+      "path": "reflection_plus2_8192_v1/版本说明-v4.md",
+      "sha256": "926906f4b556c4dae1bbef4e9bfcf7ccc16876a1b695dc027eb99c2103e2769e",
+      "bytes": 3027
+    },
+    {
+      "path": "reflection_plus2_8192_v1/部署到D盘.ps1",
+      "sha256": "0c0f883e068b895f0de6652f4f96539ab4f16871fbb0ee3f0e628c0540ed19df",
+      "bytes": 1873
+    },
+    {
+      "path": "reflection_plus2_8192_v1/预算恢复记录.md",
+      "sha256": "98d6ae86a47c1648dfe1ec6b31604f3b0d23c29c8e2ed55daeb0abf971f0f65c",
+      "bytes": 946
+    },
+    {
+      "path": "reflection_plus3_8192_v1/.env.example",
+      "sha256": "b890cd16a7db1c9655fe1ce3fe955ffbfaa6953b8a35dbaceb42cf9569559c21",
+      "bytes": 223
+    },
+    {
+      "path": "reflection_plus3_8192_v1/.gitignore",
+      "sha256": "10fb32c09bcb3e833b7eac7362efd20821a72633a1c5550f8a41c78f1d71c0bc",
+      "bytes": 70
+    },
+    {
+      "path": "reflection_plus3_8192_v1/8192预算版本说明.md",
+      "sha256": "198edc757f276319b26c188bd3150b56b86d5abca1e846a0689408c1f6195b70",
+      "bytes": 757
+    },
+    {
+      "path": "reflection_plus3_8192_v1/BUILD_MANIFEST.json",
+      "sha256": "9086c67e1c26aeccb548199bf4c62702247e2f75d3cb97f4f7ca2bba557121a3",
+      "bytes": 1793
+    },
+    {
+      "path": "reflection_plus3_8192_v1/BUILD_MANIFEST_FROM_V1.json",
+      "sha256": "f05f3596e0b839be965f011ddbd35182f8396092960c78ade5064903d3c8c51d",
+      "bytes": 1201
+    },
+    {
+      "path": "reflection_plus3_8192_v1/check_api.py",
+      "sha256": "d2b3ee08cf663b74d94b06759a44cc5a7ea7e57ea959175335e49c8810baffc0",
+      "bytes": 2557
+    },
+    {
+      "path": "reflection_plus3_8192_v1/collaborativeagents/agents/collaborator_agent.py",
+      "sha256": "e52abf82b4867d14497dbf605e1dbe8253c878d214f003e60fcb8dfc9aadb704",
+      "bytes": 11997
+    },
+    {
+      "path": "reflection_plus3_8192_v1/collaborativeagents/agents/user_agent.py",
+      "sha256": "885743f0da0ac4e421ebd98b261fd016c79c86e568b2b23ec12d856819a2d716",
+      "bytes": 2842
+    },
+    {
+      "path": "reflection_plus3_8192_v1/collaborativeagents/agents/__init__.py",
+      "sha256": "5dcd4c43c5b51fed2d60049b2d43eafcf297aec1b8baaf424718ff011c631e58",
+      "bytes": 84
+    },
+    {
+      "path": "reflection_plus3_8192_v1/collaborativeagents/boundary.py",
+      "sha256": "06189d18419faeacc03c70347bc8f7beae7dd24afcffbf7617fc3b5b2e3d0590",
+      "bytes": 19586
+    },
+    {
+      "path": "reflection_plus3_8192_v1/collaborativeagents/contrast.py",
+      "sha256": "4204cbd8c2700343a1d0403d6d8ff5220a2c6bd8e5a3ed4cfb4ecd653db3d13c",
+      "bytes": 8074
+    },
+    {
+      "path": "reflection_plus3_8192_v1/collaborativeagents/conversation_evaluator.py",
+      "sha256": "a8b128c8b2e70ff6bac9673de6d37400ad0d04d99bf8b59fb080ab5180b5c290",
+      "bytes": 4792
+    },
+    {
+      "path": "reflection_plus3_8192_v1/collaborativeagents/conversation_generator.py",
+      "sha256": "1ecea09e02c5e3bcce87d7f1b77bb4df14f1798eadbf33c301001dc68fce2512",
+      "bytes": 10286
+    },
+    {
+      "path": "reflection_plus3_8192_v1/collaborativeagents/correction_evidence.py",
+      "sha256": "e01df3fd7e5d1e0960a4631023c4e63005a5452485cef04669ee1804cc4e6c52",
+      "bytes": 3045
+    },
+    {
+      "path": "reflection_plus3_8192_v1/collaborativeagents/datasets/cache/logiqa/testset_size20_seed42.json",
+      "sha256": "3bb70c545101c8e676ed121f154835fc2d8238d4e3b769ee4477a528fa68ab4e",
+      "bytes": 22708
+    },
+    {
+      "path": "reflection_plus3_8192_v1/collaborativeagents/datasets/cache/logiqa/trainset_size20_seed42.json",
+      "sha256": "0316651352e9be56382ad130042aa57f78a04f0e8d10254fe103aa6a1d6d8d5d",
+      "bytes": 21938
+    },
+    {
+      "path": "reflection_plus3_8192_v1/collaborativeagents/datasets/cache/math-500/testset_size20_seed42.json",
+      "sha256": "b03b53cc1ed5c6f537c3c6c91cc6eb9ad768e3fc2aaa12463d7c642a33bde4ff",
+      "bytes": 15765
+    },
+    {
+      "path": "reflection_plus3_8192_v1/collaborativeagents/datasets/cache/math-500/trainset_size20_seed42.json",
+      "sha256": "d6e878efa4de316c2fa32da2201e564f34e38148f0d2f1acfa2a48c196fcd10d",
+      "bytes": 17459
+    },
+    {
+      "path": "reflection_plus3_8192_v1/collaborativeagents/datasets/cache/math_hard/testset_size20_seed42.json",
+      "sha256": "d83873b57c1f889eefe4f12a6fdd0e79218dca5c3734913ce08d6cd20fb08b0f",
+      "bytes": 24373
+    },
+    {
+      "path": "reflection_plus3_8192_v1/collaborativeagents/datasets/cache/math_hard/trainset_size20_seed42.json",
+      "sha256": "55cf2165f7927ce9a7f25c715ab2a64bcd0a635ef4d66c4e8a7d02b7fbd66a5b",
+      "bytes": 20280
+    },
+    {
+      "path": "reflection_plus3_8192_v1/collaborativeagents/datasets/cache/medqa/testset_size20_seed42.json",
+      "sha256": "e36a4a2dec12ba41c13eccd18a94a7f5710c12cc7f82bb7e2e0fbc9ca3f7c92a",
+      "bytes": 20954
+    },
+    {
+      "path": "reflection_plus3_8192_v1/collaborativeagents/datasets/cache/medqa/trainset_size20_seed42.json",
+      "sha256": "ce59e7a29630f8311a9e121cf723506005396ae7dab43aadb2c0db39d12376d7",
+      "bytes": 18002
+    },
+    {
+      "path": "reflection_plus3_8192_v1/collaborativeagents/datasets/cache/mmlu/testset_size20_seed42.json",
+      "sha256": "cd4e28a6e4a3dbad25777b719c47d7778bb73f88b469e0728e8a7d8ff60238dc",
+      "bytes": 11987
+    },
+    {
+      "path": "reflection_plus3_8192_v1/collaborativeagents/datasets/cache/mmlu/trainset_size20_seed42.json",
+      "sha256": "be05e46f67ac6264db845fe70d8daa5ff0c5b0aea3e645992d45ced52abbbddb",
+      "bytes": 13785
+    },
+    {
+      "path": "reflection_plus3_8192_v1/collaborativeagents/datasets/logiqa.py",
+      "sha256": "094a0f76f3a1eec50f5895706ad729df6e00e16e7fc554de55a56b37e112df22",
+      "bytes": 2611
+    },
+    {
+      "path": "reflection_plus3_8192_v1/collaborativeagents/datasets/math_500.py",
+      "sha256": "8fdef63575571396be120a64cb6db395a4e6ccad46f150a085308145cd989194",
+      "bytes": 2855
+    },
+    {
+      "path": "reflection_plus3_8192_v1/collaborativeagents/datasets/math_hard.py",
+      "sha256": "d223787515065283f5b9510fe7b179c869f184162e9013ce5fb2969b7aa4792a",
+      "bytes": 2848
+    },
+    {
+      "path": "reflection_plus3_8192_v1/collaborativeagents/datasets/medqa.py",
+      "sha256": "8c302dfe5c6cff2f69cf9a352326ee4facb014a15b818762fdd14319b164dad8",
+      "bytes": 2830
+    },
+    {
+      "path": "reflection_plus3_8192_v1/collaborativeagents/datasets/mmlu.py",
+      "sha256": "40ab8f2a2e4179f12328a0d18c2a65e9188e7cf4c2ce41f26f4f2ee1da2bc65d",
+      "bytes": 2861
+    },
+    {
+      "path": "reflection_plus3_8192_v1/collaborativeagents/datasets/__init__.py",
+      "sha256": "9931e43b3d2d0cdc1ba31165a193d4da3fc5b7b4012a41d08f3814c55ba76c86",
+      "bytes": 848
+    },
+    {
+      "path": "reflection_plus3_8192_v1/collaborativeagents/mechanisms.py",
+      "sha256": "ff57a657f3f8723695c5a0eacb124eb7cac93f43fd11dba9f55584d33ce6589c",
+      "bytes": 882
+    },
+    {
+      "path": "reflection_plus3_8192_v1/collaborativeagents/prompts.py",
+      "sha256": "c8a5b9c194d62967b4b9843fe8f2a3f55c26d8a31f6b712a34d5249b46b8d3f4",
+      "bytes": 24045
+    },
+    {
+      "path": "reflection_plus3_8192_v1/collaborativeagents/public_evidence.py",
+      "sha256": "88f3d12d0272ee9c397fb30a21a861c7be938d0554fe79d89ff84b12c1443b32",
+      "bytes": 8779
+    },
+    {
+      "path": "reflection_plus3_8192_v1/collaborativeagents/structured.py",
+      "sha256": "0674f786f828728da63f0d421456869b9a32771b845b2429ff93855149f43a7e",
+      "bytes": 2605
+    },
+    {
+      "path": "reflection_plus3_8192_v1/collaborativeagents/twostage.py",
+      "sha256": "57fe468efdf106115e3f18be6a1d2399fd8046e556439de501e81f7c0338f8ee",
+      "bytes": 16416
+    },
+    {
+      "path": "reflection_plus3_8192_v1/collaborativeagents/user_profiles/user_profiles.json",
+      "sha256": "e81462810d963864c66cb53a7bf0a41cdb56338d596065a316d36f85764109b0",
+      "bytes": 127556
+    },
+    {
+      "path": "reflection_plus3_8192_v1/collaborativeagents/utils.py",
+      "sha256": "5deeeaa55950936757b2b6348f6881972c732cb112f4c357ffcf3f7728c8b056",
+      "bytes": 143
+    },
+    {
+      "path": "reflection_plus3_8192_v1/collaborativeagents/__init__.py",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "path": "reflection_plus3_8192_v1/compare_five_methods.py",
+      "sha256": "f05b3303497bfd24a4b57a8b6a59fd9d8c9186970c68ad8d91540b6bb662c38f",
+      "bytes": 6560
+    },
+    {
+      "path": "reflection_plus3_8192_v1/compare_runs.py",
+      "sha256": "cadbc803f9d692fbdde6a35edd8e72dbbab525c6ef1694c91f7258c89bad6236",
+      "bytes": 7422
+    },
+    {
+      "path": "reflection_plus3_8192_v1/compare_solve_budget.py",
+      "sha256": "5b5f9b909b3588e73ed909d08ea8444b4f8a6b27cd54a677f2d5bf8adffeb71f",
+      "bytes": 4235
+    },
+    {
+      "path": "reflection_plus3_8192_v1/DS执行指令-Reflection+3-8192.md",
+      "sha256": "a061aae203d1974c157d4ac667db64d9bf4557f91c618b95c266618786977314",
+      "bytes": 5134
+    },
+    {
+      "path": "reflection_plus3_8192_v1/DS执行指令-Reflection+3.md",
+      "sha256": "b8fb6ce7568dd5dbce71aa0b325f729e7817d98c603a626e84c5f259a3a504d6",
+      "bytes": 7942
+    },
+    {
+      "path": "reflection_plus3_8192_v1/DS执行指令.md",
+      "sha256": "4cb9a9862d91d82c040e15c5faf0d92e0271b47b0d057af88cb17dff6e381435",
+      "bytes": 6291
+    },
+    {
+      "path": "reflection_plus3_8192_v1/experiment_summary.py",
+      "sha256": "04b1402929d3a08c7b67d079592824900a89c770fddf5c6bf0bae35f00263850",
+      "bytes": 10916
+    },
+    {
+      "path": "reflection_plus3_8192_v1/LICENSE",
+      "sha256": "11232d593746c1a3b1abeb598f66ae2fe1afbb5532865c716c3ae124ce78c309",
+      "bytes": 1110
+    },
+    {
+      "path": "reflection_plus3_8192_v1/MATHHard并发版本说明.md",
+      "sha256": "55d627108c63b2efbf8a5e7964ed64e47d8c4c3c19a6d3d59686629de7119d0a",
+      "bytes": 7072
+    },
+    {
+      "path": "reflection_plus3_8192_v1/offline_check.py",
+      "sha256": "67e40fe4776b7a72b632c3a49d317c5e30b18c610dc3db4658b7a9e5908f057e",
+      "bytes": 3103
+    },
+    {
+      "path": "reflection_plus3_8192_v1/parallel_runtime.py",
+      "sha256": "97b3ea5576c8edf898ee4b29d7ce9c7186d6bec11e9501ad807c0d72722c0e54",
+      "bytes": 10655
+    },
+    {
+      "path": "reflection_plus3_8192_v1/parallel_summary.py",
+      "sha256": "a577f685cc91a05f34b74d4d1133dc19bf0521b52d119f7ddb9780d6270a6d03",
+      "bytes": 3280
+    },
+    {
+      "path": "reflection_plus3_8192_v1/PREEXPERIMENT.md",
+      "sha256": "8fc9c39c7ff8041a97984d86315117403fee41d8da2791cb7c109f989696814e",
+      "bytes": 3577
+    },
+    {
+      "path": "reflection_plus3_8192_v1/preflight.py",
+      "sha256": "13dc9d5c9e8d28c00b439dee26e05749c9d5c345c88d87eb88b7dc7baf1454d5",
+      "bytes": 746
+    },
+    {
+      "path": "reflection_plus3_8192_v1/README.md",
+      "sha256": "4e4dab67dbf80d56e85ae7514043126e561d030b31e8790c3820b5d205da058c",
+      "bytes": 5128
+    },
+    {
+      "path": "reflection_plus3_8192_v1/Reflection+3版本说明.md",
+      "sha256": "13a7820ee11f26cf8cdd4c6e2927b8b6d4e22c0591fab7b22240cda3d0aec36c",
+      "bytes": 6254
+    },
+    {
+      "path": "reflection_plus3_8192_v1/requirements-logiqa.lock.txt",
+      "sha256": "e1cbf9ba0fc5dccb5bdd5fd0ae6442e2c3bb92375cb36e22e85bd2a2cd81811f",
+      "bytes": 1419
+    },
+    {
+      "path": "reflection_plus3_8192_v1/requirements.txt",
+      "sha256": "db39c48508d3b14623b6bdd0c62dfb381cb1e5411e61cc8a6bb6a69f5a994175",
+      "bytes": 74
+    },
+    {
+      "path": "reflection_plus3_8192_v1/run.py",
+      "sha256": "cee2f21b11bb2967045ca42e05b5ffdb1de1a46d17f099bb7ae948b21f3dc01e",
+      "bytes": 12342
+    },
+    {
+      "path": "reflection_plus3_8192_v1/run_logiqa_experiment.py",
+      "sha256": "dd2fb275c86affa0ec25b4570c9c2a44757321b7799f18d3e779f6a98aa7dbac",
+      "bytes": 18631
+    },
+    {
+      "path": "reflection_plus3_8192_v1/run_logiqa_smoke.py",
+      "sha256": "9b76a6a60e967772aed3fc2bfdb08f8f152e65fc754bd059f21f71fe0246d2c4",
+      "bytes": 13018
+    },
+    {
+      "path": "reflection_plus3_8192_v1/run_mathhard_parallel.py",
+      "sha256": "ac7df2dcc72a98e4817ab1a507ac392e27bad8a41e20f3a826933277d30fea35",
+      "bytes": 19133
+    },
+    {
+      "path": "reflection_plus3_8192_v1/run_reflection_plus3_mathhard.py",
+      "sha256": "f47f68b75caa2fc9469e90612ef5d031bde92188789f283fda40147c1afb172d",
+      "bytes": 18116
+    },
+    {
+      "path": "reflection_plus3_8192_v1/setup.py",
+      "sha256": "1a99d43c88660e9da747d7cedab7f0a239162bfa721775878685c0656ce07cc3",
+      "bytes": 359
+    },
+    {
+      "path": "reflection_plus3_8192_v1/SMOKE_RESULT.md",
+      "sha256": "671d1d27576bf4fcaf743665ecfd9903d5a1fe7c099446be3286f9d8f6a70372",
+      "bytes": 2593
+    },
+    {
+      "path": "reflection_plus3_8192_v1/SOURCE_MANIFEST.json",
+      "sha256": "e736712754c55f84a2f9020e983f7abc9ab39528c4f65ef0cb63f9f28e802b5f",
+      "bytes": 6472
+    },
+    {
+      "path": "reflection_plus3_8192_v1/tests/check_checkout.py",
+      "sha256": "9965d27b34a15a8f663a490f55685e3b85bf5cc88e13bec17e1152d9b20a8208",
+      "bytes": 2984
+    },
+    {
+      "path": "reflection_plus3_8192_v1/tests/test_boundary.py",
+      "sha256": "5aecd1a23592bf5c6320b77c53a953e2cff0bbb0e8cfb5133ad7d5fa85078e97",
+      "bytes": 13164
+    },
+    {
+      "path": "reflection_plus3_8192_v1/tests/test_contrast_memory.py",
+      "sha256": "6b812feb583ac053e8ada9015ada556b3d878cb183241a819a56328dc3b7b30a",
+      "bytes": 4487
+    },
+    {
+      "path": "reflection_plus3_8192_v1/tests/test_public_evidence.py",
+      "sha256": "e9575aa21acc96e7909f413e31e47a3f8f76349cbd37f90aa52aeba76ba53cbe",
+      "bytes": 11745
+    },
+    {
+      "path": "reflection_plus3_8192_v1/tests/test_solve_budget.py",
+      "sha256": "1fcf4a4ebba7a1f9f1e8994228075b7622b5a9cfed9cc9343959ec4cbf1f7ebc",
+      "bytes": 2375
+    },
+    {
+      "path": "reflection_plus3_8192_v1/tests/test_twostage.py",
+      "sha256": "586d9a36b4623a5fb332190b29fd6740db69cabcda2d0839f661a5b63f5790ac",
+      "bytes": 13570
+    },
+    {
+      "path": "reflection_plus3_8192_v1/tests/verify_experiment.py",
+      "sha256": "2ccca184d70a86ae5304a68ecf4f1e82b943b7842dc5c234f06e540ce7ebdd76",
+      "bytes": 14092
+    },
+    {
+      "path": "reflection_plus3_8192_v1/tests/verify_mathhard_parallel.py",
+      "sha256": "cdb8c65b39ad17077f385e74dc29dc0a5a4f683dc620bea9a6c80c2fc0720ae9",
+      "bytes": 16705
+    },
+    {
+      "path": "reflection_plus3_8192_v1/tests/verify_smoke.py",
+      "sha256": "b255909421a1fdc0c6c15f24cd8b709154bc10d34dcbc00e8ccfce69b02d84b0",
+      "bytes": 10410
+    },
+    {
+      "path": "reflection_plus3_8192_v1/副本来源记录.json",
+      "sha256": "0e113f08826e023315ec6f98c2e33229160c7d84ea405af74aba5bdb038636a6",
+      "bytes": 12846
+    },
+    {
+      "path": "reflection_plus3_8192_v1/副本说明.md",
+      "sha256": "8502bd66d0984698ffcfc951c484da3e189575b317e5c4b096c1ffba95d27f2a",
+      "bytes": 1536
+    },
+    {
+      "path": "reflection_plus3_8192_v1/实验说明.md",
+      "sha256": "0474bae5465ae92bc0d66477fc323f8b700fc71a4347c64ce36c66c9b8610a8e",
+      "bytes": 4016
+    },
+    {
+      "path": "reflection_plus3_8192_v1/机制对照.md",
+      "sha256": "9103a8854775b1523ac2e3ba8284a03c9a947941ff128cd9b16505a99ae060b1",
+      "bytes": 12969
+    },
+    {
+      "path": "reflection_plus3_8192_v1/版本说明-v2.md",
+      "sha256": "c0133f4e8988ddd7968f68448781c5efa095ee3c0598f7cf3e03f5d53963850d",
+      "bytes": 7368
+    },
+    {
+      "path": "reflection_plus3_8192_v1/版本说明-v4.md",
+      "sha256": "926906f4b556c4dae1bbef4e9bfcf7ccc16876a1b695dc027eb99c2103e2769e",
+      "bytes": 3027
+    },
+    {
+      "path": "reflection_plus3_8192_v1/部署到D盘.ps1",
+      "sha256": "0c0f883e068b895f0de6652f4f96539ab4f16871fbb0ee3f0e628c0540ed19df",
+      "bytes": 1873
+    },
+    {
+      "path": "reflection_plus3_8192_v1/预算变更记录.json",
+      "sha256": "4c7720b6fbaa3a80bd787e88d426f64cee7828473289c0642f9626da3559a605",
+      "bytes": 24064
+    },
+    {
+      "path": "reflection_plus3_8192_v1/预算恢复记录.md",
+      "sha256": "98d6ae86a47c1648dfe1ec6b31604f3b0d23c29c8e2ed55daeb0abf971f0f65c",
+      "bytes": 946
+    }
+  ],
+  "excluded": [
+    "API secret env files",
+    "outputs",
+    "environments",
+    "logs",
+    "Git metadata",
+    "locks",
+    "temporary/cache files"
+  ],
+  "secret_pattern_scan": "No matches for checked API-token/private-key patterns in exported source files. This is a bounded check, not a guarantee of all possible secrets.",
+  "note": "Manifest does not hash itself or root README/.gitignore; source files retain exact bytes."
+}

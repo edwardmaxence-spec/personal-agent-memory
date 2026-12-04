@@ -1,0 +1,11 @@
+A0 len19
+How can I help you?
+
+A2 len7153
+rametrized as w = 2e^{iφ}, giving z(φ) = (2e^{iφ} + √(4e^{2iφ} − 4))/2 = e^{iφ} + e^{iφ/2}√(e^{iφ} − e^{−iφ})·(i/...). This branch bookkeeping is exactly where I can introduce a sign error. Rather than hand you a number I have not verified, the area is given exactly by the line integral  Area = (1/2) ∮ (x dy − y dx) over that boundary curve,  which I can set up but which your numeric engine should evaluate. Label this hand-derived-and-untested for the final number.  What I can certify right now,
+
+A4 len6810
+  (r + 1/r)² cos²θ + (r − 1/r)² sin²θ = 4.  Let u = r². Expand: (u + 2 + 1/u)cos²θ + (u − 2 + 1/u)sin²θ = 4. The middle terms combine to 2(cos²θ − sin²θ) = 2cos2θ, and the outer terms to (u + 1/u)(cos²θ + sin²θ) = u + 1/u. So the condition is  u + 1/u + 2cos2θ = 4, i.e. u + 1/u = 4 − 2cos2θ = 2(2 − cos2θ).  That is a clean quadratic in u: u² − 2(2 − cos2θ)u + 1 = 0. So  u = (2 − cos2θ) + √[(2 − cos2θ)² − 1],  taking the larger root (the outer radius). The disc must be evaluated as (1/2)∫₀^{2π} u
+
+A6 len6032
+check; the √3 + i modulus check certifies the inner machinery of the boundary at the sampled angle.  If your numeric engine quadratures (1/2)∫₀^{2π} u(θ) dθ with u = 2 − cos 2θ + 2 sin θ √(1 + sin²θ), it should return 2π ≈ 6.283185; paste it back and we will have a third witness. The one thing I have *not* independently rederived is whether the "inside" of the cross is the region |z + 1/z| ≤ 2 versus the outside of some branch — the star-shaped outer-radius reading is exactly that choice, and it

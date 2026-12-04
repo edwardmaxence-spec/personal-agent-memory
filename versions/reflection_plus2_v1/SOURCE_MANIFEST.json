@@ -1,0 +1,187 @@
+{
+  "based_on": "combined-v4",
+  "source_commit": "2ddd29dc71cad77a80de795b59361d82fdf16db8",
+  "source_directory": "D:/Research/MultiSessionCollab-versions/combined-v4",
+  "created": "2026-12-03",
+  "note": "Based on preserved v4. Anti authorized solve budget rollback to 2048 on 2026-12-03. Only listed source overrides are approved; old hashes remain recorded.",
+  "copied_python": [
+    {
+      "path": "check_api.py",
+      "sha256": "d2b3ee08cf663b74d94b06759a44cc5a7ea7e57ea959175335e49c8810baffc0"
+    },
+    {
+      "path": "collaborativeagents/agents/collaborator_agent.py",
+      "sha256": "e52abf82b4867d14497dbf605e1dbe8253c878d214f003e60fcb8dfc9aadb704"
+    },
+    {
+      "path": "collaborativeagents/agents/user_agent.py",
+      "sha256": "885743f0da0ac4e421ebd98b261fd016c79c86e568b2b23ec12d856819a2d716"
+    },
+    {
+      "path": "collaborativeagents/agents/__init__.py",
+      "sha256": "5dcd4c43c5b51fed2d60049b2d43eafcf297aec1b8baaf424718ff011c631e58"
+    },
+    {
+      "path": "collaborativeagents/boundary.py",
+      "sha256": "06189d18419faeacc03c70347bc8f7beae7dd24afcffbf7617fc3b5b2e3d0590"
+    },
+    {
+      "path": "collaborativeagents/contrast.py",
+      "sha256": "4204cbd8c2700343a1d0403d6d8ff5220a2c6bd8e5a3ed4cfb4ecd653db3d13c"
+    },
+    {
+      "path": "collaborativeagents/conversation_evaluator.py",
+      "sha256": "a8b128c8b2e70ff6bac9673de6d37400ad0d04d99bf8b59fb080ab5180b5c290"
+    },
+    {
+      "path": "collaborativeagents/conversation_generator.py",
+      "sha256": "1ecea09e02c5e3bcce87d7f1b77bb4df14f1798eadbf33c301001dc68fce2512"
+    },
+    {
+      "path": "collaborativeagents/correction_evidence.py",
+      "sha256": "e01df3fd7e5d1e0960a4631023c4e63005a5452485cef04669ee1804cc4e6c52"
+    },
+    {
+      "path": "collaborativeagents/datasets/logiqa.py",
+      "sha256": "094a0f76f3a1eec50f5895706ad729df6e00e16e7fc554de55a56b37e112df22"
+    },
+    {
+      "path": "collaborativeagents/datasets/math_500.py",
+      "sha256": "8fdef63575571396be120a64cb6db395a4e6ccad46f150a085308145cd989194"
+    },
+    {
+      "path": "collaborativeagents/datasets/math_hard.py",
+      "sha256": "d223787515065283f5b9510fe7b179c869f184162e9013ce5fb2969b7aa4792a"
+    },
+    {
+      "path": "collaborativeagents/datasets/medqa.py",
+      "sha256": "8c302dfe5c6cff2f69cf9a352326ee4facb014a15b818762fdd14319b164dad8"
+    },
+    {
+      "path": "collaborativeagents/datasets/mmlu.py",
+      "sha256": "40ab8f2a2e4179f12328a0d18c2a65e9188e7cf4c2ce41f26f4f2ee1da2bc65d"
+    },
+    {
+      "path": "collaborativeagents/datasets/__init__.py",
+      "sha256": "9931e43b3d2d0cdc1ba31165a193d4da3fc5b7b4012a41d08f3814c55ba76c86"
+    },
+    {
+      "path": "collaborativeagents/mechanisms.py",
+      "sha256": "ff57a657f3f8723695c5a0eacb124eb7cac93f43fd11dba9f55584d33ce6589c"
+    },
+    {
+      "path": "collaborativeagents/prompts.py",
+      "sha256": "c8a5b9c194d62967b4b9843fe8f2a3f55c26d8a31f6b712a34d5249b46b8d3f4"
+    },
+    {
+      "path": "collaborativeagents/public_evidence.py",
+      "sha256": "88f3d12d0272ee9c397fb30a21a861c7be938d0554fe79d89ff84b12c1443b32"
+    },
+    {
+      "path": "collaborativeagents/structured.py",
+      "sha256": "0674f786f828728da63f0d421456869b9a32771b845b2429ff93855149f43a7e"
+    },
+    {
+      "path": "collaborativeagents/twostage.py",
+      "sha256": "e641fa933d9e09bf10750616e55db131815a18e3fb7bed9b7e0ea46c521e5a63"
+    },
+    {
+      "path": "collaborativeagents/utils.py",
+      "sha256": "5deeeaa55950936757b2b6348f6881972c732cb112f4c357ffcf3f7728c8b056"
+    },
+    {
+      "path": "collaborativeagents/__init__.py",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "compare_runs.py",
+      "sha256": "cadbc803f9d692fbdde6a35edd8e72dbbab525c6ef1694c91f7258c89bad6236"
+    },
+    {
+      "path": "experiment_summary.py",
+      "sha256": "04b1402929d3a08c7b67d079592824900a89c770fddf5c6bf0bae35f00263850"
+    },
+    {
+      "path": "offline_check.py",
+      "sha256": "67e40fe4776b7a72b632c3a49d317c5e30b18c610dc3db4658b7a9e5908f057e"
+    },
+    {
+      "path": "preflight.py",
+      "sha256": "13dc9d5c9e8d28c00b439dee26e05749c9d5c345c88d87eb88b7dc7baf1454d5"
+    },
+    {
+      "path": "run.py",
+      "sha256": "cee2f21b11bb2967045ca42e05b5ffdb1de1a46d17f099bb7ae948b21f3dc01e"
+    },
+    {
+      "path": "run_logiqa_experiment.py",
+      "sha256": "dd2fb275c86affa0ec25b4570c9c2a44757321b7799f18d3e779f6a98aa7dbac"
+    },
+    {
+      "path": "run_logiqa_smoke.py",
+      "sha256": "9b76a6a60e967772aed3fc2bfdb08f8f152e65fc754bd059f21f71fe0246d2c4"
+    },
+    {
+      "path": "setup.py",
+      "sha256": "1a99d43c88660e9da747d7cedab7f0a239162bfa721775878685c0656ce07cc3"
+    },
+    {
+      "path": "tests/check_checkout.py",
+      "sha256": "9965d27b34a15a8f663a490f55685e3b85bf5cc88e13bec17e1152d9b20a8208"
+    },
+    {
+      "path": "tests/test_boundary.py",
+      "sha256": "5aecd1a23592bf5c6320b77c53a953e2cff0bbb0e8cfb5133ad7d5fa85078e97"
+    },
+    {
+      "path": "tests/test_contrast_memory.py",
+      "sha256": "6b812feb583ac053e8ada9015ada556b3d878cb183241a819a56328dc3b7b30a"
+    },
+    {
+      "path": "tests/test_public_evidence.py",
+      "sha256": "e9575aa21acc96e7909f413e31e47a3f8f76349cbd37f90aa52aeba76ba53cbe"
+    },
+    {
+      "path": "tests/test_solve_budget.py",
+      "sha256": "8dae2e8c7b907f9c5bbf139379cba2198f466e58d79c562ba894a0558737abec"
+    },
+    {
+      "path": "tests/test_twostage.py",
+      "sha256": "586d9a36b4623a5fb332190b29fd6740db69cabcda2d0839f661a5b63f5790ac"
+    },
+    {
+      "path": "tests/verify_experiment.py",
+      "sha256": "2ccca184d70a86ae5304a68ecf4f1e82b943b7842dc5c234f06e540ce7ebdd76"
+    },
+    {
+      "path": "tests/verify_smoke.py",
+      "sha256": "b255909421a1fdc0c6c15f24cd8b709154bc10d34dcbc00e8ccfce69b02d84b0"
+    }
+  ],
+  "approved_overrides": {
+    "collaborativeagents/twostage.py": {
+      "reason": "Anti requested internal solve ceiling restored from 8192 to 2048; regression expectations updated only.",
+      "sha256": "483f8641a0d0c07497e132d7b4362eb354103a090a8f50718a077c7fb88cc7a2"
+    },
+    "tests/test_solve_budget.py": {
+      "reason": "Anti requested internal solve ceiling restored from 8192 to 2048; regression expectations updated only.",
+      "sha256": "6c3d0b5892a512a0ff6d9d6fc783b7a813dc1b9b75ffe2a682be28cbc741cb94"
+    },
+    "collaborativeagents/boundary.py": {
+      "reason": "Reflection+2 (Anti approved 2026-12-04): record-only example source, parse_failed and change kind; prompts, parsing, acceptance, retries unchanged.",
+      "sha256": "c9b661ced569f6b9adf52480f2bd2214a2985f33f1abdc0e87196e1dc1cb23e0"
+    },
+    "collaborativeagents/agents/collaborator_agent.py": {
+      "reason": "Reflection+2 (Anti approved 2026-12-04): ②-alone branch passes record-only session source to update_boundaries.",
+      "sha256": "890e5a92e1f315c9f8f4ac4f9e8f7374a35bca5bf9250d2e4cb97b588bc99585"
+    },
+    "experiment_summary.py": {
+      "reason": "Reflection+2 (Anti approved 2026-12-04): ②-alone record-only counts; other groups' summaries unchanged.",
+      "sha256": "e1030ad4cee38c2de745ab40ed0c366fcc11cc0a4c5b8ed2795eedee599bdc95"
+    },
+    "tests/test_boundary.py": {
+      "reason": "Reflection+2 (Anti approved 2026-12-04): offline tests for record-only fields; existing tests unchanged.",
+      "sha256": "87c7036df11cf6fddef97c8e10a24e47b84f84968f026492d1462ded156e7404"
+    }
+  }
+}

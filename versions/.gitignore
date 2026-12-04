@@ -1,0 +1,22 @@
+# Secrets
+**/.env
+**/.env.*
+!**/.env.example
+**/*.pem
+**/*.key
+**/*.pfx
+**/*.p12
+# Environment, caches and experiment outputs
+**/.venv/
+**/venv/
+**/__pycache__/
+**/*.py[cod]
+**/.pytest_cache/
+**/*.egg-info/
+**/outputs/
+**/*.log
+**/*.tmp
+**/.run.lock
+**/.DS_Store
+# Nested Git metadata must not be copied
+**/.git/

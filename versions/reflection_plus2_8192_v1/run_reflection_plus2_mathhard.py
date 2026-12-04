@@ -1,0 +1,233 @@
+"""MATH-Hard Reflection+2 only: original Reflection system, post-session update replaced by mechanism 2.
+
+Mechanisms: boundary ON; contrast (1) and twostage (3) fixed OFF. There is no --group, --mechanism
+or --evidence-source option; evidence is the public conversation only. Everything else (users,
+questions, deepseek-flash for all roles, thinking disabled, 8192 assistant/memory ceiling (simulated user/judge unchanged), session/judge
+attempts, transport, judge) is the same code path as run_mathhard_parallel.py.
+
+The baseline is NOT rerun. The completed MATH-Hard 5x20 baseline group is reused: before any model
+request this script checks that its config matches the inputs of this run, then records the
+baseline's code hash next to this version's hash and the file-level differences from the baseline
+snapshot (副本来源记录.json). After a complete run it writes comparison_vs_baseline.md/json.
+
+Claude wrote this file without executing it; DS runs checks and experiments.
+"""
+import argparse
+import hashlib
+from pathlib import Path
+import sys
+from unittest.mock import patch
+from urllib.parse import urlparse
+
+import run_mathhard_parallel as runner
+import collaborativeagents
+import compare_runs
+import parallel_summary
+from parallel_runtime import read_json, write_json
+from collaborativeagents.twostage import SOLVE_MAX_TOKENS
+
+ROOT = Path(__file__).resolve().parent
+legacy = runner.legacy
+GROUP = 'reflection_plus_2'
+MECHANISMS = ('boundary',)
+OFF = ('contrast', 'twostage')
+DEFAULT_BASELINE = Path('D:/Research/MultiSessionCollab-mathhard-parallel-v2-2048/outputs/experiments/mathhard_main5x20_dual_2048_20261203/baseline')
+SNAPSHOT_RECORD = ROOT / '副本来源记录.json'
+EXCLUDED_PARTS = {'outputs', '.venv', '__pycache__', '.git', '.pytest_cache', 'collaborativeagents.egg-info'}
+# Keys that must equal the reused baseline's config, otherwise the comparison is invalid.
+MUST_MATCH = ('dataset', 'source_cache', 'sample_order', 'session_count', 'user_indices', 'user_ids',
+              'samples_sha256', 'profiles_sha256', 'model_all_roles', 'api_base', 'thinking',
+              'max_turns', 'session_attempts', 'judge_attempts', 'collaborator_retries',
+              'api_transport_retries', 'default_collaborator_max_tokens', 'source_commit')
+BEHAVIOR_NOTE = ('Mechanism 2 prompts (PROPOSE_RULES, CHECK_BOUNDARY), acceptance conditions and parsing '
+                 'are the existing ②-alone path, unchanged. The post-session Reflection summary is replaced '
+                 'by: one public feedback annotation, then per correction pair one proposal and one check '
+                 'per valid proposal; sessions without a qualifying pair leave notes unchanged. Preference '
+                 'statements are not used (scope judgement belongs to mechanism 1, which is off). Added '
+                 'record-only fields (example source, parse_failed, change kind) are never sent to a model. '
+                 'Notes length is the JSON rule store including examples and is not comparable to the '
+                 'baseline text notes. Answering reads only "- [scope] rule" lines.')
+
+
+BEHAVIOR_NOTE += (' Output budget variant: assistant answers and all memory/annotation/inference/proposal/check '
+                  'calls now allow 8192 output tokens; simulated user and judge retain original settings. '
+                  'The reused baseline and earlier variant retain 2048. Prompt templates and research logic '
+                  'are unchanged, but existing budget placeholders and context reservation follow 8192.')
+
+def parse_args(argv=None):
+    parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    parser.add_argument('--users', type=int, default=5)
+    parser.add_argument('--sessions', type=int, default=20)
+    parser.add_argument('--user-workers', type=int, default=100)
+    parser.add_argument('--api-concurrency', type=int, default=32)
+    parser.add_argument('--env-file', type=Path, required=True)
+    parser.add_argument('--run-name', required=True)
+    parser.add_argument('--output-root', type=Path, default=ROOT / 'outputs' / 'experiments')
+    parser.add_argument('--baseline-dir', type=Path, default=DEFAULT_BASELINE,
+                        help='completed baseline group directory to reuse (not rerun)')
+    parser.add_argument('--max-api-calls', type=int, help='Total including earlier invocations')
+    parser.add_argument('--max-hours', type=float, default=24)
+    parser.add_argument('--request-timeout', type=float, default=120)
+    parser.add_argument('--progress-seconds', type=float, default=15)
+    parser.add_argument('--prepare-only', action='store_true', help='Load/cache inputs, no model API calls')
+    parser.add_argument('--resume', action='store_true')
+    args = parser.parse_args(argv)
+    # Same validation as run_mathhard_parallel.parse_args.
+    if not 1 <= args.sessions <= 20 or not 1 <= args.users <= 100:
+        parser.error('Use 1..100 users, 1..20 sessions.')
+    if min(args.user_workers, args.api_concurrency) < 1:
+        parser.error('Concurrency must be positive.')
+    if args.max_hours <= 0 or args.request_timeout <= 0 or args.progress_seconds <= 0:
+        parser.error('Time limits must be positive.')
+    if args.max_api_calls is not None and args.max_api_calls < 1:
+        parser.error('Request budget must be positive.')
+    if Path(args.run_name).name != args.run_name or args.run_name in ('.', '..'):
+        parser.error('run-name must be a single directory name.')
+    return args
+
+
+def file_sha256(path):
+    return hashlib.sha256(path.read_bytes()).hexdigest()
+
+
+def version_differences(snapshot_hash):
+    """File-level differences between this version and the baseline snapshot record (record only)."""
+    record = read_json(SNAPSHOT_RECORD)
+    listed = {entry['path']: entry['sha256'] for entry in record['files']}
+    changed, removed = [], []
+    for path, expected in sorted(listed.items()):
+        current = ROOT / path
+        if not current.exists():
+            removed.append(path)
+        elif file_sha256(current) != expected:
+            changed.append({'path': path, 'snapshot_sha256': expected, 'current_sha256': file_sha256(current)})
+    added = sorted(p.relative_to(ROOT).as_posix() for p in ROOT.rglob('*') if p.is_file()
+                   and not EXCLUDED_PARTS.intersection(p.relative_to(ROOT).parts)
+                   and p.suffix != '.pyc' and p.name != '.env'
+                   and p.relative_to(ROOT).as_posix() not in listed)
+    return {'snapshot_record': SNAPSHOT_RECORD.name,
+            'snapshot_source_commit': record.get('source_git_commit'),
+            'snapshot_python_sha256': record.get('source_python_sha256'),
+            'this_version_python_sha256': snapshot_hash,
+            'changed_files': changed, 'added_files': added, 'removed_files': removed}
+
+
+def check_baseline(baseline_dir, expected):
+    """Stop before any model request if the reused baseline is not comparable."""
+    config_path = baseline_dir / 'config.json'
+    if not config_path.exists():
+        raise RuntimeError(f'Reused baseline config not found: {config_path}; no request sent.')
+    saved = read_json(config_path)
+    if saved.get('group') != 'baseline' or saved.get('mechanisms') != []:
+        raise RuntimeError('Reused directory is not the all-mechanisms-off baseline group; no request sent.')
+    mismatched = [key for key in MUST_MATCH if saved.get(key) != expected[key]]
+    if mismatched:
+        raise RuntimeError(f'Reused baseline differs from this run in {mismatched}; no request sent.')
+    summary_path = baseline_dir / 'summary.json'
+    summary = read_json(summary_path) if summary_path.exists() else {}
+    return {'directory': str(baseline_dir), 'group': saved['group'], 'method': saved.get('method'),
+            'code_sha256': saved.get('code_sha256'), 'git_head': saved.get('git_head'),
+            'source_commit': saved.get('source_commit'),
+            'max_user_workers': saved.get('max_user_workers'), 'api_concurrency': saved.get('api_concurrency'),
+            'run_status': summary.get('run_status'), 'counts': summary.get('counts'),
+            'rerun': False, 'checked_equal_keys': list(MUST_MATCH)}
+
+
+def compare_with_baseline(baseline_dir, plus_dir, out):
+    """Same metric code as compare_runs; labels and expected version differences made explicit."""
+    with patch.object(parallel_summary.original, '_load', parallel_summary.load_compact):
+        base, plus, paired, problems = compare_runs.compare(baseline_dir, plus_dir)
+    expected_prefixes = ('git_head differs', 'group labels are')
+    expected = [p for p in problems if p.startswith(expected_prefixes)]
+    problems = [p for p in problems if not p.startswith(expected_prefixes)]
+    base_config, plus_config = read_json(Path(baseline_dir) / 'config.json'), read_json(Path(plus_dir) / 'config.json')
+    if base_config.get('code_sha256') != plus_config.get('code_sha256'):
+        expected.append(f"code_sha256 differs (reused baseline): {base_config.get('code_sha256')} vs "
+                        f"{plus_config.get('code_sha256')}")
+    expected.append('OUTPUT BUDGET: reused baseline assistant/memory=2048; this variant assistant/memory=8192. '
+                    'Simulated user/judge unchanged. Not an equal-budget method-only comparison.')
+    operational = [f'{key}: {base_config.get(key)} vs {plus_config.get(key)}'
+                   for key in ('max_user_workers', 'api_concurrency')
+                   if base_config.get(key) != plus_config.get(key)]
+    paired = {('plus2_only' if k == 'full_only' else k): v for k, v in paired.items()}
+    text = compare_runs.table(base, plus, {**paired, 'full_only': paired['plus2_only']}, problems)
+    for old, new in (('完整版本（①②③）', 'Reflection＋②'), ('完整版本', 'Reflection＋②'), ('| 完整 |', '| ＋② |'), (' / full ', ' / ＋② ')):
+        text = text.replace(old, new)
+    header = ['# MATH-Hard：原版 Reflection（复用已完成结果）vs Reflection＋②', '',
+              '①③ 关闭。baseline 未重跑，下列版本差异为预期差异：'] + [f'- {e}' for e in expected]
+    if operational:
+        header += ['', '运行设置差异（不改变方法，但需在汇报中注明）：'] + [f'- {o}' for o in operational]
+    header += ['', BEHAVIOR_NOTE, '', '并发时 session_seconds_total 为累积工作时间。', '', '']
+    out = Path(out)
+    out.mkdir(parents=True, exist_ok=True)
+    (out / 'comparison_vs_baseline.md').write_text('\n'.join(header) + text, encoding='utf-8')
+    write_json(out / 'comparison_vs_baseline.json', {
+        'baseline': base, 'reflection_plus_2': plus, 'paired': paired, 'problems': problems,
+        'expected_version_differences': expected, 'operational_differences': operational})
+    return problems
+
+
+def main(argv=None):
+    args = parse_args(argv)
+    if runner.GROUPS[GROUP] != MECHANISMS or set(OFF) & set(runner.GROUPS[GROUP]):
+        raise RuntimeError('Reflection+2 group must be boundary only; no request sent.')
+    if legacy.EVIDENCE_SOURCE != 'public':
+        raise RuntimeError('Reflection+2 uses public conversation evidence only; no request sent.')
+    # Same pre-request checks as run_mathhard_parallel.main.
+    if Path(collaborativeagents.__file__).resolve().parent.parent != ROOT:
+        raise RuntimeError('Wrong collaborativeagents import; use this version as working directory.')
+    runner.check_source_snapshot()
+    if SOLVE_MAX_TOKENS != 2048:
+        raise RuntimeError('This version requires SOLVE_MAX_TOKENS=2048; no request sent.')
+    settings = runner.dotenv_values(args.env_file)
+    base = (settings.get('DEEPSEEK_API_BASE') or '').rstrip('/')
+    model = settings.get('DEEPSEEK_MODEL') or ''
+    if urlparse(base).hostname != 'api.deepseek.com' or urlparse(base).scheme != 'https':
+        raise RuntimeError('Expected official DeepSeek HTTPS endpoint; no request sent.')
+    if model != 'deepseek-flash' or not settings.get('DEEPSEEK_API_KEY'):
+        raise RuntimeError('Expected deepseek-flash and configured key; no request sent.')
+    settings['DEEPSEEK_API_BASE'] = base
+    data, description = runner.run.load_dataset(runner.DATASET, 20)
+    samples = data[:args.sessions]
+    profiles = runner.run.load_user_profiles()[:args.users]
+    if len(samples) != args.sessions or len(profiles) != args.users:
+        raise RuntimeError('Not enough cached samples or user profiles; do not silently shrink the run.')
+    expected = {'dataset': runner.DATASET, 'source_cache': 'math_hard/testset_size20_seed42.json',
+                'sample_order': 'first S of shared seed42 size20 cache', 'session_count': args.sessions,
+                'user_indices': list(range(args.users)), 'user_ids': [p['i'] for p in profiles],
+                'samples_sha256': legacy.sha(samples), 'profiles_sha256': legacy.sha(profiles),
+                'model_all_roles': settings['DEEPSEEK_MODEL'], 'api_base': base, 'thinking': 'disabled',
+                'max_turns': legacy.MAX_TURNS, 'session_attempts': legacy.SESSION_ATTEMPTS,
+                'judge_attempts': legacy.JUDGE_ATTEMPTS, 'collaborator_retries': legacy.COLLABORATOR_RETRIES,
+                'api_transport_retries': 0, 'default_collaborator_max_tokens': 2048,
+                'source_commit': runner.SOURCE_COMMIT}
+    baseline_dir = args.baseline_dir.resolve()
+    baseline = check_baseline(baseline_dir, expected)
+    snapshot_hash = runner.code_hash()
+    differences = version_differences(snapshot_hash)
+    differences['baseline_code_sha256'] = baseline['code_sha256']
+    differences['baseline_matches_snapshot_python'] = baseline['code_sha256'] == differences['snapshot_python_sha256']
+    extra = {'baseline_reference': baseline, 'version_vs_baseline_snapshot': differences,
+             'mechanisms_fixed_off': list(OFF), 'behavior_note': BEHAVIOR_NOTE,
+             'experiment_type': 'output_budget_8192',
+             'output_budget': {'collaborator_and_memory': 8192, 'reference_collaborator_and_memory': 2048,
+                               'simulated_user': 1024, 'judge': 1024, 'internal_solve': None},
+             'equal_budget_to_reused_baseline': False,
+             'record_only_fields': {
+                 'rule examples': 'source = {session_index, evidence_source}; never in a model input',
+                 'boundary_audit': 'parse_stage/parse_failed, change (new_rule/revised_rule/evidence_attached), '
+                                   'history counts on failed checks; never in a model input'}}
+    status = runner.run_group(args, GROUP, settings, samples, profiles, description, snapshot_hash,
+                              extra_config=extra)
+    if status not in ('complete', 'prepared'):
+        print(f'STOPPED at {GROUP}: {status}; comparison not written.', flush=True)
+        return 2
+    if not args.prepare_only:
+        root = args.output_root / args.run_name
+        problems = compare_with_baseline(baseline_dir, root / GROUP, root)
+        print(f'COMPARISON={root / "comparison_vs_baseline.md"}; comparability_warnings={len(problems)}', flush=True)
+    return 0
+
+
+if __name__ == '__main__':
+    sys.exit(main())
