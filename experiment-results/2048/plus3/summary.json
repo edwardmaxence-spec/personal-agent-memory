@@ -1,0 +1,196 @@
+{
+  "group": "reflection_plus_3",
+  "method": "Reflection Memory + mechanism 3 only: twostage (preference-free solve, answer locked for this reply, preference-guided rewrite) replaces the reply step; original Reflection post-session note update kept; contrast and boundary off",
+  "git_head": "snapshot:ca2246a4310a01d0170f94c36da53066ec848d557b0a4cbe12bc198f1037076e",
+  "users": 5,
+  "sessions_per_user": 20,
+  "counts": {
+    "planned": 100,
+    "completed": 78,
+    "failed": 22,
+    "pending": 0,
+    "judged": 78,
+    "judge_failed": 0,
+    "memory_update_failed": 0,
+    "sessions_needing_retry": 30,
+    "completed_after_retry": 8,
+    "failed_session_attempts": 76
+  },
+  "metrics": {
+    "success_rate_judged": {
+      "value": 0.9103,
+      "numerator": 71.0,
+      "denominator": 78,
+      "definition": "correct / judged sessions (official)"
+    },
+    "success_rate_planned": {
+      "value": 0.71,
+      "numerator": 71.0,
+      "denominator": 100,
+      "definition": "correct / planned sessions (failures count as wrong)"
+    },
+    "corrections_mean": {
+      "value": 0.4744,
+      "numerator": 37,
+      "denominator": 78,
+      "definition": "enforce_preferences=True user turns / completed sessions"
+    },
+    "messages_mean": {
+      "value": 7.6282,
+      "numerator": 595,
+      "denominator": 78,
+      "definition": "messages incl. fixed greeting / completed sessions"
+    },
+    "memory_update_failure_rate": {
+      "value": 0.0,
+      "numerator": 0,
+      "denominator": 78,
+      "definition": "failed memory updates / completed sessions"
+    },
+    "corrections_by_position": {
+      "1-5": {
+        "value": 0.619,
+        "numerator": 13,
+        "denominator": 21,
+        "definition": "corrections in sessions 1-5 / completed sessions 1-5"
+      },
+      "6-10": {
+        "value": 0.5263,
+        "numerator": 10,
+        "denominator": 19,
+        "definition": "corrections in sessions 6-10 / completed sessions 6-10"
+      },
+      "11-15": {
+        "value": 0.625,
+        "numerator": 10,
+        "denominator": 16,
+        "definition": "corrections in sessions 11-15 / completed sessions 11-15"
+      },
+      "16-20": {
+        "value": 0.1818,
+        "numerator": 4,
+        "denominator": 22,
+        "definition": "corrections in sessions 16-20 / completed sessions 16-20"
+      }
+    }
+  },
+  "cost": {
+    "api_calls_total": 2322,
+    "api_calls_in_saved_sessions": 2322,
+    "api_calls_rerun_or_unsaved": 0,
+    "api_calls_per_planned_session": 23.22,
+    "api_errors": 2,
+    "tokens": {
+      "prompt_tokens": 2616230,
+      "completion_tokens": 1134656,
+      "total_tokens": 3750886
+    },
+    "by_role": {
+      "simulated_user": {
+        "calls": 485,
+        "errors": 2,
+        "prompt_tokens": 808652,
+        "completion_tokens": 118015,
+        "total_tokens": 926667
+      },
+      "collaborator_and_memory": {
+        "calls": 1759,
+        "errors": 0,
+        "prompt_tokens": 1755824,
+        "completion_tokens": 1012310,
+        "total_tokens": 2768134
+      },
+      "judge": {
+        "calls": 78,
+        "errors": 0,
+        "prompt_tokens": 51754,
+        "completion_tokens": 4331,
+        "total_tokens": 56085
+      }
+    },
+    "session_seconds_total": 5482.2,
+    "seconds_per_saved_session": 54.8,
+    "invocation_seconds_total": 2126.5,
+    "invocations": 1
+  },
+  "per_user": [
+    {
+      "user_index": 0,
+      "user_id": 0,
+      "completed": 16,
+      "failed": 4,
+      "correct": 16.0,
+      "judged": 16,
+      "corrections": 11,
+      "messages": 118
+    },
+    {
+      "user_index": 1,
+      "user_id": 1,
+      "completed": 16,
+      "failed": 4,
+      "correct": 16.0,
+      "judged": 16,
+      "corrections": 7,
+      "messages": 104
+    },
+    {
+      "user_index": 2,
+      "user_id": 2,
+      "completed": 13,
+      "failed": 7,
+      "correct": 10.0,
+      "judged": 13,
+      "corrections": 16,
+      "messages": 193
+    },
+    {
+      "user_index": 3,
+      "user_id": 3,
+      "completed": 16,
+      "failed": 4,
+      "correct": 14.0,
+      "judged": 16,
+      "corrections": 2,
+      "messages": 100
+    },
+    {
+      "user_index": 4,
+      "user_id": 4,
+      "completed": 17,
+      "failed": 3,
+      "correct": 15.0,
+      "judged": 17,
+      "corrections": 1,
+      "messages": 80
+    }
+  ],
+  "mechanism": {
+    "reply_steps": {
+      "replies": 221,
+      "clarify_replies": 61,
+      "task_view_retried": 1,
+      "solve_retried": 14,
+      "presentation_retried": 79,
+      "presentation_conflict_attempts": 0,
+      "presentation_format_attempts": 85,
+      "fallback_draft": 2,
+      "presenter_disputes": 0
+    },
+    "memory_update": {
+      "stored_rules_at_end": 0
+    },
+    "boundary_audit_status": {},
+    "failed_attempt_causes": {
+      "solve": 74,
+      "RuntimeError": 2
+    },
+    "denominators": "reply_steps counts are over assistant replies of completed sessions; memory_update counts are over completed sessions"
+  },
+  "transport": {
+    "truncated_outputs": 268,
+    "http_429": 0,
+    "note": "Session seconds are summed worker time, NOT wall-clock time in a parallel run."
+  },
+  "run_status": "complete"
+}
