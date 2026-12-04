@@ -1,0 +1,176 @@
+{
+  "group": "reflection_plus_3",
+  "mechanisms": [
+    "twostage"
+  ],
+  "method": "Reflection Memory + mechanism 3 only: twostage (preference-free solve, answer locked for this reply, preference-guided rewrite) replaces the reply step; original Reflection post-session note update kept; contrast and boundary off",
+  "evidence_source": null,
+  "dataset": "math-hard",
+  "source_cache": "math_hard/testset_size20_seed42.json",
+  "sample_order": "first S of shared seed42 size20 cache",
+  "session_count": 20,
+  "samples_sha256": "8ba168484cc792167a2a638ba75d8ccbd33cfd8c04450838bb8ceecbdc186a66",
+  "profiles_sha256": "3a1a2b6678b76d51716525db30b5f7ce14a527d72045f69d0409ab6c6f627c0e",
+  "user_indices": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "user_ids": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "model_all_roles": "deepseek-flash",
+  "api_base": "https://api.deepseek.com/v1",
+  "thinking": "disabled",
+  "source_commit": "2ddd29dc71cad77a80de795b59361d82fdf16db8",
+  "git_head": "snapshot:95b7ae3938811642bc1a0ced5cf957276c9cde8f3cfed993b8f5136472fd40b8",
+  "code_sha256": "95b7ae3938811642bc1a0ced5cf957276c9cde8f3cfed993b8f5136472fd40b8",
+  "version_note": "Reflection+3 budget diagnostic: solve 8192; other calls 2048. Not an equal-budget method comparison.",
+  "max_turns": 10,
+  "session_attempts": 3,
+  "judge_attempts": 3,
+  "collaborator_retries": 1,
+  "api_transport_retries": 0,
+  "outer_retry_layers": "none above session",
+  "internal_solve_max_tokens": 8192,
+  "default_collaborator_max_tokens": 2048,
+  "max_user_workers": 5,
+  "api_concurrency": 10,
+  "structured_output": "Same v4 JSON adapter for simulated user/judge; collaborator free text",
+  "note_metrics": "Original v4 metric definitions; see experiment_summary.py and parallel_summary.py",
+  "baseline_reference": {
+    "directory": "D:\\Research\\MultiSessionCollab-mathhard-parallel-v2-2048\\outputs\\experiments\\mathhard_main5x20_dual_2048_20261203\\baseline",
+    "group": "baseline",
+    "method": "original Reflection Memory with proper scaffolding",
+    "code_sha256": "76f8bcf442b000b3075a2bfae0cb7d22fd1e7bb6cef1dc1934a1a21982075626",
+    "git_head": "snapshot:76f8bcf442b000b3075a2bfae0cb7d22fd1e7bb6cef1dc1934a1a21982075626",
+    "source_commit": "2ddd29dc71cad77a80de795b59361d82fdf16db8",
+    "max_user_workers": 5,
+    "api_concurrency": 10,
+    "run_status": "complete",
+    "counts": {
+      "planned": 100,
+      "completed": 100,
+      "failed": 0,
+      "pending": 0,
+      "judged": 100,
+      "judge_failed": 0,
+      "memory_update_failed": 0,
+      "sessions_needing_retry": 2,
+      "completed_after_retry": 2,
+      "failed_session_attempts": 2
+    },
+    "rerun": false,
+    "checked_equal_keys": [
+      "dataset",
+      "source_cache",
+      "sample_order",
+      "session_count",
+      "user_indices",
+      "user_ids",
+      "samples_sha256",
+      "profiles_sha256",
+      "model_all_roles",
+      "api_base",
+      "thinking",
+      "max_turns",
+      "session_attempts",
+      "judge_attempts",
+      "collaborator_retries",
+      "api_transport_retries",
+      "default_collaborator_max_tokens",
+      "source_commit"
+    ]
+  },
+  "version_vs_baseline_snapshot": {
+    "snapshot_record": "副本来源记录.json",
+    "snapshot_source_commit": "adc6189bd33a206e0883f6ebc3e8b2e4e493c743",
+    "snapshot_python_sha256": "76f8bcf442b000b3075a2bfae0cb7d22fd1e7bb6cef1dc1934a1a21982075626",
+    "this_version_python_sha256": "95b7ae3938811642bc1a0ced5cf957276c9cde8f3cfed993b8f5136472fd40b8",
+    "changed_files": [
+      {
+        "path": "SOURCE_MANIFEST.json",
+        "snapshot_sha256": "55f3f4e0188bbde54205a6bedaefb83d7d9b808f6d08c4da914d69afbe0d9606",
+        "current_sha256": "e736712754c55f84a2f9020e983f7abc9ab39528c4f65ef0cb63f9f28e802b5f"
+      },
+      {
+        "path": "collaborativeagents/twostage.py",
+        "snapshot_sha256": "483f8641a0d0c07497e132d7b4362eb354103a090a8f50718a077c7fb88cc7a2",
+        "current_sha256": "57fe468efdf106115e3f18be6a1d2399fd8046e556439de501e81f7c0338f8ee"
+      },
+      {
+        "path": "run_mathhard_parallel.py",
+        "snapshot_sha256": "c947f2354cf830a911fdfa948d52808c3831b22c5cbab69d69e4c9fe0ba4bf1f",
+        "current_sha256": "ac7df2dcc72a98e4817ab1a507ac392e27bad8a41e20f3a826933277d30fea35"
+      },
+      {
+        "path": "tests/test_solve_budget.py",
+        "snapshot_sha256": "6c3d0b5892a512a0ff6d9d6fc783b7a813dc1b9b75ffe2a682be28cbc741cb94",
+        "current_sha256": "1fcf4a4ebba7a1f9f1e8994228075b7622b5a9cfed9cc9343959ec4cbf1f7ebc"
+      },
+      {
+        "path": "tests/verify_mathhard_parallel.py",
+        "snapshot_sha256": "c4cca1469c52b0af0145a20e4879d40a8319279b5ad871a5d0f320147553757e",
+        "current_sha256": "cdb8c65b39ad17077f385e74dc29dc0a5a4f683dc620bea9a6c80c2fc0720ae9"
+      }
+    ],
+    "added_files": [
+      "8192预算版本说明.md",
+      "DS执行指令-Reflection+3-8192.md",
+      "DS执行指令-Reflection+3.md",
+      "Reflection+3版本说明.md",
+      "compare_five_methods.py",
+      "compare_solve_budget.py",
+      "run_reflection_plus3_mathhard.py",
+      "副本来源记录.json",
+      "副本说明.md",
+      "预算变更记录.json"
+    ],
+    "removed_files": [],
+    "baseline_code_sha256": "76f8bcf442b000b3075a2bfae0cb7d22fd1e7bb6cef1dc1934a1a21982075626",
+    "baseline_matches_snapshot_python": true
+  },
+  "mechanisms_fixed_off": [
+    "contrast",
+    "boundary"
+  ],
+  "behavior_note": "Mechanism 3 budget diagnostic: only the solve cap is raised from 2048 to 8192; existing TASK_VIEW, SOLVE, PRESENT prompts, parsing, 3-attempt structured retries, [[LOCKED]] slot, conflict check (A-D letters only, so it never fires on MATH-Hard numeric answers), fallback=\"draft\" (the solve explanation + locked answer, not the baseline reply). Solve uses 8192 tokens per call; other calls remain 2048. This differs from the original Reflection and +3 2048 budgets. A truncated solve can still lose its final JSON line and fail the session. Notes: original Reflection summary after each session; notes are NOT visible to task view or solve, only to note selection and the rewrite. Answer locked within one reply only.",
+  "experiment_type": "solve_budget_diagnostic",
+  "budget_diagnostic": {
+    "reference_solve_max_tokens": 2048,
+    "solve_max_tokens": 8192,
+    "other_calls_max_tokens": 2048,
+    "equal_budget_comparison": false
+  },
+  "evidence_source_note": "None: mechanism 3 alone uses no feedback evidence (no annotation, no pairs). baseline/full configs are unchanged.",
+  "memory_update": "original Reflection update_agent_notes (unchanged)",
+  "answer_lock_scope": "within one assistant reply; every new user turn is solved afresh",
+  "record_only_fields": {
+    "comparison collaborator_calls_by_stage": "per-step call and finish_reason=length counts from api_calls.jsonl; read after the run, never sent to a model"
+  },
+  "invocations": [
+    {
+      "started": "2026-12-04T17:14:19+08:00",
+      "code_sha256": "95b7ae3938811642bc1a0ced5cf957276c9cde8f3cfed993b8f5136472fd40b8",
+      "prior_api_calls": 0,
+      "max_api_calls_total": 16000,
+      "max_hours": 24,
+      "max_user_workers": 5,
+      "api_concurrency": 10,
+      "request_timeout": 120,
+      "ended": "2026-12-04T17:56:23+08:00",
+      "status": "complete",
+      "elapsed_seconds": 2524.53,
+      "api_calls": 2201,
+      "peak_api_requests": 5,
+      "stop_reason": null,
+      "worker_errors": []
+    }
+  ]
+}

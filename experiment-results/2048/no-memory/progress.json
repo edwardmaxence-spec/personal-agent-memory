@@ -1,0 +1,12 @@
+{
+  "planned": 100,
+  "processed_this_invocation": 100,
+  "completed_this_invocation": 100,
+  "failed_this_invocation": 0,
+  "api_calls_total": 1050,
+  "active_requests": 0,
+  "peak_requests": 5,
+  "stop_reason": null,
+  "elapsed_seconds": 849.8,
+  "worker_errors": 0
+}

@@ -1,0 +1,70 @@
+{
+  "group": "baseline",
+  "mechanisms": [],
+  "method": "original Reflection Memory with proper scaffolding",
+  "evidence_source": null,
+  "dataset": "math-hard",
+  "source_cache": "math_hard/testset_size20_seed42.json",
+  "sample_order": "first S of shared seed42 size20 cache",
+  "session_count": 20,
+  "samples_sha256": "8ba168484cc792167a2a638ba75d8ccbd33cfd8c04450838bb8ceecbdc186a66",
+  "profiles_sha256": "3a1a2b6678b76d51716525db30b5f7ce14a527d72045f69d0409ab6c6f627c0e",
+  "user_indices": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "user_ids": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "model_all_roles": "deepseek-flash",
+  "api_base": "https://api.deepseek.com/v1",
+  "thinking": "disabled",
+  "source_commit": "2ddd29dc71cad77a80de795b59361d82fdf16db8",
+  "git_head": "snapshot:ca839e4c352f31773f3b7c9ae15311ee001e6d684e75f06b9977270f956ed3dc",
+  "code_sha256": "ca839e4c352f31773f3b7c9ae15311ee001e6d684e75f06b9977270f956ed3dc",
+  "version_note": "Original Reflection, assistant and memory 8192; other roles unchanged. Independent 8192 version.",
+  "max_turns": 10,
+  "session_attempts": 3,
+  "judge_attempts": 3,
+  "collaborator_retries": 1,
+  "api_transport_retries": 0,
+  "outer_retry_layers": "none above session",
+  "internal_solve_max_tokens": null,
+  "default_collaborator_max_tokens": 8192,
+  "output_budget": {
+    "collaborator_and_memory": 8192,
+    "simulated_user": 1024,
+    "judge": 1024
+  },
+  "experiment_type": "output_budget_8192",
+  "max_user_workers": 5,
+  "api_concurrency": 10,
+  "structured_output": "Same v4 JSON adapter for simulated user/judge; collaborator free text",
+  "note_metrics": "Original v4 metric definitions; see experiment_summary.py and parallel_summary.py",
+  "invocations": [
+    {
+      "started": "2026-12-04T22:11:55+08:00",
+      "code_sha256": "ca839e4c352f31773f3b7c9ae15311ee001e6d684e75f06b9977270f956ed3dc",
+      "prior_api_calls": 0,
+      "max_api_calls_total": 16000,
+      "max_hours": 24,
+      "max_user_workers": 5,
+      "api_concurrency": 10,
+      "request_timeout": 120,
+      "ended": "2026-12-04T22:34:00+08:00",
+      "status": "complete",
+      "elapsed_seconds": 1324.41,
+      "api_calls": 1271,
+      "peak_api_requests": 5,
+      "stop_reason": null,
+      "worker_errors": []
+    }
+  ]
+}

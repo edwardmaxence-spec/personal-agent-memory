@@ -1,0 +1,172 @@
+{
+  "group": "reflection_plus_2",
+  "mechanisms": [
+    "boundary"
+  ],
+  "method": "Reflection Memory + mechanism 2 only: boundary (rules checked against historical public correction examples) replaces the post-session note update; contrast and twostage off",
+  "evidence_source": "public",
+  "dataset": "math-hard",
+  "source_cache": "math_hard/testset_size20_seed42.json",
+  "sample_order": "first S of shared seed42 size20 cache",
+  "session_count": 20,
+  "samples_sha256": "8ba168484cc792167a2a638ba75d8ccbd33cfd8c04450838bb8ceecbdc186a66",
+  "profiles_sha256": "3a1a2b6678b76d51716525db30b5f7ce14a527d72045f69d0409ab6c6f627c0e",
+  "user_indices": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "user_ids": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "model_all_roles": "deepseek-flash",
+  "api_base": "https://api.deepseek.com/v1",
+  "thinking": "disabled",
+  "source_commit": "2ddd29dc71cad77a80de795b59361d82fdf16db8",
+  "git_head": "snapshot:42aa245e58d1b3b55a1a164e414fd6844add730f4bb49c196dfb43e558beffdd",
+  "code_sha256": "42aa245e58d1b3b55a1a164e414fd6844add730f4bb49c196dfb43e558beffdd",
+  "version_note": "parallel-v2-2048: approved solve-budget rollback; git_head is content hash, not new Git commit.",
+  "max_turns": 10,
+  "session_attempts": 3,
+  "judge_attempts": 3,
+  "collaborator_retries": 1,
+  "api_transport_retries": 0,
+  "outer_retry_layers": "none above session",
+  "internal_solve_max_tokens": null,
+  "default_collaborator_max_tokens": 2048,
+  "max_user_workers": 5,
+  "api_concurrency": 10,
+  "structured_output": "Same v4 JSON adapter for simulated user/judge; collaborator free text",
+  "note_metrics": "Original v4 metric definitions; see experiment_summary.py and parallel_summary.py",
+  "baseline_reference": {
+    "directory": "D:\\Research\\MultiSessionCollab-mathhard-parallel-v2-2048\\outputs\\experiments\\mathhard_main5x20_dual_2048_20261203\\baseline",
+    "group": "baseline",
+    "method": "original Reflection Memory with proper scaffolding",
+    "code_sha256": "76f8bcf442b000b3075a2bfae0cb7d22fd1e7bb6cef1dc1934a1a21982075626",
+    "git_head": "snapshot:76f8bcf442b000b3075a2bfae0cb7d22fd1e7bb6cef1dc1934a1a21982075626",
+    "source_commit": "2ddd29dc71cad77a80de795b59361d82fdf16db8",
+    "max_user_workers": 5,
+    "api_concurrency": 10,
+    "run_status": "complete",
+    "counts": {
+      "planned": 100,
+      "completed": 100,
+      "failed": 0,
+      "pending": 0,
+      "judged": 100,
+      "judge_failed": 0,
+      "memory_update_failed": 0,
+      "sessions_needing_retry": 2,
+      "completed_after_retry": 2,
+      "failed_session_attempts": 2
+    },
+    "rerun": false,
+    "checked_equal_keys": [
+      "dataset",
+      "source_cache",
+      "sample_order",
+      "session_count",
+      "user_indices",
+      "user_ids",
+      "samples_sha256",
+      "profiles_sha256",
+      "model_all_roles",
+      "api_base",
+      "thinking",
+      "max_turns",
+      "session_attempts",
+      "judge_attempts",
+      "collaborator_retries",
+      "api_transport_retries",
+      "default_collaborator_max_tokens",
+      "source_commit"
+    ]
+  },
+  "version_vs_baseline_snapshot": {
+    "snapshot_record": "副本来源记录.json",
+    "snapshot_source_commit": "adc6189bd33a206e0883f6ebc3e8b2e4e493c743",
+    "snapshot_python_sha256": "76f8bcf442b000b3075a2bfae0cb7d22fd1e7bb6cef1dc1934a1a21982075626",
+    "this_version_python_sha256": "42aa245e58d1b3b55a1a164e414fd6844add730f4bb49c196dfb43e558beffdd",
+    "changed_files": [
+      {
+        "path": "SOURCE_MANIFEST.json",
+        "snapshot_sha256": "55f3f4e0188bbde54205a6bedaefb83d7d9b808f6d08c4da914d69afbe0d9606",
+        "current_sha256": "9b82a492c95cc1cb0146a8c7e18f6459894946a16a9f9bcba35ac094765e927f"
+      },
+      {
+        "path": "collaborativeagents/agents/collaborator_agent.py",
+        "snapshot_sha256": "e52abf82b4867d14497dbf605e1dbe8253c878d214f003e60fcb8dfc9aadb704",
+        "current_sha256": "890e5a92e1f315c9f8f4ac4f9e8f7374a35bca5bf9250d2e4cb97b588bc99585"
+      },
+      {
+        "path": "collaborativeagents/boundary.py",
+        "snapshot_sha256": "06189d18419faeacc03c70347bc8f7beae7dd24afcffbf7617fc3b5b2e3d0590",
+        "current_sha256": "c9b661ced569f6b9adf52480f2bd2214a2985f33f1abdc0e87196e1dc1cb23e0"
+      },
+      {
+        "path": "experiment_summary.py",
+        "snapshot_sha256": "04b1402929d3a08c7b67d079592824900a89c770fddf5c6bf0bae35f00263850",
+        "current_sha256": "e1030ad4cee38c2de745ab40ed0c366fcc11cc0a4c5b8ed2795eedee599bdc95"
+      },
+      {
+        "path": "run_mathhard_parallel.py",
+        "snapshot_sha256": "c947f2354cf830a911fdfa948d52808c3831b22c5cbab69d69e4c9fe0ba4bf1f",
+        "current_sha256": "48765defdaa6573815fb1dbd7829298111110530b9ff7b92d632dd16f60ac89b"
+      },
+      {
+        "path": "tests/test_boundary.py",
+        "snapshot_sha256": "5aecd1a23592bf5c6320b77c53a953e2cff0bbb0e8cfb5133ad7d5fa85078e97",
+        "current_sha256": "87c7036df11cf6fddef97c8e10a24e47b84f84968f026492d1462ded156e7404"
+      },
+      {
+        "path": "tests/verify_mathhard_parallel.py",
+        "snapshot_sha256": "c4cca1469c52b0af0145a20e4879d40a8319279b5ad871a5d0f320147553757e",
+        "current_sha256": "0963824296da25a3895a97b15083c598c6dfa8a188b7bd0143fb99c2e48eab73"
+      }
+    ],
+    "added_files": [
+      "DS执行指令-Reflection+2.md",
+      "Reflection+2版本说明.md",
+      "run_reflection_plus2_mathhard.py",
+      "副本来源记录.json",
+      "副本说明.md"
+    ],
+    "removed_files": [],
+    "baseline_code_sha256": "76f8bcf442b000b3075a2bfae0cb7d22fd1e7bb6cef1dc1934a1a21982075626",
+    "baseline_matches_snapshot_python": true
+  },
+  "mechanisms_fixed_off": [
+    "contrast",
+    "twostage"
+  ],
+  "behavior_note": "Mechanism 2 prompts (PROPOSE_RULES, CHECK_BOUNDARY), acceptance conditions and parsing are the existing ②-alone path, unchanged. The post-session Reflection summary is replaced by: one public feedback annotation, then per correction pair one proposal and one check per valid proposal; sessions without a qualifying pair leave notes unchanged. Preference statements are not used (scope judgement belongs to mechanism 1, which is off). Added record-only fields (example source, parse_failed, change kind) are never sent to a model. Notes length is the JSON rule store including examples and is not comparable to the baseline text notes. Answering reads only \"- [scope] rule\" lines.",
+  "record_only_fields": {
+    "rule examples": "source = {session_index, evidence_source}; never in a model input",
+    "boundary_audit": "parse_stage/parse_failed, change (new_rule/revised_rule/evidence_attached), history counts on failed checks; never in a model input"
+  },
+  "invocations": [
+    {
+      "started": "2026-12-04T14:14:01+08:00",
+      "code_sha256": "42aa245e58d1b3b55a1a164e414fd6844add730f4bb49c196dfb43e558beffdd",
+      "prior_api_calls": 0,
+      "max_api_calls_total": 16000,
+      "max_hours": 24,
+      "max_user_workers": 5,
+      "api_concurrency": 10,
+      "request_timeout": 120,
+      "ended": "2026-12-04T14:27:29+08:00",
+      "status": "complete",
+      "elapsed_seconds": 807.83,
+      "api_calls": 1520,
+      "peak_api_requests": 5,
+      "stop_reason": null,
+      "worker_errors": []
+    }
+  ]
+}
